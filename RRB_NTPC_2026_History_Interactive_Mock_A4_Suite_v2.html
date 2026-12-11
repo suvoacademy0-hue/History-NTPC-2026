@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RRB NTPC (Graduate Level) GA 2026 - Interactive Mock & A4 Study Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --secondary: #0f172a;
+      --accent: #059669;
+      --accent-bg: #ecfdf5;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --purple: #7c3aed;
+      --purple-bg: #f5f3ff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-badge {
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .brand p {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+    }
+
+    .nav-tabs {
+      display: flex;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .nav-tab.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-fs {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-fs:hover { background: rgba(255, 255, 255, 0.25); }
+
+    /* Filter Control Bar */
+    .filter-bar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    select, .ctrl-btn {
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    select:focus {
+      outline: 2px solid var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+
+    .ctrl-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+
+    .ctrl-btn.active-mode {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .ctrl-btn.exam-active {
+      background: #b91c1c;
+      color: #fff;
+      border-color: #b91c1c;
+    }
+
+    .q-count-pill {
+      background: var(--primary-bg);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1400px;
+      margin: 1rem auto;
+      padding: 0 1rem;
+    }
+
+    /* Interactive Mock Grid */
+    .mock-layout {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 1.1rem;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .mock-layout { grid-template-columns: 1fr; }
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+
+    .q-card-header {
+      background: #f8fafc;
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .q-badge-num {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .q-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .tag-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .tag-shift {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .q-body {
+      padding: 1.35rem;
+    }
+
+    .q-text-en {
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 0.65rem;
+    }
+
+    .q-text-bn {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #1e3a8a;
+      background: #f8fafc;
+      padding: 0.65rem 0.9rem;
+      border-left: 4px solid var(--primary-light);
+      border-radius: 6px;
+      margin-bottom: 1.2rem;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .option-item {
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      transition: all 0.16s ease;
+      background: #fff;
+      position: relative;
+    }
+
+    .option-item:hover:not(.locked) {
+      border-color: var(--primary-light);
+      background: var(--primary-bg);
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+      color: #334155;
+    }
+
+    .opt-content {
+      flex: 1;
+    }
+
+    .opt-en { font-weight: 600; font-size: 0.95rem; color: #0f172a; }
+    .opt-bn { font-size: 0.92rem; color: #475569; margin-top: 2px; }
+
+    /* Option States */
+    .option-item.selected-exam {
+      border-color: var(--primary);
+      background: var(--primary-bg);
+    }
+    .option-item.selected-exam .opt-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .option-item.correct-opt {
+      border-color: var(--accent) !important;
+      background: var(--accent-bg) !important;
+    }
+    .option-item.correct-opt .opt-letter {
+      background: var(--accent) !important;
+      color: #fff !important;
+      border-color: var(--accent) !important;
+    }
+
+    .option-item.wrong-opt {
+      border-color: var(--danger) !important;
+      background: var(--danger-bg) !important;
+    }
+    .option-item.wrong-opt .opt-letter {
+      background: var(--danger) !important;
+      color: #fff !important;
+      border-color: var(--danger) !important;
+    }
+
+    .opt-status-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      align-self: center;
+    }
+
+    /* Practice Analysis Box */
+    .analysis-box {
+      margin-top: 1.25rem;
+      border-radius: 12px;
+      border: 1px solid #bfdbfe;
+      background: #f8fafc;
+      overflow: hidden;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .analysis-header {
+      background: #dbeafe;
+      color: #1e3a8a;
+      padding: 0.6rem 1rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .analysis-body {
+      padding: 1rem;
+      font-size: 0.93rem;
+    }
+
+    .opt-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .opt-mini-card {
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+    }
+
+    .opt-mini-card.is-right {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .opt-mini-card.is-wrong {
+      background: #fff;
+      color: #64748b;
+    }
+
+    .exp-text {
+      color: #1e293b;
+      margin-bottom: 0.75rem;
+      line-height: 1.6;
+    }
+
+    .pyq-fact-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 4px solid #f59e0b;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      color: #78350f;
+      font-size: 0.9rem;
+    }
+
+    /* Card Footer Controls */
+    .q-footer {
+      padding: 0.9rem 1.25rem;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .nav-btn-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.52rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: 0.15s;
+    }
+
+    .btn:hover:not(:disabled) { background: #f1f5f9; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) { background: #1d4ed8; }
+
+    .btn-review {
+      background: var(--purple-bg);
+      color: var(--purple);
+      border-color: #c4b5fd;
+    }
+    .btn-review.marked {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .btn-submit {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-submit:hover { background: #047857; }
+
+    /* Sidebar Palette & Timer */
+    .sidebar-card {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+      padding: 1rem;
+      position: sticky;
+      top: 72px;
+    }
+
+    .timer-box {
+      background: #0f172a;
+      color: #fff;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .timer-label {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .timer-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #38bdf8;
+    }
+
+    .palette-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+      margin-bottom: 0.9rem;
+    }
+
+    .pal-btn {
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: #334155;
+      transition: 0.12s;
+    }
+
+    .pal-btn.current {
+      outline: 2.5px solid #0f172a;
+      outline-offset: 1px;
+    }
+
+    .pal-btn.status-answered { background: #10b981; color: #fff; border-color: #059669; }
+    .pal-btn.status-wrong { background: #ef4444; color: #fff; border-color: #dc2626; }
+    .pal-btn.status-review { background: #8b5cf6; color: #fff; border-color: #7c3aed; }
+    .pal-btn.status-review-ans { background: #6d28d9; color: #fff; border-color: #f59e0b; border-width: 2px; }
+    .pal-btn.status-visited { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+
+    /* Exam Scorecard Modal / View */
+    .scorecard-panel {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .score-header {
+      text-align: center;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 1.25rem;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-box {
+      padding: 1rem;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .stat-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-lbl {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .review-list-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      background: #fff;
+    }
+
+    /* =========================================
+       A4 PRINTABLE FORMAT MODE STYLES
+       ========================================= */
+    .print-toolbar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .layout-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .layout-pill {
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s;
+    }
+
+    .layout-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-print-now {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.25rem;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.3);
+      font-family: inherit;
+    }
+
+    .a4-sheet-wrapper {
+      background: #fff;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 2rem auto;
+      padding: 12mm 12mm;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      border: 1px solid #cbd5e1;
+      color: #000;
+    }
+
+    @media (max-width: 850px) {
+      .a4-sheet-wrapper {
+        width: 100%;
+        padding: 1rem;
+      }
+    }
+
+    .sheet-doc-header {
+      text-align: center;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sheet-doc-header h2 {
+      font-size: 15pt;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .sheet-doc-header p {
+      font-size: 9.5pt;
+      color: #334155;
+      margin-top: 2px;
+    }
+
+    .print-chapter-banner {
+      column-span: all;
+      -webkit-column-span: all;
+      background: linear-gradient(90deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1.5px solid #1e40af;
+      border-left: 5px solid #1e40af;
+      color: #0f172a;
+      padding: 6px 10px;
+      margin: 12px 0 8px 0;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10pt;
+      font-weight: 700;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .print-chapter-banner:first-child {
+      margin-top: 0;
+    }
+
+    .print-chapter-count {
+      background: #1e40af;
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 8.5pt;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .mock-chapter-banner {
+      background: linear-gradient(90deg, #eff6ff 0%, #dbeafe 100%);
+      border-bottom: 1.5px solid #93c5fd;
+      border-left: 5px solid #1e40af;
+      padding: 0.6rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .mock-chapter-count {
+      background: #1e40af;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    /* 2-Column Layout */
+    .cols-2 {
+      column-count: 2;
+      column-gap: 18px;
+      column-rule: 1px solid #cbd5e1;
+    }
+
+    .cols-1 {
+      column-count: 1;
+    }
+
+    .print-q-block {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #cbd5e1;
+      font-size: 9.2pt;
+      line-height: 1.38;
+    }
+
+    .pq-title {
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .pq-bn {
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+
+    .pq-opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 8px;
+      font-size: 8.6pt;
+      margin-bottom: 4px;
+    }
+
+    .pq-opt-cell {
+      padding: 1px 3px;
+    }
+
+    .pq-ans-box {
+      display: inline-block;
+      border: 1.5px solid #0f172a;
+      background: #f1f5f9;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 8.4pt;
+      margin-top: 2px;
+    }
+
+    .pq-shift-tag {
+      font-size: 7.6pt;
+      color: #475569;
+      float: right;
+      font-weight: 600;
+    }
+
+    .pq-detail-box {
+      margin-top: 4px;
+      padding: 4px 7px;
+      background: #f8fafc;
+      border-left: 2.5px solid #1e40af;
+      font-size: 8.4pt;
+      color: #1e293b;
+    }
+
+    .answer-key-section {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 2px solid #0f172a;
+      break-inside: avoid;
+    }
+
+    .answer-key-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      font-size: 8.5pt;
+      margin-top: 8px;
+    }
+
+    .ak-cell {
+      border: 1px solid #94a3b8;
+      padding: 2px 5px;
+      border-radius: 3px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Print Media Query */
+    @media print {
+      body { background: #fff !important; }
+      .navbar, .filter-bar, .print-toolbar, #mockView { display: none !important; }
+      #printView { display: block !important; }
+      .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      .a4-sheet-wrapper {
+        width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-badge">RRB NTPC 2026</span>
+      <div>
+        <h1>Graduate Level GA — History Master Suite</h1>
+        <p>১৫৬টি বাছাই করা PYQ প্রশ্ন • Bilingual (English + বাংলা)</p>
+      </div>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="nav-tab active" id="tabMockBtn" onclick="switchMainTab('mock')">
+        🖥️ Interactive Mock Mode
+      </button>
+      <button class="nav-tab" id="tabPrintBtn" onclick="switchMainTab('print')">
+        🖨️ A4 Printable Sheet
+      </button>
+    </div>
+
+    <div class="nav-actions">
+      <button class="btn-fs" onclick="toggleFullScreen()" id="fsBtn">
+        ⛶ Full Screen
+      </button>
+    </div>
+  </header>
+
+  <!-- Shared Filter & Mode Bar -->
+  <div class="filter-bar">
+    <div class="filter-group">
+      <span class="filter-label">📚 অধ্যায় (Chapter):</span>
+      <select id="chapterSelect" onchange="applyFilters()">
+        <option value="ALL">সব অধ্যায় (All Chapters - 156)</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <span class="filter-label">📅 শিফট (Shift):</span>
+      <select id="shiftSelect" onchange="applyFilters()">
+        <option value="ALL">সব শিফট (All 24 Shifts)</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <button class="ctrl-btn" onclick="shuffleQuestions()" title="প্রশ্ন এলোমেলো করুন">
+        🔀 Shuffle প্রশ্ন
+      </button>
+      <button class="ctrl-btn" onclick="resetOrder()" title="মূল ক্রমে ফিরুন">
+        ↺ Reset Order
+      </button>
+    </div>
+
+    <div class="filter-group" id="modeSwitchGroup" style="margin-left: auto;">
+      <button class="ctrl-btn active-mode" id="btnPracticeMode" onclick="setSubMode('practice')">
+        📖 Practice Mode
+      </button>
+      <button class="ctrl-btn" id="btnExamMode" onclick="setSubMode('exam')">
+        ⏱️ Exam Mode (+2 / -0.25)
+      </button>
+    </div>
+
+    <span class="q-count-pill" id="filteredCountBadge">মোট প্রশ্ন: ১৫৬</span>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="container">
+
+    <!-- =====================================
+         VIEW 1: INTERACTIVE HTML MOCK MODE
+         ===================================== -->
+    <section id="mockView">
+      <div class="mock-layout" id="activeQuizArea">
+        <!-- Left: Question Display Card -->
+        <div class="q-card">
+          <div class="mock-chapter-banner" id="mockChapterBanner">
+            <span id="mockChapterBannerTitle">📚 অধ্যায় লোড হচ্ছে...</span>
+            <span class="mock-chapter-count" id="mockChapterBannerCount">মোট প্রশ্ন: ০টি</span>
+          </div>
+          <div class="q-card-header">
+            <div style="display:flex; align-items:center; gap:0.6rem;">
+              <span class="q-badge-num" id="qNumberDisplay">Q 1 / 156</span>
+              <span class="tag-chip" id="qChapterTag">Chapter</span>
+            </div>
+            <div class="q-meta-tags">
+              <span class="tag-chip tag-shift" id="qShiftTag">Shift</span>
+              <span class="tag-chip" id="modeBadgeInfo" style="background:#dbeafe; color:#1e40af;">Practice Mode</span>
+            </div>
+          </div>
+
+          <div class="q-body">
+            <div class="q-text-en" id="qEnText">Loading question...</div>
+            <div class="q-text-bn" id="qBnText">প্রশ্ন লোড হচ্ছে...</div>
+
+            <div class="options-list" id="optionsContainer"></div>
+
+            <!-- Instant Analysis Box (Practice Mode) -->
+            <div class="analysis-box hidden" id="practiceAnalysisBox">
+              <div class="analysis-header">
+                <span id="analysisVerdict">✅ সঠিক উত্তর ও ৪টি অপশনের বিশ্লেষণ</span>
+                <span id="correctOptionBadge">Correct: [A]</span>
+              </div>
+              <div class="analysis-body">
+                <div class="opt-breakdown" id="fourOptionsBreakdown"></div>
+                <div class="exp-text" id="explanationText"></div>
+                <div class="pyq-fact-box" id="pyqFactText"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="q-footer">
+            <div class="nav-btn-group">
+              <button class="btn" id="prevBtn" onclick="prevQuestion()">⬅️ পূর্ববর্তী (Prev)</button>
+              <button class="btn btn-review" id="markReviewBtn" onclick="toggleMarkReview()">🚩 Mark for Review</button>
+              <button class="btn" id="clearRespBtn" onclick="clearResponse()">✖ Clear</button>
+            </div>
+            <div class="nav-btn-group">
+              <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">পরবর্তী (Next) ➡️</button>
+              <button class="btn btn-submit hidden" id="submitExamBtn" onclick="submitExam()">🏁 Submit Exam</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Question Palette & Live Timer -->
+        <aside class="sidebar-card">
+          <div class="timer-box">
+            <div>
+              <div class="timer-label" id="timerModeLabel">Practice Stopwatch</div>
+              <div style="font-size:0.75rem; color:#cbd5e1;" id="markingSchemeLabel">No Negative Marking</div>
+            </div>
+            <div class="timer-val" id="liveTimer">00:00</div>
+          </div>
+
+          <div class="palette-legend">
+            <div class="legend-item"><span class="dot" style="background:#10b981;"></span> Answered (<span id="cntAns">0</span>)</div>
+            <div class="legend-item"><span class="dot" style="background:#fee2e2; border:1px solid #fca5a5;"></span> Not Answered (<span id="cntNotAns">0</span>)</div>
+            <div class="legend-item"><span class="dot" style="background:#8b5cf6;"></span> Marked Review (<span id="cntRev">0</span>)</div>
+            <div class="legend-item"><span class="dot" style="background:#f8fafc; border:1px solid #cbd5e1;"></span> Not Visited (<span id="cntNotVis">156</span>)</div>
+          </div>
+
+          <div class="palette-grid" id="paletteGrid"></div>
+
+          <button class="btn btn-submit" style="width:100%; justify-content:center;" id="sidebarSubmitBtn" onclick="submitExam()">
+            📊 ফলাফল ও স্কোরকার্ড দেখুন
+          </button>
+        </aside>
+      </div>
+
+      <!-- Scorecard & Detailed Solutions View (After Exam Submit) -->
+      <div class="scorecard-panel hidden" id="scorecardArea">
+        <div class="score-header">
+          <h2 style="font-size:1.5rem; color:#0f172a;">🏆 RRB NTPC Exam Scorecard & Detailed Analysis</h2>
+          <p style="color:var(--muted); font-size:0.92rem;" id="scoreSubtitle">Positive: +2 Marks | Negative: -0.25 Marks</p>
+        </div>
+
+        <div class="score-grid" id="scoreStatsGrid"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+          <h3 style="font-size:1.15rem;">📝 প্রতিটি প্রশ্নের বিস্তারিত সলিউশন (Detailed Solutions)</h3>
+          <div style="display:flex; gap:0.5rem;">
+            <select id="reviewFilterSelect" onchange="renderScorecardSolutions()">
+              <option value="ALL">সব প্রশ্ন দেখুন (All)</option>
+              <option value="WRONG">শুধুমাত্র ভুল উত্তর (Incorrect)</option>
+              <option value="CORRECT">শুধুমাত্র সঠিক উত্তর (Correct)</option>
+              <option value="UNATTEMPTED">উত্তর দেওয়া হয়নি (Unattempted)</option>
+            </select>
+            <button class="btn btn-primary" onclick="restartTest()">🔄 পুনরায় পরীক্ষা দিন</button>
+          </div>
+        </div>
+
+        <div id="scoreSolutionsList"></div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         VIEW 2: A4 PRINTABLE FORMAT MODE
+         ===================================== -->
+    <section id="printView" class="hidden">
+      <div class="print-toolbar">
+        <div>
+          <div style="font-weight:700; font-size:0.95rem; margin-bottom:0.4rem; color:#0f172a;">
+            📄 A4 প্রিন্ট লেআউট নির্বাচন করুন (৪টি প্রিন্ট ফরম্যাট):
+          </div>
+          <div class="layout-selector">
+            <button class="layout-pill active" id="lay_2col_study" onclick="setPrintLayout('2col_study')">
+              1. 2-Column A4 Study Sheet (বক্স করা উত্তর)
+            </button>
+            <button class="layout-pill" id="lay_2col_practice" onclick="setPrintLayout('2col_practice')">
+              2. 2-Column A4 Practice Paper (শেষে উত্তরমালা)
+            </button>
+            <button class="layout-pill" id="lay_2col_detail" onclick="setPrintLayout('2col_detail')">
+              3. 2-Column A4 Detailed Sheet (বিস্তারিত ব্যাখ্যা)
+            </button>
+            <button class="layout-pill" id="lay_1col_detail" onclick="setPrintLayout('1col_detail')">
+              4. 1-Column A4 Detailed Sheet (এক কলাম বিস্তারিত)
+            </button>
+          </div>
+        </div>
+
+        <button class="btn-print-now" onclick="window.print()">
+          🖨️ Print / Save A4 PDF
+        </button>
+      </div>
+
+      <div class="a4-sheet-wrapper" id="a4SheetContainer">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =====================================================
+    // EMBEDDED QUESTION BANK (156 BILINGUAL PYQ QUESTIONS)
+    // =====================================================
+    const RAW_QUESTIONS = [{"id": 1, "chapter": "১. প্রাগৈতিহাসিক যুগ ও সিন্ধু সভ্যতা (Prehistoric & IVC)", "shift": "18/03/2026 (Shift-01)", "en_q": "Who initiated a major archaeological or scientific study related to the Harappan site of Rakhigarhi in 2013?", "en_opts": ["Amrendra Nath", "R.S. Bisht", "Vasant Shinde", "B.B. Lal"], "bn_q": "২০১৩ সালে রাখিগড়ি হরপ্পা স্থল সম্পর্কিত একটি বড় প্রত্নতাত্ত্বিক বা বৈজ্ঞানিক গবেষণা কে শুরু করেছিলেন?", "bn_opts": ["অমরেন্দ্র নাথ", "আর.এস. বিষ্ট", "বসন্ত শিন্দে", "বি.বি. লাল"], "ans": 2, "exp": "২০১৩ সালে ডেকান কলেজের প্রাক্তন উপাচার্য ও বিশিষ্ট প্রত্নতত্ত্ববিদ প্রফেসর বসন্ত শিন্দে (Vasant Shinde) হরিয়ানার রাখিগড়িতে বৃহৎ প্রত্নতাত্ত্বিক ও প্রাচীন ডিএনএ (aDNA) গবেষণা শুরু করেন। অমরেন্দ্র নাথ ১৯৯৭-২০০০ সালে এখানে খননকার্য চালিয়েছিলেন। আর.এস. বিষ্ট ধোলাভিরা ও বানাবালি এবং বি.বি. লাল কালিবঙ্গান খননের সাথে যুক্ত।", "fact": "রাখিগড়ি (হরিয়ানা) বর্তমানে ভারতীয় উপমহাদেশের বৃহত্তম হরপ্পা সভ্যতার প্রত্নস্থল হিসেবে স্বীকৃত।"}, {"id": 2, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "17/03/2026 (Shift-02)", "en_q": "Why was the Ghadar Party’s revolutionary attempt during World War I largely unsuccessful?", "en_opts": ["Lack of support from international allies", "Strong opposition from the Indian National Congress", "Public apathy towards armed revolution", "Interception by British intelligence and internal betrayal"], "bn_q": "প্রথম বিশ্বযুদ্ধের সময় গদর পার্টির বিপ্লবী প্রচেষ্টা কেন বেশিরভাগ ক্ষেত্রে ব্যর্থ হয়েছিল?", "bn_opts": ["আন্তর্জাতিক মিত্রদের সমর্থনের অভাব", "ভারতীয় জাতীয় কংগ্রেসের প্রবল বিরোধিতা", "সশস্ত্র বিপ্লবের প্রতি জনসাধারণের অনীহা", "ব্রিটিশ গোয়েন্দাদের দ্বারা বাধা এবং অভ্যন্তরীণ বিশ্বাসঘাতকতা"], "ans": 2, "exp": "প্রথম বিশ্বযুদ্ধের সময় (১৯১৪-১৫) গদর পার্টির সশস্ত্র বিপ্লবী অভ্যুত্থানের প্রচেষ্টা মূলত ভারতের সাধারণ জনগণ ও শিক্ষিত মধ্যবিত্ত শ্রেণির সশস্ত্র বিপ্লবের প্রতি অনীহা ও সমর্থনের অভাবের কারণে সফল হতে পারেনি।", "fact": "১৯১৩ সালে সান ফ্রান্সিসকোতে লালা হরদয়াল, সোহন সিং ভাকনা প্রমুখের নেতৃত্বে গদর পার্টি প্রতিষ্ঠিত হয়।"}, {"id": 3, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "22/03/2026 (Shift-02)", "en_q": "Consider the following statements. 1. Lord Mayo’s Resolution of 1870 on financial decentralization visualized the development of local self-government institutions. 2. Hobhouse was the Chairman of the Royal Commission on Decentralization. 3. Under the Government of India Act of 1919, local self-government became a reserved subject. Which of the above statements is/are correct?", "en_opts": ["1, 2 and 3", "1 and 3 only", "1 and 2 only", "2 and 3 only"], "bn_q": "নিম্নলিখিত বিবৃতিগুলি বিবেচনা করুন। ১. ১৮৭০ সালের লর্ড মেয়োর আর্থিক বিকেন্দ্রীকরণ সংক্রান্ত প্রস্তাব স্থানীয় স্বশাসন প্রতিষ্ঠানের বিকাশ কল্পনা করেছিল। ২. হবহাউস ছিলেন রয়্যাল কমিশন অন ডেসেন্ট্রালাইজেশনের সভাপতি। ৩. ১৯১৯ সালের ভারত শাসন আইনের অধীনে স্থানীয় স্বশাসন একটি সংরক্ষিত বিষয় হয়ে ওঠে। উপরের কোন বিবৃতিটি সঠিক?", "bn_opts": ["১, ২ এবং ৩", "শুধুমাত্র ১ এবং ৩", "শুধুমাত্র ১ এবং ২", "শুধুমাত্র ২ এবং ৩"], "ans": 2, "exp": "বিবৃতি ১ ও ২ সঠিক: ১৮৭০ সালে লর্ড মেয়ো আর্থিক বিকেন্দ্রীকরণ প্রস্তাব আনেন এবং ১৯০৭ সালে চার্লস হবহাউসের নেতৃত্বে রয়্যাল কমিশন অন ডিসেন্ট্রালাইজেশন গঠিত হয়। বিবৃতি ৩ ভুল: ১৯১৯ সালের ভারত শাসন আইনে স্থানীয় স্বশাসন (Local Self-Government) 'হস্তান্তরিত বিষয়' (Transferred Subject) ছিল, সংরক্ষিত নয়।", "fact": "লর্ড রিপনকে ভারতে 'স্থানীয় স্বশাসন ব্যবস্থার জনক' (Father of Local Self-Government) বলা হয় (১৮৮২ প্রস্তাব)।"}, {"id": 4, "chapter": "৭. শিল্প, স্থাপত্য, সাহিত্য ও সংস্কৃতি (Art, Architecture & Culture)", "shift": "18/03/2026 (Shift-01)", "en_q": "Which temple's garbhagriha houses a Chaturmukha (four-faced) Vishnu image?", "en_opts": ["Lakshmana Temple, Khajuraho", "Meenakshi Temple, Madurai", "Brihadiswara Temple, Thanjavur", "Dashavatara Temple, Deogarh"], "bn_q": "কোন মন্দিরের গর্ভগৃহে চতুর্মুখ (চার-মুখযুক্ত) বিষ্ণুর মূর্তি রয়েছে?", "bn_opts": ["লক্ষ্মণ মন্দির, খাজুরাহো", "মীনাক্ষী মন্দির, মাদুরাই", "বৃহদেশ্বর মন্দির, তাঞ্জাভুর", "দশাবতার মন্দির, দেওগড়"], "ans": 0, "exp": "মধ্যপ্রদেশের খাজুরাহোর লক্ষ্মণ মন্দিরের (Lakshmana Temple) গর্ভগৃহে বৈকুণ্ঠ বিষ্ণুর একটি বিখ্যাত চতুর্মুখ (চার-মুখযুক্ত) মূর্তি প্রতিষ্ঠিত রয়েছে, যা চান্দেলা শাসক যশোবর্মণ নির্মাণ করেছিলেন।", "fact": "খাজুরাহোর মন্দিরগুলি নাগর স্থাপত্য শৈলীতে নির্মিত এবং ১৯৮৬ সালে ইউনেস্কো বিশ্ব ঐতিহ্যবাহী স্থান হিসেবে স্বীকৃত হয়।"}, {"id": 5, "chapter": "৫. দক্ষিণ ভারতের রাজবংশ ও সংগম যুগ (South Indian Dynasties & Sangam)", "shift": "24/03/2026 (Shift-02)", "en_q": "Who among the following composed the work Rajashekhara charitra, which is a Prabandha dealing with the wars and loves of Rajashekhara, King of Avanti?", "en_opts": ["Allasani Peddana", "Madayagari Mallana", "Krishnadevaraya", "Nachana Somanatha"], "bn_q": "নিম্নলিখিতদের মধ্যে কে রাজশেখর চরিত্র রচনা করেছিলেন, যা অবন্তির রাজা রাজশেখরের যুদ্ধ ও প্রেম নিয়ে একটি প্রবন্ধ?", "bn_opts": ["আল্লাসানি পেড্ডানা", "মাদায়াগারি মল্লনা", "কৃষ্ণদেবরায়", "নাচনা সোমনাথ"], "ans": 1, "exp": "বিজয়নগর সম্রাট কৃষ্ণদেবরায়ের রাজসভার 'অষ্টদিগ্গজ' কবিদের অন্যতম মাদায়াগারি মল্লনা (Madayagari Mallana) তেলেগু ভাষায় 'রাজশেখর চরিত্রমু' কাব্যগ্রন্থ রচনা করেন, যাতে অবন্তির রাজা রাজশেখরের প্রেম ও যুদ্ধের কাহিনি বর্ণিত হয়েছে।", "fact": "আল্লাসানি পেড্ডানা 'মনুচরিত্রমু' এবং কৃষ্ণদেবরায় স্বয়ং 'আমুক্তমাল্যদা' রচনা করেছিলেন।"}, {"id": 6, "chapter": "১. প্রাগৈতিহাসিক যুগ ও সিন্ধু সভ্যতা (Prehistoric & IVC)", "shift": "25/03/2026 (Shift-02)", "en_q": "Which technique was primarily used to produce flake tools in India during the Middle Palaeolithic culture?", "en_opts": ["Levallois technique", "Percussion method", "Blade-tool technology", "Pressure flaking"], "bn_q": "ভারতে মধ্য প্যালিওলিথিক সংস্কৃতিতে ফ্লেক সরঞ্জাম তৈরির জন্য প্রধানত কোন প্রযুক্তি ব্যবহৃত হত?", "bn_opts": ["লেভালোয়া প্রযুক্তি", "পারকাশন পদ্ধতি", "ব্লেড-টুল প্রযুক্তি", "প্রেসার ফ্লেকিং"], "ans": 0, "exp": "ভারতে মধ্য প্যালিওলিথিক (Middle Palaeolithic) সংস্কৃতিতে মূলত 'লেভালোয়া প্রযুক্তি' (Levallois technique) ব্যবহার করে প্রস্তুতকৃত কোর থেকে ফ্লেক (Flake) হাতিয়ার তৈরি করা হতো। ব্লেড-টুল উচ্চ প্যালিওলিথিক যুগের বৈশিষ্ট্য।", "fact": "এইচ.ডি. সাঙ্কালিয়া ভারতের মধ্য প্যালিওলিথিক সংস্কৃতিকে 'নেভাসান সংস্কৃতি' (Nevasan culture) নামে অভিহিত করেন।"}, {"id": 7, "chapter": "১. প্রাগৈতিহাসিক যুগ ও সিন্ধু সভ্যতা (Prehistoric & IVC)", "shift": "22/03/2026 (Shift-02)", "en_q": "Which of the following was NOT an excavated site of the Banas culture?", "en_opts": ["Gilund", "Bagor", "Nagda", "Ahar"], "bn_q": "নিম্নলিখিতগুলির মধ্যে কোনটি বানাস সংস্কৃতির খননকৃত স্থান নয়?", "bn_opts": ["গিলুন্ড", "বাগোর", "নাগদা", "আহার"], "ans": 2, "exp": "আহার (Ahar), গিলুন্ড (Gilund) ও বালাথাল রাজস্থানের তাম্র-প্রস্তর যুগের বানাস বা আহার সংস্কৃতির প্রধান কেন্দ্র। নাগদা (Nagda) মধ্যপ্রদেশের মালওয়া সংস্কৃতির অন্তর্গত, বানাস সংস্কৃতির নয়।", "fact": "আহার সংস্কৃতিকে প্রাচীনকালে 'তাম্ববতী' (Tamravati) বলা হতো কারণ এখানে প্রচুর তামার ব্যবহার প্রচলিত ছিল।"}, {"id": 8, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "16/03/2026 (Shift-02)", "en_q": "Which of the following is NOT an important monument inside the Daulatabad Fort Maharashtra, India?", "en_opts": ["Jami Masjid", "Bharatmata Mandir", "Chand Minar", "Sikandra Fort"], "bn_q": "নিম্নলিখিতগুলির মধ্যে কোনটি মহারাষ্ট্রের দৌলতাবাদ দুর্গের ভিতরে একটি গুরুত্বপূর্ণ স্মারক নয়?", "bn_opts": ["জামে মসজিদ", "ভারতমাতা মন্দির", "চাঁদ মিনার", "সিকান্দ্রা দুর্গ"], "ans": 3, "exp": "জামে মসজিদ, ভারতমাতা মন্দির এবং চাঁদ মিনার মহারাষ্ট্রের দৌলতাবাদ (দেবগিরি) দুর্গের অভ্যন্তরে অবস্থিত। সিকান্দ্রা দুর্গ (আকবরের সমাধিসৌধ) উত্তরপ্রদেশের আগ্রার নিকটে অবস্থিত।", "fact": "মুহাম্মদ বিন তুঘলক ১৩২৭ সালে দিল্লি থেকে দেবগিরিতে রাজধানী স্থানান্তর করে এর নাম রাখেন দৌলতাবাদ।"}, {"id": 9, "chapter": "২. বৈদিক যুগ, বৌদ্ধধর্ম ও মহাজনপদ (Vedic, Buddhism & Magadha)", "shift": "17/03/2026 (Shift-01)", "en_q": "According to early Buddhist literature, how many gāmas (villages) were said to exist in the kingdom of Magadha during the reign of King Bimbisāra?", "en_opts": ["1,00,000", "60,000", "80,000", "40,000"], "bn_q": "প্রাচীন বৌদ্ধ সাহিত্য অনুযায়ী, রাজা বিম্বিসারের শাসনকালে মগধ রাজ্যে কতগুলি গাম (গ্রাম) ছিল বলে উল্লেখ করা হয়েছে?", "bn_opts": ["1,00,000", "60,000", "80,000", "40,000"], "ans": 2, "exp": "প্রাচীন বৌদ্ধ সাহিত্য (যেমন মহাবগ্গ) অনুসারে, হর্ষঙ্ক বংশের রাজা বিম্বিসারের শাসনকালে মগধ সাম্রাজ্যে ৮০,০০০ গাম (গ্রাম) ছিল এবং প্রতিটি গ্রামের প্রধানকে 'গ্রামক' (Gramaka) বলা হতো।", "fact": "বিম্বিসার ছিলেন গৌতম বুদ্ধের সমসাময়িক এবং তিনি রাজগৃহকে মগধের রাজধানী হিসেবে গড়ে তোলেন।"}, {"id": 10, "chapter": "৭. শিল্প, স্থাপত্য, সাহিত্য ও সংস্কৃতি (Art, Architecture & Culture)", "shift": "16/03/2026 (Shift-03)", "en_q": "Cheriyal scroll painting belongs to which State of India?", "en_opts": ["Karnataka", "Andhra Pradesh", "Tamil Nadu", "Telangana"], "bn_q": "চেরিয়াল স্ক্রল চিত্রকলা ভারতের কোন রাজ্যের অন্তর্গত?", "bn_opts": ["কর্ণাটক", "অন্ধ্র প্রদেশ", "তামিলনাড়ু", "তেলেঙ্গানা"], "ans": 3, "exp": "চেরিয়াল স্ক্রল পেইন্টিং (Cheriyal Scroll Painting) তেলেঙ্গানা রাজ্যের সিদ্দিপেট জেলার চেরিয়াল গ্রামের একটি ঐতিহ্যবাহী নাকাশি চিত্রকলা। এটি ২০০৭ সালে জিআই (GI) ট্যাগ লাভ করে।", "fact": "এই চিত্রকলায় সাধারণত রামায়ণ, মহাভারত ও পুরাণের কাহিনি লাল পটভূমিতে ফুটিয়ে তোলা হয়।"}, {"id": 11, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "17/03/2026 (Shift-01)", "en_q": "Which of the following methods was characteristically adopted by the Moderates during the early phase of the Indian national movement?", "en_opts": ["Boycott of foreign goods and institutions", "Swadeshi Movement", "Promotion of Vedic education", "Constitutional reforms"], "bn_q": "ভারতের জাতীয় আন্দোলনের প্রাথমিক পর্যায়ে নরমপন্থীরা সাধারণত কোন পদ্ধতি গ্রহণ করেছিলেন?", "bn_opts": ["বিদেশি পণ্য ও প্রতিষ্ঠানের বয়কট", "স্বদেশী আন্দোলন", "বৈদিক শিক্ষার প্রসার", "সাংবিধানিক সংস্কার"], "ans": 3, "exp": "ভারতীয় জাতীয় কংগ্রেসের প্রাথমিক পর্যায়ে (১৮৮৫-১৯০৫) নরমপন্থী (Moderates) নেতারা আবেদন-নিবেদন, সভা-সমিতি ও সাংবিধানিক সংস্কারের (Constitutional reforms) মাধ্যমে ব্রিটিশ সরকারের কাছে দাবি পেশ করতেন।", "fact": "বয়কট ও স্বদেশী আন্দোলন মূলত ১৯০৫ সালের বঙ্গভঙ্গ বিরোধী আন্দোলনে চরমপন্থীদের দ্বারা জনপ্রিয় হয়।"}, {"id": 12, "chapter": "৮. ইউরোপীয়দের আগমন ও প্রারম্ভিক বিদ্রোহ (Europeans & Early Uprisings)", "shift": "18/03/2026 (Shift-03)", "en_q": "In which present-day state did the Jungle Mahal Uprising, also known as the Bhumij Revolt, take place?", "en_opts": ["West Bengal", "Odisha", "Bihar", "Jharkhand"], "bn_q": "জঙ্গল মহল বিদ্রোহ, যা ভূমিজ বিদ্রোহ নামেও পরিচিত, বর্তমান কোন রাজ্যে সংঘটিত হয়েছিল?", "bn_opts": ["পশ্চিমবঙ্গ", "ওডিশা", "বিহার", "ঝাড়খণ্ড"], "ans": 0, "exp": "১৭৯৮-৯৯ সালে গঙ্গানারায়ণ সিংহ ও স্থানীয় ভূমিজ উপজাতিদের নেতৃত্বে জঙ্গল মহল বিদ্রোহ বা ভূমিজ বিদ্রোহ (Bhumij Revolt) বর্তমান পশ্চিমবঙ্গের বাঁকুড়া, পুরুলিয়া ও মেদিনীপুর অঞ্চলে সংঘটিত হয়েছিল।", "fact": "ব্রিটিশদের চিরস্থায়ী বন্দোবস্ত ও অতিরিক্ত রাজস্ব আদায়ের প্রতিবাদে এই বিদ্রোহ শুরু হয়।"}, {"id": 13, "chapter": "৮. ইউরোপীয়দের আগমন ও প্রারম্ভিক বিদ্রোহ (Europeans & Early Uprisings)", "shift": "22/03/2026 (Shift-01)", "en_q": "Which event best signalled the decline of Portuguese power in India and the emergence of British and Dutch influence?", "en_opts": ["Battle of Plassey (1757)", "Establishment of Madras by the English (1639)", "Treaty of Aix-la-Chapelle (1748)", "Anglo-Persian capture of Hormuz (1622)"], "bn_q": "ভারতে পর্তুগিজ শক্তির পতন এবং ব্রিটিশ ও ডাচ প্রভাবের উত্থান কোন ঘটনার মাধ্যমে স্পষ্ট হয়েছিল?", "bn_opts": ["প্লাসির যুদ্ধ (1757)", "ইংরেজদের দ্বারা মাদ্রাজ প্রতিষ্ঠা (1639)", "এক্স-লা-শ্যাপেল চুক্তি (1748)", "অ্যাংলো-পারসিকদের দ্বারা হরমুজ দখল (1622)"], "ans": 3, "exp": "১৬২২ সালে ইংরেজ ইস্ট ইন্ডিয়া কোম্পানি ও পারস্যের শাহ আব্বাসের যৌথ বাহিনী পর্তুগিজদের কাছ থেকে পারস্য উপসাগরের কৌশলগত গুরুত্বপূর্ণ বন্দর হরমুজ (Hormuz) দখল করে নেয়, যা ভারতে পর্তুগিজ আধিপত্যের পতনের সূচনা করে।", "fact": "১৬১২ সালে সুয়ালির যুদ্ধেও (Battle of Swally) ইংরেজরা পর্তুগিজ নৌবাহিনীকে পরাজিত করেছিল।"}, {"id": 14, "chapter": "৯. সামাজিক ও ধর্মীয় সংস্কার আন্দোলন (Socio-Religious Reforms)", "shift": "19/03/2026 (Shift-01)", "en_q": "Behramji Merwanji Malabari, a Parsi social reformer, is credited for his efforts with the legislative enactment related to which of the following social evils?", "en_opts": ["Child marriage", "Untouchability", "Female infanticide", "Widow burning or sati"], "bn_q": "পারসি সমাজসংস্কারক বেহরামজি মেরওয়ানজি মালাবারি কোন সামাজিক কুপ্রথা সম্পর্কিত আইন প্রণয়নে তাঁর প্রচেষ্টার জন্য পরিচিত?", "bn_opts": ["বাল্যবিবাহ", "অস্পৃশ্যতা", "কন্যাভ্রূণ হত্যা", "সতীদাহ"], "ans": 0, "exp": "পারসি সমাজসংস্কারক বেহরামজি মেরওয়ানজি মালাবারি বাল্যবিবাহ (Child Marriage) রোধ এবং মেয়েদের বিবাহের ন্যূনতম বয়স বৃদ্ধির জন্য নিরলস প্রচার চালান, যার ফলে ১৮৯১ সালে 'এজ অফ কনসেন্ট অ্যাক্ট' (Age of Consent Act) পাস হয়।", "fact": "১৮৯১ সালের এই আইনে মেয়েদের বিবাহের সম্মতির বয়স ১০ বছর থেকে বাড়িয়ে ১২ বছর করা হয়েছিল।"}, {"id": 15, "chapter": "৭. শিল্প, স্থাপত্য, সাহিত্য ও সংস্কৃতি (Art, Architecture & Culture)", "shift": "16/03/2026 (Shift-03)", "en_q": "The Lilatilakam, a 14th-century treatise, played a significant role in establishing the classical status of which Indian language through its grammatical and poetic principles?", "en_opts": ["Tamil", "Kannada", "Malayalam", "Odia"], "bn_q": "লীলাতিলকম, একটি ১৪শ শতকের গ্রন্থ, তার ব্যাকরণ ও কাব্য নীতির মাধ্যমে কোন ভারতীয় ভাষার শাস্ত্রীয় মর্যাদা প্রতিষ্ঠায় গুরুত্বপূর্ণ ভূমিকা পালন করে?", "bn_opts": ["তামিল", "কন্নড়", "মালয়ালম", "ওড়িয়া"], "ans": 2, "exp": "চতুর্দশ শতাব্দীতে মণিপ্রবালম (Manipravalam) শৈলীতে রচিত ব্যাকরণ ও কাব্যতত্ত্ব বিষয়ক গ্রন্থ 'লীলাতিলকম' (Lilatilakam) মালয়ালম ভাষার স্বতন্ত্র ও শাস্ত্রীয় মর্যাদা প্রতিষ্ঠায় গুরুত্বপূর্ণ ভূমিকা রাখে।", "fact": "মালয়ালম ভাষাকে ২০১৩ সালে ভারত সরকার ধ্রুপদী ভাষা (Classical Language) হিসেবে স্বীকৃতি দেয়।"}, {"id": 16, "chapter": "৬. দিল্লি সুলতানাত ও মুঘল সাম্রাজ্য (Delhi Sultanate & Mughal Empire)", "shift": "25/03/2026 (Shift-03)", "en_q": "Select the INCORRECT statement about the policies of Jalaluddin Khalji.", "en_opts": ["He avoided harsh punishments, even to those who revolted against him.", "He put forward the view that the state should never be based on the willing support of the governed.", "He not only forgave those who revolted against him but at times even rewarded them to win their support.", "He tried to win the goodwill of the nobility by a policy of tolerance."], "bn_q": "জালালউদ্দিন খিলজির নীতিসমূহ সম্পর্কে ভুল বিবৃতিটি নির্বাচন করুন।", "bn_opts": ["তিনি কঠোর শাস্তি এড়িয়ে চলতেন, এমনকি যারা তাঁর বিরুদ্ধে বিদ্রোহ করেছিল তাদের প্রতিও।", "তিনি মত প্রকাশ করেছিলেন যে রাষ্ট্র কখনোই প্রজাদের স্বেচ্ছা সমর্থনের উপর ভিত্তি করে হওয়া উচিত নয়।", "তিনি শুধু বিদ্রোহীদের ক্ষমাই করেননি, বরং কখনও কখনও তাদের পুরস্কৃতও করতেন সমর্থন পাওয়ার জন্য।", "তিনি সহনশীলতার নীতির মাধ্যমে অভিজাতদের সদিচ্ছা অর্জনের চেষ্টা করেছিলেন।"], "ans": 1, "exp": "বিবৃতি B ভুল: খিলজি বংশের প্রতিষ্ঠাতা জালালউদ্দিন খিলজি দিল্লির প্রথম সুলতান যিনি ঘোষণা করেছিলেন যে রাষ্ট্র অবশ্যই শাসিত প্রজাদের স্বেচ্ছা সমর্থনের ওপর ভিত্তি করে পরিচালিত হওয়া উচিত। বাকি তিনটি বিবৃতি তাঁর উদার নীতির পক্ষে সঠিক।", "fact": "জালালউদ্দিন খিলজি ১২৯০ সালে কায়কোবাদকে সরিয়ে খিলজি বংশ প্রতিষ্ঠা করেন।"}, {"id": 17, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "27/03/2026 (Shift-02)", "en_q": "Which of the following statements is INCORRECT about the newspaper “The Hitavada”?", "en_opts": ["It was established at Nagpur in 1911", "It was an English daily newspaper", "It was the mouthpiece of the Ghadar movement", "It was founded by Gopal Krishna Gokhale"], "bn_q": "“দ্য হিতবাদা” সংবাদপত্র সম্পর্কে নিম্নলিখিত কোন বিবৃতিটি ভুল?", "bn_opts": ["এটি ১৯১১ সালে নাগপুরে প্রতিষ্ঠিত হয়েছিল", "এটি একটি ইংরেজি দৈনিক সংবাদপত্র ছিল", "এটি গদর আন্দোলনের মুখপত্র ছিল", "এটি গোপাল কৃষ্ণ গোখলে প্রতিষ্ঠা করেছিলেন"], "ans": 2, "exp": "বিবৃতি C ভুল: 'দ্য হিতবাদা' (The Hitavada) গদর আন্দোলনের মুখপত্র ছিল না। ১৯১১ সালে গোপাল কৃষ্ণ গোখলে নাগপুরে এই ইংরেজি দৈনিক সংবাদপত্রটি প্রতিষ্ঠা করেন। গদর আন্দোলনের পত্রিকা ছিল 'গদর' (Ghadar)।", "fact": "গোপাল কৃষ্ণ গোখলে ১৯০৫ সালে 'সার্ভেন্টস অফ ইন্ডিয়া সোসাইটি' প্রতিষ্ঠা করেছিলেন।"}, {"id": 18, "chapter": "১. প্রাগৈতিহাসিক যুগ ও সিন্ধু সভ্যতা (Prehistoric & IVC)", "shift": "18/03/2026 (Shift-02)", "en_q": "The archaeological site of Langhnaj in Gujarat, known for microlithic tools and evidence of hunting-gathering communities, is associated with which prehistoric cultural phase in India?", "en_opts": ["Chalcolithic culture", "Mesolithic culture", "Palaeolithic culture", "Neolithic culture"], "bn_q": "গুজরাটের লাংহনাজ প্রত্নস্থল, যা মাইক্রোলিথিক সরঞ্জাম এবং শিকার-সংগ্রাহক সম্প্রদায়ের প্রমাণের জন্য পরিচিত, ভারতের কোন প্রাগৈতিহাসিক সাংস্কৃতিক পর্যায়ের সাথে সম্পর্কিত?", "bn_opts": ["চালকোলিথিক সংস্কৃতি", "মেসোলিথিক সংস্কৃতি", "প্যালিওলিথিক সংস্কৃতি", "নিওলিথিক সংস্কৃতি"], "ans": 1, "exp": "গুজরাটের মেহসানা জেলায় অবস্থিত লাংহনাজ (Langhnaj) একটি অত্যন্ত গুরুত্বপূর্ণ মধ্যপ্রস্তর যুগীয় (Mesolithic) প্রত্নস্থল, যেখান থেকে প্রচুর ক্ষুদ্রাশ্মীয় (Microlithic) হাতিয়ার ও মানব কঙ্কাল আবিষ্কৃত হয়েছে।", "fact": "এইচ.ডি. সাঙ্কালিয়া লাংহনাজ প্রত্নস্থলে ব্যাপক খননকার্য পরিচালনা করেছিলেন।"}, {"id": 19, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "27/03/2026 (Shift-03)", "en_q": "Which of the following institutions was set up during the Swadeshi movement?", "en_opts": ["Bethune School", "Bengal National College", "Banaras Hindu University", "Shantiniketan"], "bn_q": "নিম্নলিখিত কোন প্রতিষ্ঠানটি স্বদেশী আন্দোলনের সময় প্রতিষ্ঠিত হয়েছিল?", "bn_opts": ["বেথুন স্কুল", "বেঙ্গল ন্যাশনাল কলেজ", "বানারস হিন্দু বিশ্ববিদ্যালয়", "শান্তিনিকেতন"], "ans": 1, "exp": "স্বদেশী আন্দোলনের সময় জাতীয় শিক্ষার প্রসারে ১৯০৬ সালের ১৪ই আগস্ট 'বেঙ্গল ন্যাশনাল কলেজ' (Bengal National College) প্রতিষ্ঠিত হয় এবং অরবিন্দ ঘোষ এর প্রথম অধ্যক্ষ নিযুক্ত হন।", "fact": "বেথুন স্কুল ১৮৪৯ সালে, শান্তিনিকেতন ১৯০১ সালে এবং বেনারস হিন্দু বিশ্ববিদ্যালয় ১৯১৬ সালে প্রতিষ্ঠিত হয়।"}, {"id": 20, "chapter": "৭. শিল্প, স্থাপত্য, সাহিত্য ও সংস্কৃতি (Art, Architecture & Culture)", "shift": "19/03/2026 (Shift-02)", "en_q": "Which feature of the 10th-century CE Lingaraja Temple in Bhubaneswar reflects the Nagara architectural style?", "en_opts": ["Curvilinear shikhara tower", "Stepped pyramid vimana", "Ornate gopuram entrance", "Circular stupa dome"], "bn_q": "ভুবনেশ্বরের ১০ম শতাব্দীর লিঙ্গরাজ মন্দিরের কোন বৈশিষ্ট্য নাগর স্থাপত্য শৈলীকে প্রতিফলিত করে?", "bn_opts": ["বক্ররেখাযুক্ত শিখর টাওয়ার", "ধাপযুক্ত পিরামিড আকৃতির বিমানা", "অলংকৃত গোপুরম প্রবেশদ্বার", "বৃত্তাকার স্তূপ গম্বুজ"], "ans": 0, "exp": "ভুবনেশ্বরের লিঙ্গরাজ মন্দির কলিঙ্গ স্থাপত্য শৈলীতে নির্মিত, যা উত্তর ভারতের নাগর স্থাপত্য শৈলীর একটি উপশাখা। এর প্রধান বৈশিষ্ট্য হলো বক্ররেখাযুক্ত শিখর বা 'রেখ দেউল' (Curvilinear shikhara tower)।", "fact": "লিঙ্গরাজ মন্দিরটি একাদশ শতাব্দীতে সোমবংশী রাজবংশের রাজা যযাতি কেশরী নির্মাণ সম্পন্ন করেন।"}, {"id": 21, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "22/03/2026 (Shift-03)", "en_q": "In which year was Bal Gangadhar Tilak arrested by the British authorities for writing a seditious article in the newspaper ‘Kesari’?", "en_opts": ["1907", "1908", "1909", "1910"], "bn_q": "কোন সালে বাল গঙ্গাধর তিলক ‘কেশরী’ সংবাদপত্রে রাষ্ট্রদ্রোহমূলক প্রবন্ধ লেখার জন্য ব্রিটিশদের দ্বারা গ্রেপ্তার হন?", "bn_opts": ["1907", "1908", "1909", "1910"], "ans": 1, "exp": "১৯০৮ সালে 'কেশরী' পত্রিকায় ক্ষুদিরাম বসু ও প্রফুল্ল চাকীর মজঃফরপুর বোমা হামলার সমর্থনে এবং ব্রিটিশ নীতির সমালোচনা করে প্রবন্ধ লেখার জন্য বাল গঙ্গাধর তিলককে গ্রেপ্তার করা হয় এবং ৬ বছরের কারাদণ্ড দিয়ে বার্মার মান্দালয় জেলে পাঠানো হয়।", "fact": "মান্দালয় জেলে বন্দি থাকাকালীন তিলক তাঁর বিখ্যাত 'গীতারহস্য' গ্রন্থটি রচনা করেন।"}, {"id": 22, "chapter": "৮. ইউরোপীয়দের আগমন ও প্রারম্ভিক বিদ্রোহ (Europeans & Early Uprisings)", "shift": "24/03/2026 (Shift-01)", "en_q": "In which year did the Vellore Mutiny take place?", "en_opts": ["1817 CE", "1857 CE", "1799 CE", "1806 CE"], "bn_q": "ভেলোর বিদ্রোহ কোন সালে সংঘটিত হয়েছিল?", "bn_opts": ["1817 CE", "1857 CE", "1799 CE", "1806 CE"], "ans": 3, "exp": "১৮০৬ সালের ১০ই জুলাই বর্তমান তামিলনাড়ুর ভেলোরে ভারতীয় সিপাহীরা ব্রিটিশ ইস্ট ইন্ডিয়া কোম্পানির নতুন পোশাকবিধি (পাগড়ি ও তিলক নিষিদ্ধ করা)-র প্রতিবাদে ভেলোর বিদ্রোহ সংঘটিত করে।", "fact": "ভেলোর বিদ্রোহকে ১৮৫৭ সালের মহাবিদ্রোহের পূর্বসূরি হিসেবে গণ্য করা হয়।"}, {"id": 23, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "27/03/2026 (Shift-03)", "en_q": "Which of the following samitis was founded by Ashwini Kumar Dutt in Barisal?", "en_opts": ["Anushilan Samiti", "Swadesh Bandhab Samiti", "Jugantar Samiti", "Bharat Mata Samiti"], "bn_q": "নিম্নলিখিত কোন সমিতিটি বরিশালে অশ্বিনী কুমার দত্ত প্রতিষ্ঠা করেছিলেন?", "bn_opts": ["অনুশীলন সমিতি", "স্বদেশ বন্ধব সমিতি", "যুগান্তর সমিতি", "ভারত মাতা সমিতি"], "ans": 1, "exp": "বঙ্গভঙ্গ বিরোধী স্বদেশী আন্দোলনের সময় (১৯০৫) অশ্বিনী কুমার দত্ত বরিশালে 'স্বদেশ বান্ধব সমিতি' (Swadesh Bandhab Samiti) প্রতিষ্ঠা করেন, যা গ্রামাঞ্চলে স্বদেশী প্রচার ও সমাজসেবায় অসামান্য ভূমিকা রাখে।", "fact": "অনুশীলন সমিতি প্রমথনাথ মিত্র (১৯০২) এবং যুগান্তর দল বারীন্দ্রকুমার ঘোষ ও ভূপেন্দ্রনাথ দত্ত (১৯০৬) প্রতিষ্ঠা করেন।"}, {"id": 24, "chapter": "৮. ইউরোপীয়দের আগমন ও প্রারম্ভিক বিদ্রোহ (Europeans & Early Uprisings)", "shift": "27/03/2026 (Shift-02)", "en_q": "The Poligar Rebellion took place in which part of India?", "en_opts": ["Tamil Nadu", "Maharashtra", "Bengal", "Punjab"], "bn_q": "পলিগার বিদ্রোহ ভারতের কোন অঞ্চলে সংঘটিত হয়েছিল?", "bn_opts": ["তামিলনাড়ু", "মহারাষ্ট্র", "বঙ্গ", "পাঞ্জাব"], "ans": 0, "exp": "পলিগার বিদ্রোহ (Poligar Rebellion, ১৭৯৯-১৮০৫) দক্ষিণ ভারতের তামিলনাড়ুর তিরুনেলভেলি অঞ্চলে বীরপাণ্ড্য কাট্টাবোম্মান ও মারুথু পাণ্ডিয়ার নেতৃত্বে ব্রিটিশ কর আদায়ের বিরুদ্ধে সংঘটিত হয়েছিল।", "fact": "পলিগাররা ছিলেন বিজয়নগর সাম্রাজ্যের অধীনস্থ সামন্ত শাসক ও সামরিক প্রধান।"}, {"id": 25, "chapter": "৭. শিল্প, স্থাপত্য, সাহিত্য ও সংস্কৃতি (Art, Architecture & Culture)", "shift": "16/03/2026 (Shift-02)", "en_q": "Who among the following was a prominent disciple of Ramanuja’s Sri Vaishnava tradition who played a significant role in spreading its Bhakti teachings to North India?", "en_opts": ["Ramanujacharya", "Namdev", "Madhvacharya", "Ramananda"], "bn_q": "নিম্নলিখিতদের মধ্যে কে রামানুজের শ্রী বৈষ্ণব পরম্পরার একজন বিশিষ্ট শিষ্য ছিলেন, যিনি উত্তর ভারতে এর ভক্তি শিক্ষার প্রসারে গুরুত্বপূর্ণ ভূমিকা পালন করেছিলেন?", "bn_opts": ["রামানুজাচার্য", "নামদেব", "মাধ্বাচার্য", "রামানন্দ"], "ans": 3, "exp": "রামানুজের শ্রী বৈষ্ণব পরম্পরার বিশিষ্ট সাধক রামানন্দ (Ramananda) দক্ষিণ ভারত থেকে উত্তর ভারতে ভক্তি আন্দোলনের বার্তা ছড়িয়ে দেন। কবীর, রবিদাস, ধন্না প্রমুখ তাঁর শিষ্য ছিলেন।", "fact": "রামানন্দই প্রথম ভক্তি সাধক যিনি সংস্কৃতের পরিবর্তে স্থানীয় হিন্দি ভাষায় তাঁর উপদেশ প্রচার করেন।"}, {"id": 26, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "18/03/2026 (Shift-03)", "en_q": "Which painting form is known for its monochromatic style using white pigment on mud walls?", "en_opts": ["Madhubani", "Warli", "Gond", "Pahari"], "bn_q": "কোন চিত্রকলার ধরনটি মাটির দেয়ালে সাদা রঙ ব্যবহার করে একরঙা শৈলীর জন্য পরিচিত?", "bn_opts": ["মধুবনী", "ওয়ারলি", "গোঁড", "পাহাড়ি"], "ans": 1, "exp": "মহারাষ্ট্রের ওয়ারলি (Warli) উপজাতির ঐতিহ্যবাহী চিত্রকলায় গেরুয়া মাটির দেয়ালে চালের গুঁড়ো ও আঠা দিয়ে তৈরি সাদা রঙ ব্যবহার করে জ্যামিতিক আকারে একরঙা (monochromatic) ছবি আঁকা হয়।", "fact": "মধুবনী বিহারের এবং গোঁড চিত্রকলা মধ্যপ্রদেশের বিখ্যাত লোকচিত্রকলা।"}, {"id": 27, "chapter": "৫. দক্ষিণ ভারতের রাজবংশ ও সংগম যুগ (South Indian Dynasties & Sangam)", "shift": "25/03/2026 (Shift-03)", "en_q": "Which of the following scholars introduced the concept of human development?", "en_opts": ["Mahbub-ul-Haq", "Amartya Sen", "Griffith Taylor", "Alexander Von Humboldt"], "bn_q": "নিম্নলিখিত কোন পণ্ডিত মানব উন্নয়নের ধারণা প্রবর্তন করেছিলেন?", "bn_opts": ["মাহবুব-উল-হক", "অমর্ত্য সেন", "গ্রিফিথ টেলর", "আলেকজান্ডার ভন হামবোল্ট"], "ans": 0, "exp": "পাকিস্তানি অর্থনীতিবিদ ডঃ মাহবুব-উল-হক (Mahbub-ul-Haq) ১৯৯০ সালে মানব উন্নয়নের (Human Development) ধারণা ও মানব উন্নয়ন সূচক (HDI) প্রবর্তন করেন, যাতে নোবেলজয়ী অমর্ত্য সেন গুরুত্বপূর্ণ তাত্ত্বিক সহায়তা দেন।", "fact": "১৯৯০ সালে ইউএনডিপি (UNDP) প্রথম মানব উন্নয়ন প্রতিবেদন (Human Development Report) প্রকাশ করে।"}, {"id": 28, "chapter": "৭. শিল্প, স্থাপত্য, সাহিত্য ও সংস্কৃতি (Art, Architecture & Culture)", "shift": "27/03/2026 (Shift-03)", "en_q": "Which of the following is/are famous Sun temples of India? I. Konark temple II. Modhera temple III. Martand temple Select the correct answer using the codes given below.", "en_opts": ["I and II Only", "I and III Only", "I, II and III", "I Only"], "bn_q": "নিম্নলিখিতগুলির মধ্যে কোনগুলি ভারতের বিখ্যাত সূর্য মন্দির? I. কোনার্ক মন্দির II. মোধেরা মন্দির III. মার্তণ্ড মন্দির নিচের কোড ব্যবহার করে সঠিক উত্তর নির্বাচন করুন।", "bn_opts": ["শুধুমাত্র I এবং II", "শুধুমাত্র I এবং III", "I, II এবং III", "শুধুমাত্র I"], "ans": 2, "exp": "ওড়িশার কোনার্ক সূর্য মন্দির (নরসিংহদেব প্রথম নির্মিত), গুজরাটের মোধেরা সূর্য মন্দির (সোলাঙ্কি রাজা ভীমদেব প্রথম নির্মিত) এবং জম্মু ও কাশ্মীরের মার্তণ্ড সূর্য মন্দির (ললিতাদিত্য মুক্তাপীড় নির্মিত)—তিনটিই ভারতের বিখ্যাত সূর্য মন্দির।", "fact": "কোনার্ক সূর্য মন্দিরকে ইউরোপীয় নাবিকরা 'ব্ল্যাক প্যাগোডা' (Black Pagoda) বলতেন।"}, {"id": 29, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "18/03/2026 (Shift-02)", "en_q": "Which of the following is INCORRECT about the Rampa Rebellion?", "en_opts": ["It was led by Alluri Sitarama Raju", "It was against forest laws and moneylenders", "It took place in present day Maharashtra", "It involved the use of guerrilla warfare tactics"], "bn_q": "নিম্নলিখিতগুলির মধ্যে রাম্পা বিদ্রোহ সম্পর্কে কোনটি ভুল?", "bn_opts": ["এটি আল্লুরি সীতারাম রাজুর নেতৃত্বে সংঘটিত হয়েছিল", "এটি বন আইন এবং মহাজনদের বিরুদ্ধে ছিল", "এটি বর্তমান মহারাষ্ট্রে সংঘটিত হয়েছিল", "এতে গেরিলা যুদ্ধ কৌশল ব্যবহৃত হয়েছিল"], "ans": 2, "exp": "বিবৃতি C ভুল: ১৯২২-২৪ সালে আল্লুরি সীতারাম রাজুর নেতৃত্বে রাম্পা বিদ্রোহ (Rampa Rebellion) বর্তমান অন্ধ্রপ্রদেশের গোদাবরী অঞ্চলে সংঘটিত হয়েছিল, মহারাষ্ট্রে নয়।", "fact": "১৮৮২ সালের মাদ্রাজ ফরেস্ট অ্যাক্টের বিরুদ্ধে আদিবাসীদের অধিকার রক্ষায় এই গেরিলা যুদ্ধ পরিচালিত হয়।"}, {"id": 30, "chapter": "২. বৈদিক যুগ, বৌদ্ধধর্ম ও মহাজনপদ (Vedic, Buddhism & Magadha)", "shift": "19/03/2026 (Shift-01)", "en_q": "Which Buddhist text, from the 1st century BCE, records the dialogues of the Buddha?", "en_opts": ["Vinaya Pitaka", "Abhidhamma Pitaka", "Sutta Pitaka", "Jataka Tales"], "bn_q": "খ্রিস্টপূর্ব ১ম শতাব্দীর কোন বৌদ্ধ গ্রন্থে বুদ্ধের সংলাপগুলি লিপিবদ্ধ রয়েছে?", "bn_opts": ["বিনয় পিটক", "অভিধর্ম পিটক", "সূত্র পিটক", "জাতক কাহিনি"], "ans": 2, "exp": "ত্রিপিটকের অন্যতম প্রধান গ্রন্থ 'সূত্র পিটক' (Sutta Pitaka)-এ গৌতম বুদ্ধের উপদেশ ও সংলাপগুলি পাঁচটি নিকায়ে (দীঘ, মজ্ঝিম, সংযুক্ত, অঙ্গুত্তর ও খুদ্দক নিকায়) সংকলিত রয়েছে।", "fact": "বিনয় পিটকে বৌদ্ধ সংঘের নিয়মাবলি এবং অভিধর্ম পিটকে বৌদ্ধ দর্শনের দার্শনিক ব্যাখ্যা রয়েছে।"}, {"id": 31, "chapter": "৫. দক্ষিণ ভারতের রাজবংশ ও সংগম যুগ (South Indian Dynasties & Sangam)", "shift": "22/03/2026 (Shift-02)", "en_q": "Which Sangam text, from the 2nd century CE, is an epic about a chaste wife’s devotion?", "en_opts": ["Pattuppattu", "Tolkappiyam", "Manimekalai", "Silappatikaram"], "bn_q": "২য় শতাব্দীর কোন সংগম গ্রন্থটি এক সতী স্ত্রীর ভক্তির উপর ভিত্তি করে একটি মহাকাব্য?", "bn_opts": ["পাত্তুপাট্টু", "তোলকাপ্পিয়ম", "মণিমেকলাই", "শিলাপ্পদিকারম"], "ans": 3, "exp": "ইলাঙ্গো আদিগাল রচিত সংগম সাহিত্যের বিখ্যাত মহাকাব্য 'শিলাপ্পদিকারম' (Silappatikaram)-এ কোভালান ও তাঁর সতী স্ত্রী কান্নাগীর আত্মত্যাগ ও ভক্তির কাহিনি বর্ণিত হয়েছে।", "fact": "মণিমেকলাই হলো শিলাপ্পদিকারমের পরবর্তী কাহিনি, যা শীতলাই সাত্তানার রচনা করেন।"}, {"id": 32, "chapter": "৪. গুপ্ত, বর্ধন ও আদি-মধ্যযুগীয় ভারত (Gupta, Vardhana & Early Medieval)", "shift": "24/03/2026 (Shift-02)", "en_q": "Which of the following rulers of the Gurjara-Pratihara dynasty is credited with resisting Arab invasions effectively?", "en_opts": ["Ramabhadra", "Nagabhata I", "Mihira Bhoja", "Yasovarman I"], "bn_q": "গুর্জর-প্রতিহার রাজবংশের কোন শাসক আরব আক্রমণ প্রতিহত করার জন্য পরিচিত?", "bn_opts": ["রামভদ্র", "নাগভট্ট প্রথম", "মিহির ভোজ", "যশোবর্মন প্রথম"], "ans": 1, "exp": "গুর্জর-প্রতিহার রাজবংশের প্রকৃত প্রতিষ্ঠাতা প্রথম নাগভট্ট (Nagabhata I) অষ্টম শতাব্দীতে সিন্ধু অঞ্চল থেকে আগত আরব আক্রমণকারীদের সফলভাবে প্রতিহত করে পশ্চিম ভারতকে রক্ষা করেছিলেন।", "fact": "গ্বালিয়র প্রশস্তিতে প্রথম নাগভট্টকে ম্লেচ্ছ (আরব) আক্রমণকারীদের ধ্বংসকারী হিসেবে বর্ণনা করা হয়েছে।"}, {"id": 33, "chapter": "১. প্রাগৈতিহাসিক যুগ ও সিন্ধু সভ্যতা (Prehistoric & IVC)", "shift": "22/03/2026 (Shift-03)", "en_q": "What was the dominant type of economy in the Harappan heartland?", "en_opts": ["Hunting-gathering", "Agro-pastoral", "Spiritual-centric", "Trade-based economy"], "bn_q": "হরপ্পা অঞ্চলের প্রধান অর্থনীতির ধরন কী ছিল?", "bn_opts": ["শিকার-সংগ্রহ", "কৃষি-গবাদিপশু ভিত্তিক", "আধ্যাত্মিক কেন্দ্রিক", "বাণিজ্যভিত্তিক অর্থনীতি"], "ans": 1, "exp": "হরপ্পা সভ্যতার মূল ভূখণ্ডে কৃষি ও পশুপালন ভিত্তিক (Agro-pastoral) অর্থনীতি ছিল প্রধান ভিত্তি, যার উদ্বৃত্ত ফসলের ওপর নির্ভর করে নগরায়ন ও বাণিজ্য গড়ে উঠেছিল।", "fact": "হরপ্পাবাসীরা গম, যব, মটর, তিল ও কার্পাস (তুলা) চাষ করত; পৃথিবীতে তারাই প্রথম তুলা উৎপাদন করে।"}, {"id": 34, "chapter": "৮. ইউরোপীয়দের আগমন ও প্রারম্ভিক বিদ্রোহ (Europeans & Early Uprisings)", "shift": "16/03/2026 (Shift-03)", "en_q": "Who jointly led the first ever no-tax campaign against the British Government in Bengal during the 1838-1848 Farazi Movement?", "en_opts": ["Shariatullah Khan and Dadu Mian", "Sidhu Murmu and Kanhu Murmu", "Titu Mir and Syed Ahmad Barelvi", "Kunwar Singh and Amar Singh"], "bn_q": "১৮৩৮-১৮৪৮ সালের ফরায়েজি আন্দোলনের সময় বাংলায় ব্রিটিশ সরকারের বিরুদ্ধে প্রথম কর-বিরোধী আন্দোলনের নেতৃত্ব কে যৌথভাবে দিয়েছিলেন?", "bn_opts": ["শরিয়তুল্লাহ খান এবং দাদু মিয়াঁ", "সিধু মুর্মু এবং কানহু মুর্মু", "টিটু মীর এবং সৈয়দ আহমদ বেরেলভী", "কুনওয়ার সিং এবং অমর সিং"], "ans": 0, "exp": "হাজী শরিয়তুল্লাহ ও তাঁর পুত্র দুদু মিয়াঁর (Dadu Mian) নেতৃত্বে ১৮৩৮-১৮৪৮ সালে বাংলায় ফরায়েজি আন্দোলনের সময় ব্রিটিশ সরকার ও জমিদারদের বিরুদ্ধে কর-বিরোধী (No-tax) আন্দোলন পরিচালিত হয়।", "fact": "১৮১৮ সালে হাজী শরিয়তুল্লাহ পূর্ববঙ্গে ফরায়েজি আন্দোলনের সূচনা করেন।"}, {"id": 35, "chapter": "৩. মৌর্য ও মৌর্যোত্তর যুগ (Mauryan & Post-Mauryan)", "shift": "17/03/2026 (Shift-03)", "en_q": "Ashoka was the viceroy of which region under his father Bindusara’s reign?", "en_opts": ["Pataliputra", "Saurashtra", "Tosali", "Ujjain"], "bn_q": "অশোক তাঁর পিতা বিন্দুসারের শাসনকালে কোন অঞ্চলের ভাইসরয় ছিলেন?", "bn_opts": ["পাটলিপুত্র", "সৌরাষ্ট্র", "তোসালি", "উজ্জয়িনী"], "ans": 3, "exp": "মৌর্য সম্রাট বিন্দুসারের রাজত্বকালে যুবরাজ অশোক প্রথমে তক্ষশীলা এবং পরবর্তীকালে অবন্তী প্রদেশের রাজধানী উজ্জয়িনীর (Ujjain) ভাইসরয় বা শাসনকর্তা নিযুক্ত হয়েছিলেন।", "fact": "সিংহাসনে আরোহণের পর অশোক ২৬১ খ্রিস্টপূর্বাব্দে কলিঙ্গ যুদ্ধ জয় করেন।"}, {"id": 36, "chapter": "৫. দক্ষিণ ভারতের রাজবংশ ও সংগম যুগ (South Indian Dynasties & Sangam)", "shift": "24/03/2026 (Shift-02)", "en_q": "The founder of the Chola empire, Vijayalaya, was the feudatory of which of the following South Indian powers?", "en_opts": ["Chalukyas", "Vakatakas", "Pallavas", "Gangas"], "bn_q": "চোল সাম্রাজ্যের প্রতিষ্ঠাতা বিজয়ালয় নিম্নলিখিত কোন দক্ষিণ ভারতীয় শক্তির অধীনস্থ ছিলেন?", "bn_opts": ["চালুক্য", "বাকাটক", "পল্লব", "গঙ্গ"], "ans": 2, "exp": "নবম শতাব্দীতে সাম্রাজ্যবাদী চোল বংশের প্রতিষ্ঠাতা বিজয়ালয় (Vijayalaya) প্রথমে কাঞ্চির পল্লবদের সামন্ত বা অধীনস্থ শাসক ছিলেন এবং ৮৫০ খ্রিস্টাব্দে তাঞ্জাভুর দখল করে স্বাধীন চোল শক্তির ভিত্তি স্থাপন করেন।", "fact": "বিজয়ালয় তাঞ্জাভুরে নিশুম্ভসূদিনী দেবীর মন্দির নির্মাণ করেছিলেন।"}, {"id": 37, "chapter": "৬. দিল্লি সুলতানাত ও মুঘল সাম্রাজ্য (Delhi Sultanate & Mughal Empire)", "shift": "18/03/2026 (Shift-03)", "en_q": "Which of the following rulers built Tughlaqabad Fort in 1321?", "en_opts": ["Muhammad bin Tughlaq", "Firoz Shah Tughlaq", "Ghiyasuddin Tughlaq", "Alauddin Khalji"], "bn_q": "১৩২১ সালে তুঘলকাবাদ দুর্গ কে নির্মাণ করেছিলেন?", "bn_opts": ["মুহাম্মদ বিন তুঘলক", "ফিরোজ শাহ তুঘলক", "গিয়াসউদ্দিন তুঘলক", "আলাউদ্দিন খিলজি"], "ans": 2, "exp": "তুঘলক রাজবংশের প্রতিষ্ঠাতা গিয়াসউদ্দিন তুঘলক ১৩২১ সালে দিল্লিতে দুর্ভেদ্য 'তুঘলকাবাদ দুর্গ' (Tughlaqabad Fort) নির্মাণ করেন।", "fact": "গিয়াসউদ্দিন তুঘলক 'গাজী মালিক' নামেও পরিচিত ছিলেন এবং তিনিই প্রথম সুলতান যিনি 'গাজী' উপাধি গ্রহণ করেন।"}, {"id": 38, "chapter": "৫. দক্ষিণ ভারতের রাজবংশ ও সংগম যুগ (South Indian Dynasties & Sangam)", "shift": "24/03/2026 (Shift-03)", "en_q": "Which of the following dynasties is associated with the Thousand Pillars Temple at Warangal built in the 12th century?", "en_opts": ["Kakatiya dynasty", "Rashtrakuta dynasty", "Chalukya dynasty", "Hoysala dynasty"], "bn_q": "১২শ শতকে নির্মিত ওয়ারাঙ্গলের হাজার স্তম্ভ মন্দির কোন রাজবংশের সাথে যুক্ত?", "bn_opts": ["কাকতীয় রাজবংশ", "রাষ্ট্রকূট রাজবংশ", "চালুক্য রাজবংশ", "হোয়সালা রাজবংশ"], "ans": 0, "exp": "দ্বাদশ শতাব্দীতে (১১৬৩ খ্রিস্টাব্দে) কাকতীয় রাজবংশের রাজা রুদ্রদেব তেলেঙ্গানার ওয়ারাঙ্গল (হনমকোন্ডা)-এ বিখ্যাত 'হাজার স্তম্ভ মন্দির' (Thousand Pillars Temple) নির্মাণ করেন।", "fact": "এই মন্দিরটি শিব, বিষ্ণু ও সূর্য দেবতার উদ্দেশ্যে উৎসর্গীকৃত এবং তারকাকৃতি (star-shaped) মঞ্চের ওপর নির্মিত।"}, {"id": 39, "chapter": "৫. দক্ষিণ ভারতের রাজবংশ ও সংগম যুগ (South Indian Dynasties & Sangam)", "shift": "27/03/2026 (Shift-01)", "en_q": "What was a major administrative feature in the military governance system of early South Indian kingdoms, such as the Chalukyas and Rashtrakutas?", "en_opts": ["Feudatory chiefs were assigned military and administrative duties", "Temple authorities directly recruited soldiers for village defence", "District leaders were rotated annually by royal decree", "Military governance was entirely centralised under the royal council"], "bn_q": "চালুক্য ও রাষ্ট্রকূটদের মতো প্রাচীন দক্ষিণ ভারতীয় রাজ্যগুলির সামরিক প্রশাসনে প্রধান বৈশিষ্ট্য কী ছিল?", "bn_opts": ["সামন্ত প্রধানদের সামরিক ও প্রশাসনিক দায়িত্ব দেওয়া হত", "মন্দির কর্তৃপক্ষ সরাসরি গ্রামের প্রতিরক্ষার জন্য সৈন্য নিয়োগ করত", "জেলা নেতাদের প্রতি বছর রাজ আদেশে পরিবর্তন করা হত", "সামরিক প্রশাসন সম্পূর্ণরূপে রাজকীয় পরিষদের অধীনে কেন্দ্রীভূত ছিল"], "ans": 0, "exp": "চালুক্য ও রাষ্ট্রকূটদের মতো প্রাচীন দক্ষিণ ভারতীয় রাজ্যগুলিতে সামরিক প্রশাসন বিকেন্দ্রীকৃত ছিল; সামন্ত প্রধানদের (Feudatory chiefs) সামরিক বাহিনী রক্ষণাবেক্ষণ ও স্থানীয় প্রশাসনের দায়িত্ব দেওয়া হতো।", "fact": "রাষ্ট্রকূটরা নিজেরাও প্রথমে বাদামির চালুক্যদের সামন্ত ছিলেন।"}, {"id": 40, "chapter": "৯. সামাজিক ও ধর্মীয় সংস্কার আন্দোলন (Socio-Religious Reforms)", "shift": "25/03/2026 (Shift-02)", "en_q": "Which of the following freedom fighters led the Mahad Satyagraha in 1927?", "en_opts": ["Jyotirao Phule", "E V Ramaswamy Naicker", "B R Ambedkar", "K Kelappan"], "bn_q": "১৯২৭ সালে মাহাড সত্যাগ্রহের নেতৃত্ব কে দিয়েছিলেন?", "bn_opts": ["জ্যোতিরাও ফুলে", "ই ভি রামস্বামী নাইকার", "বি আর আম্বেদকর", "কে কেলাপ্পন"], "ans": 2, "exp": "১৯২৭ সালের ২০শে মার্চ ডঃ বি.আর. আম্বেদকর মহারাষ্ট্রের রায়গড় জেলার মাহাডে চাভদার পুকুরের জল অস্পৃশ্যদের ব্যবহারের অধিকার প্রতিষ্ঠার জন্য ঐতিহাসিক 'মাহাড সত্যাগ্রহ' পরিচালনা করেন।", "fact": "এই আন্দোলনের সময় আম্বেদকর জাতিভেদ ও বৈষম্যের প্রতিবাদে মনুস্মৃতি দহন করেছিলেন।"}, {"id": 41, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "22/03/2026 (Shift-02)", "en_q": "Which of the following Act first provided for the Indian representation in the legislative process?", "en_opts": ["Charter Act, 1853", "Government of India Act, 1858", "Indian Councils Act, 1861", "Pitts India Act, 1784"], "bn_q": "নিম্নলিখিত কোন আইন প্রথমবারের মতো আইন প্রণয়ন প্রক্রিয়ায় ভারতীয় প্রতিনিধিত্বের ব্যবস্থা করেছিল?", "bn_opts": ["চার্টার আইন, ১৮৫৩", "ভারত শাসন আইন, ১৮৫৮", "ভারতীয় কাউন্সিল আইন, ১৮৬১", "পিটস ইন্ডিয়া আইন, ১৭৮৪"], "ans": 2, "exp": "১৮৬১ সালের ভারতীয় কাউন্সিল আইন (Indian Councils Act, 1861) প্রথমবারের মতো ভাইসরয়ের আইন পরিষদে বেসরকারি সদস্য হিসেবে ভারতীয়দের মনোনয়নের মাধ্যমে আইন প্রণয়ন প্রক্রিয়ায় ভারতীয় প্রতিনিধিত্বের সূচনা করে।", "fact": "লর্ড ক্যানিং ১৮৬২ সালে বেনারসের রাজা, পাতিয়ালার মহারাজা এবং স্যার দিনকর রাওকে আইন পরিষদে মনোনীত করেন।"}, {"id": 42, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "27/03/2026 (Shift-01)", "en_q": "Who among the following leaders founded the Indian National Association in 1876?", "en_opts": ["Surendranath Banerjee and Ananda Mohan Bose", "Dadabhai Naoroji and Gopal Krishna Gokhale", "Dadabhai Naoroji and Debendranath Tagore", "Bal Gangadhar Tilak and Bipin Chandra Pal"], "bn_q": "১৮৭৬ সালে ইন্ডিয়ান ন্যাশনাল অ্যাসোসিয়েশন কে প্রতিষ্ঠা করেছিলেন?", "bn_opts": ["সুরেন্দ্রনাথ বন্দ্যোপাধ্যায় এবং আনন্দ মোহন বসু", "দাদাভাই নওরোজি এবং গোপাল কৃষ্ণ গোখলে", "দাদাভাই নওরোজি এবং দেবেন্দ্রনাথ ঠাকুর", "বাল গঙ্গাধর তিলক এবং বিপিন চন্দ্র পাল"], "ans": 0, "exp": "১৮৭৬ সালের ২৬শে জুলাই কলকাতায় সুরেন্দ্রনাথ বন্দ্যোপাধ্যায় এবং আনন্দমোহন বসু 'ইন্ডিয়ান অ্যাসোসিয়েশন' বা ভারত সভা প্রতিষ্ঠা করেন, যা জাতীয় কংগ্রেসের পূর্বসূরি ছিল।", "fact": "১৮৮৬ সালে ইন্ডিয়ান ন্যাশনাল অ্যাসোসিয়েশন ভারতীয় জাতীয় কংগ্রেসের সাথে একীভূত হয়।"}, {"id": 43, "chapter": "৪. গুপ্ত, বর্ধন ও আদি-মধ্যযুগীয় ভারত (Gupta, Vardhana & Early Medieval)", "shift": "16/03/2026 (Shift-02)", "en_q": "Who were the \"Samantas\" in the post-Gupta period?", "en_opts": ["Religious heads", "Farmers", "Architects", "Feudal lords"], "bn_q": "গুপ্ত-পরবর্তী যুগে \"সমন্ত\" কারা ছিলেন?", "bn_opts": ["ধর্মীয় প্রধান", "কৃষক", "স্থপতি", "সামন্ত প্রভু"], "ans": 3, "exp": "গুপ্ত-পরবর্তী যুগে 'সামন্ত' (Samantas) ছিলেন রাজার অধীনস্থ সামন্ত প্রভু বা আঞ্চলিক শাসক, যারা রাজাকে কর ও সামরিক সহায়তা প্রদান করতেন এবং নিজ এলাকায় স্বায়ত্তশাসন ভোগ করতেন।", "fact": "রাজার দুর্বলতার সুযোগ নিয়ে অনেক সামন্ত পরবর্তীকালে 'মহাসামন্ত' বা স্বাধীন রাজায় পরিণত হন।"}, {"id": 44, "chapter": "৩. মৌর্য ও মৌর্যোত্তর যুগ (Mauryan & Post-Mauryan)", "shift": "19/03/2026 (Shift-02)", "en_q": "King Kharavela belonged to which of the following dynasties?", "en_opts": ["Kanva dynasty", "Chedi dynasty", "Satavahana dynasty", "Shunga dynasty"], "bn_q": "রাজা খারবেল কোন রাজবংশের অন্তর্গত ছিলেন?", "bn_opts": ["কান্ব রাজবংশ", "চেদি রাজবংশ", "সাতবাহন রাজবংশ", "শুঙ্গ রাজবংশ"], "ans": 1, "exp": "কলিঙ্গের পরাক্রমশালী রাজা খারবেল (Kharavela) খ্রিস্টপূর্ব প্রথম শতাব্দীতে চেদি (Chedi) বা মহামেঘবাহন রাজবংশের শাসক ছিলেন এবং তিনি জৈন ধর্মের পৃষ্ঠপোষক ছিলেন।", "fact": "ওড়িশার উদয়গিরির হাতিগুম্ফা শিলালিপি থেকে রাজা খারবেলের রাজত্বকালের বিস্তারিত বিবরণ পাওয়া যায়।"}, {"id": 45, "chapter": "৪. গুপ্ত, বর্ধন ও আদি-মধ্যযুগীয় ভারত (Gupta, Vardhana & Early Medieval)", "shift": "17/03/2026 (Shift-01)", "en_q": "Which dynasty ruled over Kannauj during the Tripartite Struggle?", "en_opts": ["Rashtrakutas", "Chalukyas", "Palas - Cholas", "Gurjara-Pratiharas"], "bn_q": "ত্রিপাক্ষিক সংগ্রামের সময় কান্নৌজে কোন রাজবংশ শাসন করেছিল?", "bn_opts": ["রাষ্ট্রকূট", "চালুক্য", "পাল - চোল", "গুর্জর-প্রতিহার"], "ans": 3, "exp": "অষ্টম থেকে দশম শতাব্দী পর্যন্ত উত্তর ভারতের কনৌজের অধিকার নিয়ে পাল, গুর্জর-প্রতিহার ও রাষ্ট্রকূটদের মধ্যে ত্রিপক্ষীয় সংগ্রাম চলে এবং শেষ পর্যন্ত গুর্জর-প্রতিহাররা কনৌজে স্থায়ী শাসন প্রতিষ্ঠা করে।", "fact": "নাগভট্ট দ্বিতীয় কনৌজ দখল করে প্রতিহার সাম্রাজ্যের রাজধানীতে পরিণত করেন।"}, {"id": 46, "chapter": "৬. দিল্লি সুলতানাত ও মুঘল সাম্রাজ্য (Delhi Sultanate & Mughal Empire)", "shift": "27/03/2026 (Shift-03)", "en_q": "What is the dominant form of decoration employed in Sultanate buildings?", "en_opts": ["Toranas", "Amalaka", "Arabesque", "Kalasha"], "bn_q": "সুলতানাত স্থাপত্যে প্রধান অলংকরণের ধরন কী?", "bn_opts": ["তোরণ", "আমলক", "আরাবেস্ক", "কলশ"], "ans": 2, "exp": "ইসলামে জীবজন্তু বা মানুষের প্রতিকৃতি আঁকা নিষিদ্ধ হওয়ায় দিল্লি সুলতানাত স্থাপত্যে জ্যামিতিক নকশা, ফুল-লতাপাতা ও ক্যালিগ্রাফির সমন্বয়ে গঠিত 'আরাবেস্ক' (Arabesque) অলংকরণ প্রধানত ব্যবহৃত হতো।", "fact": "তোরণ, আমলক ও কলশ হিন্দু মন্দির স্থাপত্যের বৈশিষ্ট্য।"}, {"id": 47, "chapter": "২. বৈদিক যুগ, বৌদ্ধধর্ম ও মহাজনপদ (Vedic, Buddhism & Magadha)", "shift": "18/03/2026 (Shift-02)", "en_q": "Which of the following was a function of the Vaishya class in later Vedic society?", "en_opts": ["Ritual specialists", "Subordinated class", "Ruling class", "Producing class"], "bn_q": "পরবর্তী বৈদিক সমাজে বৈশ্য শ্রেণির কাজ কী ছিল?", "bn_opts": ["আচার বিশেষজ্ঞ", "অধীনস্থ শ্রেণি", "শাসক শ্রেণি", "উৎপাদনকারী শ্রেণি"], "ans": 3, "exp": "পরবর্তী বৈদিক সমাজে চারটি বর্ণের মধ্যে বৈশ্য (Vaishya) শ্রেণি ছিল প্রধান উৎপাদনকারী ও করদাতা শ্রেণি, যারা কৃষি, পশুপালন ও ব্যবসা-বাণিজ্যের সাথে যুক্ত ছিল।", "fact": "ব্রাহ্মণরা যজ্ঞ ও শিক্ষাদান, ক্ষত্রিয়রা শাসন ও যুদ্ধ এবং শূদ্ররা সেবামূলক কাজ করত।"}, {"id": 48, "chapter": "৮. ইউরোপীয়দের আগমন ও প্রারম্ভিক বিদ্রোহ (Europeans & Early Uprisings)", "shift": "22/03/2026 (Shift-03)", "en_q": "Who was the leader of the Paika Rebellion of 1817, a significant early armed resistance against British East India Company rule in Odisha?", "en_opts": ["Bakshi Jagabandhu", "Sidhu Murmu", "Chittu Singh", "Alluri Sitarama Raju"], "bn_q": "১৮১৭ সালের পাইকা বিদ্রোহের নেতা কে ছিলেন?", "bn_opts": ["বকশী জগবন্ধু", "সিধু মুর্মু", "চিট্টু সিং", "আল্লুরি সীতারাম রাজু"], "ans": 0, "exp": "১৮১৭ সালে ওড়িশার খোরধায় বকশী জগবন্ধু বিদ্যাধরের (Bakshi Jagabandhu) নেতৃত্বে ঐতিহ্যবাহী সামরিক মিলিশিয়া 'পাইক'রা ব্রিটিশ ইস্ট ইন্ডিয়া কোম্পানির ভূমি ও লবণ নীতির বিরুদ্ধে পাইকা বিদ্রোহ সংঘটিত করে।", "fact": "অনেক ঐতিহাসিক পাইকা বিদ্রোহকে ভারতের প্রথম সংগঠিত সশস্ত্র স্বাধীনতা সংগ্রাম বলে অভিহিত করেন।"}, {"id": 49, "chapter": "৩. মৌর্য ও মৌর্যোত্তর যুগ (Mauryan & Post-Mauryan)", "shift": "25/03/2026 (Shift-03)", "en_q": "Which of the following officials in the Mauryan administration was primarily responsible for supervising state agriculture and cultivation on crown lands?", "en_opts": ["Panyadhyaksha", "Samaharta", "Aksapatalaadhyaksha", "Sitadhyaksha"], "bn_q": "মৌর্য প্রশাসনে কোন কর্মকর্তা রাষ্ট্রের কৃষি ও রাজভূমির চাষাবাদের তত্ত্বাবধান করতেন?", "bn_opts": ["পণ্যাধ্যক্ষ", "সমাহর্তা", "অক্সপাতালাধ্যক্ষ", "সীতাধ্যক্ষ"], "ans": 3, "exp": "মৌর্য প্রশাসনে 'সীতাধ্যক্ষ' (Sitadhyaksha) ছিলেন রাষ্ট্রীয় কৃষি দপ্তরের প্রধান কর্মকর্তা, যিনি রাজার খাসজমি (সীতা ভূমি)-তে চাষাবাদ ও কৃষি উৎপাদনের তত্ত্বাবধান করতেন।", "fact": "পণ্যাধ্যক্ষ বাণিজ্য ও মূল্য নিয়ন্ত্রণ, সমাহর্তা রাজস্ব সংগ্রহ এবং অক্ষপটলাধ্যক্ষ হিসাব ও নথিপত্র রক্ষণাবেক্ষণ করতেন।"}, {"id": 50, "chapter": "৯. সামাজিক ও ধর্মীয় সংস্কার আন্দোলন (Socio-Religious Reforms)", "shift": "17/03/2026 (Shift-02)", "en_q": "Which of the following statements is INCORRECT regarding the Atmiya Sabha?", "en_opts": ["The Atmiya Sabha was established in 1824", "The Atmiya Sabha laid the foundation for the Brahmo Samaj", "The Atmiya Sabha was established at Calcutta", "The Atmiya Sabha was founded by Raja Ram Mohan Roy"], "bn_q": "আত্মীয় সভা সম্পর্কে নিম্নলিখিত কোন বিবৃতিটি ভুল?", "bn_opts": ["আত্মীয় সভা ১৮২৪ সালে প্রতিষ্ঠিত হয়েছিল", "আত্মীয় সভা ব্রাহ্ম সমাজের ভিত্তি স্থাপন করেছিল", "আত্মীয় সভা কলকাতায় প্রতিষ্ঠিত হয়েছিল", "আত্মীয় সভা রাজা রামমোহন রায় প্রতিষ্ঠা করেছিলেন"], "ans": 0, "exp": "বিবৃতি A ভুল: রাজা রামমোহন রায় ১৮২৪ সালে নয়, বরং ১৮১৪ (মতান্তরে ১৮১৫) সালে কলকাতায় একেশ্বরবাদ ও সমাজসংস্কার প্রচারের উদ্দেশ্যে 'আত্মীয় সভা' প্রতিষ্ঠা করেন।", "fact": "পরবর্তীকালে ১৮২৮ সালে রাজা রামমোহন রায় ব্রাহ্ম সভা (পরে ব্রাহ্ম সমাজ) প্রতিষ্ঠা করেন।"}, {"id": 51, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "27/03/2026 (Shift-01)", "en_q": "Which of the following nationalists co-founded and became the president of the Congress-Khilafat Swarajya Party, after a fall off with the Indian National Congress?", "en_opts": ["Mukhtar Ahmed Ansari", "Ajmal Khan", "Motilal Nehru", "Chittaranjan Das"], "bn_q": "নিম্নলিখিত কোন জাতীয়তাবাদী কংগ্রেস-খিলাফত স্বরাজ্য পার্টির সহ-প্রতিষ্ঠাতা এবং সভাপতি ছিলেন?", "bn_opts": ["মুখতার আহমেদ আনসারি", "আজমল খান", "মতিলাল নেহরু", "চিত্তরঞ্জন দাস"], "ans": 3, "exp": "অসহযোগ আন্দোলন প্রত্যাহারের পর কংগ্রেসের অভ্যন্তরীণ মতবিরোধের জেরে ১৯২৩ সালের ১লা জানুয়ারি দেশবন্ধু চিত্তরঞ্জন দাস (সভাপতি) ও মতিলাল নেহরু (সম্পাদক) 'কংগ্রেস-খিলাফত স্বরাজ্য পার্টি' বা স্বরাজ্য দল প্রতিষ্ঠা করেন।", "fact": "১৯২২ সালের গয়া কংগ্রেস অধিবেশনের পর স্বরাজ্য দল গঠনের সিদ্ধান্ত নেওয়া হয়।"}, {"id": 52, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "24/03/2026 (Shift-02)", "en_q": "Who among the following was NOT sentenced to death in the Kakori Conspiracy Case (1925)?", "en_opts": ["Sachindra Nath Bakshi", "Roshan Singh", "Ashfaqulla Khan", "Rajendra Lahiri"], "bn_q": "কাকোরি ষড়যন্ত্র মামলায় (১৯২৫) নিম্নলিখিতদের মধ্যে কে মৃত্যুদণ্ডে দণ্ডিত হননি?", "bn_opts": ["সচিন্দ্র নাথ বক্সী", "রোশন সিং", "আশফাকুল্লা খান", "রাজেন্দ্র লাহিড়ী"], "ans": 0, "exp": "১৯২৫ সালের কাকোরি ট্রেন ডাকাতি মামলায় রামপ্রসাদ বিসমিল, আশফাকুল্লা খান, রোশন সিং এবং রাজেন্দ্র লাহিড়ীকে মৃত্যুদণ্ড দেওয়া হয়েছিল। সচিন্দ্র নাথ বক্সীকে যাবজ্জীবন কারাদণ্ড (কালাপানি) দেওয়া হয়।", "fact": "হিন্দুস্তান রিপাবলিকান অ্যাসোসিয়েশন (HRA)-এর বিপ্লবীরা ১৯২৫ সালের ৯ই আগস্ট কাকোরিতে সরকারি কোষাগার লুট করেছিলেন।"}, {"id": 53, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "19/03/2026 (Shift-01)", "en_q": "Pandit Jawaharlal Nehru described which of the following as the “temple(s) of modern India”?", "en_opts": ["Dams", "Hospitals", "Parliament", "Schools"], "bn_q": "পণ্ডিত জওহরলাল নেহরু নিম্নলিখিত কোনটিকে “আধুনিক ভারতের মন্দির” বলে বর্ণনা করেছিলেন?", "bn_opts": ["বাঁধ", "হাসপাতাল", "সংসদ", "বিদ্যালয়"], "ans": 0, "exp": "ভারতের প্রথম প্রধানমন্ত্রী পণ্ডিত জওহরলাল নেহরু ভাকরা-নাঙ্গাল বাঁধ উদ্বোধনের সময় বৃহৎ বহুমুখী নদী বাঁধগুলিকে (Dams) 'আধুনিক ভারতের মন্দির' (Temples of Modern India) বলে অভিহিত করেছিলেন।", "fact": "ভাকরা-নাঙ্গাল বাঁধ শতদ্রু (Sutlej) নদীর ওপর নির্মিত।"}, {"id": 54, "chapter": "৬. দিল্লি সুলতানাত ও মুঘল সাম্রাজ্য (Delhi Sultanate & Mughal Empire)", "shift": "22/03/2026 (Shift-02)", "en_q": "In the Mansabdari system introduced by Akbar, the term Mansab refers to which of the following?", "en_opts": ["Spiritual leadership program", "Rank or position of an official", "Calendar for revenue collection", "Standardized land revenue assessment"], "bn_q": "আকবর প্রবর্তিত মনসবদারি ব্যবস্থায় ‘মনসব’ শব্দটি কী নির্দেশ করে?", "bn_opts": ["আধ্যাত্মিক নেতৃত্ব কর্মসূচি", "কর্মকর্তার পদ বা মর্যাদা", "রাজস্ব সংগ্রহের ক্যালেন্ডার", "মানসম্মত ভূমি রাজস্ব নির্ধারণ"], "ans": 1, "exp": "সম্রাট আকবর প্রবর্তিত মনসবদারি ব্যবস্থায় 'মনসব' (Mansab) শব্দের অর্থ হলো পদমর্যাদা বা স্থান (Rank or position), যা কর্মকর্তার বেতন ও সামরিক দায়িত্ব ('জাত' ও 'সওয়ার') নির্ধারণ করত।", "fact": "আকবর ১৫৭১ খ্রিস্টাব্দে মঙ্গোল সামরিক ব্যবস্থার আদলে মনসবদারি প্রথা চালু করেন।"}, {"id": 55, "chapter": "১. প্রাগৈতিহাসিক যুগ ও সিন্ধু সভ্যতা (Prehistoric & IVC)", "shift": "27/03/2026 (Shift-02)", "en_q": "In which district of Gujarat is the Harappan archaeological site of Dholavira, recognized as a UNESCO World Heritage Site, situated?", "en_opts": ["Patan District", "Kutch District", "Banaskantha District", "Jamnagar District"], "bn_q": "গুজরাটের কোন জেলায় অবস্থিত ধোলাভিরা হরপ্পা প্রত্নস্থল, যা ইউনেস্কো বিশ্ব ঐতিহ্য স্থান হিসেবে স্বীকৃত?", "bn_opts": ["পাটন জেলা", "কচ্ছ জেলা", "বানাসকাঁঠা জেলা", "জামনগর জেলা"], "ans": 1, "exp": "হরপ্পা সভ্যতার অন্যতম বৃহৎ নগরকেন্দ্র ধোলাভিরা গুজরাটের কচ্ছ (Kutch) জেলার খাদির বেট দ্বীপে অবস্থিত। ২০২১ সালে এটি ইউনেস্কো বিশ্ব ঐতিহ্যবাহী স্থানের মর্যাদা পায়।", "fact": "ধোলাভিরা তার অনন্য জল সংরক্ষণ ব্যবস্থা ও তিনটি ভাগে বিভক্ত নগর পরিকল্পনার (সিটাডেল, মধ্যনগর ও নিম্ননগর) জন্য বিখ্যাত।"}, {"id": 56, "chapter": "৯. সামাজিক ও ধর্মীয় সংস্কার আন্দোলন (Socio-Religious Reforms)", "shift": "16/03/2026 (Shift-02)", "en_q": "Who among the following is NOT directly associated with the Prarthana Samaj?", "en_opts": ["Debendranath Tagore", "Mahadev Govind Ranade", "Atmaram Pandurang", "R.C. Bhandarkar"], "bn_q": "নিম্নলিখিতদের মধ্যে কে প্রত্যক্ষভাবে প্রার্থনা সমাজের সাথে যুক্ত নন?", "bn_opts": ["দেবেন্দ্রনাথ ঠাকুর", "মহাদেব গোবিন্দ রানাডে", "আত্মারাম পাণ্ডুরঙ্গ", "আর.সি. ভান্ডারকর"], "ans": 0, "exp": "দেবেন্দ্রনাথ ঠাকুর বাংলার ব্রাহ্ম সমাজের সাথে যুক্ত ছিলেন। ১৮৬৭ সালে মুম্বাইয়ে আত্মারাম পাণ্ডুরঙ্গ 'প্রার্থনা সমাজ' প্রতিষ্ঠা করেন এবং মহাদেব গোবিন্দ রানাডে ও আর.সি. ভান্ডারকর এর প্রধান স্তম্ভ ছিলেন।", "fact": "কেশবচন্দ্র সেনের অনুপ্রেরণায় আত্মারাম পাণ্ডুরঙ্গ প্রার্থনা সমাজ প্রতিষ্ঠা করেছিলেন।"}, {"id": 57, "chapter": "৫. দক্ষিণ ভারতের রাজবংশ ও সংগম যুগ (South Indian Dynasties & Sangam)", "shift": "17/03/2026 (Shift-02)", "en_q": "What is the primary material used in the 8th-century CE Kailasanatha Temple at Kanchipuram?", "en_opts": ["Sandstone", "Marble", "Brick", "Granite"], "bn_q": "কাঞ্চিপুরমের ৮ম শতকের কৈলাসনাথ মন্দিরে প্রধানত কোন উপাদান ব্যবহৃত হয়েছে?", "bn_opts": ["বেলেপাথর", "মার্বেল", "ইট", "গ্রানাইট"], "ans": 0, "exp": "অষ্টম শতাব্দীতে পল্লব রাজা দ্বিতীয় নরসিংহবর্মণ (রাজসিংহ) তামিলনাড়ুর কাঞ্চিপুরমে বেলেপাথর (Sandstone) ব্যবহার করে দ্রাবিড় শৈলীর প্রাচীনতম কৈলাসনাথ মন্দির নির্মাণ করেন।", "fact": "এই মন্দিরের স্থাপত্য পরবর্তীকালে মহাবলীপুরমের শোর টেম্পল ও তাঞ্জাভুরের বৃহদেশ্বর মন্দির নির্মাণে অনুপ্রেরণা জুগিয়েছিল।"}, {"id": 58, "chapter": "৯. সামাজিক ও ধর্মীয় সংস্কার আন্দোলন (Socio-Religious Reforms)", "shift": "18/03/2026 (Shift-01)", "en_q": "Which of the following social reformers established the ‘Bahishkrit Hitakarini Sabha’ in 1924?", "en_opts": ["Baba Amte", "Jawaharlal Nehru", "Jyotirao Phule", "B R Ambedkar"], "bn_q": "নিম্নলিখিত কোন সমাজ সংস্কারক ১৯২৪ সালে ‘বহিষ্কৃত হিতকরিণী সভা’ প্রতিষ্ঠা করেন?", "bn_opts": ["বাবা আমটে", "জওহরলাল নেহরু", "জ্যোতিরাও ফুলে", "বি আর আম্বেদকর"], "ans": 3, "exp": "১৯২৪ সালের ২০শে জুলাই ডঃ বি.আর. আম্বেদকর বোম্বাইয়ে দলিত ও পিছিয়ে পড়া শ্রেণির শিক্ষা ও সামাজিক উন্নতির জন্য 'বহিষ্কৃত হিতকরিণী সভা' প্রতিষ্ঠা করেন।", "fact": "এই সংগঠনের মূল মন্ত্র ছিল—'শিক্ষিত হও, সংগঠিত হও এবং আন্দোলন করো' (Educate, Agitate, Organize)।"}, {"id": 59, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "25/03/2026 (Shift-01)", "en_q": "A book published in 2025, authored by Narendra Modi and titled ‘The Emergency Diaries – Years That Forged a Leader’, is thematically associated with which of the following periods in Indian political history?", "en_opts": ["1969–1971", "1975–1977", "1962–1965", "1989–1991"], "bn_q": "২০২৫ সালে প্রকাশিত নরেন্দ্র মোদীর ‘The Emergency Diaries – Years That Forged a Leader’ বইটি ভারতের রাজনৈতিক ইতিহাসের কোন সময়কালের সাথে সম্পর্কিত?", "bn_opts": ["1969–1971", "1975–1977", "1962–1965", "1989–1991"], "ans": 1, "exp": "২০২৫ সালে প্রকাশিত প্রধানমন্ত্রী নরেন্দ্র মোদীর 'The Emergency Diaries – Years That Forged a Leader' বইটি ১৯৭৫–১৯৭৭ সালের জরুরি অবস্থা (Emergency) চলাকালীন তাঁর ভূগর্ভস্থ গণতান্ত্রিক আন্দোলনের অভিজ্ঞতার ওপর ভিত্তি করে রচিত।", "fact": "১৯৭৫ সালের ২৫শে জুন তৎকালীন প্রধানমন্ত্রী ইন্দিরা গান্ধীর সুপারিশে রাষ্ট্রপতি ফখরুদ্দিন আলি আহমেদ অভ্যন্তরীণ জরুরি অবস্থা ঘোষণা করেন।"}, {"id": 60, "chapter": "৮. ইউরোপীয়দের আগমন ও প্রারম্ভিক বিদ্রোহ (Europeans & Early Uprisings)", "shift": "17/03/2026 (Shift-03)", "en_q": "The Battle of Wandiwash was fought between:", "en_opts": ["Portuguese and French", "British and Portuguese", "British and French", "Dutch and Portuguese"], "bn_q": "ওয়ান্ডিওয়াশের যুদ্ধ কার মধ্যে সংঘটিত হয়েছিল?", "bn_opts": ["পর্তুগিজ ও ফরাসি", "ব্রিটিশ ও পর্তুগিজ", "ব্রিটিশ ও ফরাসি", "ডাচ ও পর্তুগিজ"], "ans": 2, "exp": "১৭৬০ সালের ২২শে জানুয়ারি তৃতীয় কর্নাটিক যুদ্ধের সময় তামিলনাড়ুর ওয়ান্ডিওয়াশে স্যার আয়ার কুটের নেতৃত্বাধীন ব্রিটিশ বাহিনী কাউন্ট ডি লালির নেতৃত্বাধীন ফরাসি বাহিনীকে চূড়ান্তভাবে পরাজিত করে।", "fact": "এই যুদ্ধের ফলে ভারতে ফরাসি সাম্রাজ্য বিস্তারের স্বপ্নের অবসান ঘটে।"}, {"id": 61, "chapter": "১. প্রাগৈতিহাসিক যুগ ও সিন্ধু সভ্যতা (Prehistoric & IVC)", "shift": "25/03/2026 (Shift-03)", "en_q": "Which material was mainly used for making beads and seals in Harappan civilization?", "en_opts": ["Steatite", "Ivory", "Gold", "Terracotta"], "bn_q": "হরপ্পা সভ্যতায় পুঁতি ও সীল তৈরির জন্য প্রধানত কোন উপাদান ব্যবহৃত হত?", "bn_opts": ["স্টিয়াটাইট", "হাতির দাঁত", "সোনা", "টেরাকোটা"], "ans": 0, "exp": "হরপ্পা সভ্যতায় সীলমোহর (Seals) এবং পুঁতি তৈরির জন্য প্রধানত নরম পাথর 'স্টিয়াটাইট' (Steatite) ব্যবহৃত হতো। অধিকাংশ সীল বর্গাকার ছিল এবং তাতে একশৃঙ্গী প্রাণীর খোদাই দেখা যায়।", "fact": "চানহুদাড়ো ও লোথালে পুঁতি তৈরির কারখানার নিদর্শন পাওয়া গেছে।"}, {"id": 62, "chapter": "৮. ইউরোপীয়দের আগমন ও প্রারম্ভিক বিদ্রোহ (Europeans & Early Uprisings)", "shift": "18/03/2026 (Shift-03)", "en_q": "Why is the Paika Rebellion of Odisha regarded as distinct among early anti-colonial uprisings in terms of the social background and traditional functions of its participants?", "en_opts": ["It depended on support from foreign mercenary forces", "It was driven mainly by urban craft guilds and traders", "It was organised by large zamindars seeking revenue concessions", "It was led by hereditary militia with local administrative roles"], "bn_q": "ওড়িশার পাইকা বিদ্রোহকে প্রাথমিক ঔপনিবেশিক-বিরোধী বিদ্রোহগুলির মধ্যে স্বতন্ত্র বলে গণ্য করা হয় কেন?", "bn_opts": ["এটি বিদেশি ভাড়াটে সৈন্যদের উপর নির্ভরশীল ছিল", "এটি প্রধানত নগর কারিগর ও ব্যবসায়ীদের দ্বারা পরিচালিত হয়েছিল", "এটি বড় জমিদারদের দ্বারা সংগঠিত হয়েছিল", "এটি বংশানুক্রমিক মিলিশিয়া দ্বারা পরিচালিত হয়েছিল যাদের স্থানীয় প্রশাসনিক ভূমিকা ছিল"], "ans": 3, "exp": "ওড়িশার পাইকা বিদ্রোহ (১৮১৭) স্বতন্ত্র ছিল কারণ এতে অংশগ্রহণকারী 'পাইক'রা ছিলেন গজপতি রাজাদের বংশানুক্রমিক পদাতিক মিলিশিয়া, যাঁরা শান্তির সময়ে স্থানীয় পুলিশ ও প্রশাসনিক দায়িত্ব পালন করতেন এবং নিষ্কর জমি ভোগ করতেন।", "fact": "১৮০৩ সালে ব্রিটিশরা ওড়িশা দখলের পর পাইকদের নিষ্কর জমি কেড়ে নিলে এই বিদ্রোহ শুরু হয়।"}, {"id": 63, "chapter": "৪. গুপ্ত, বর্ধন ও আদি-মধ্যযুগীয় ভারত (Gupta, Vardhana & Early Medieval)", "shift": "27/03/2026 (Shift-01)", "en_q": "What administrative change characterized the political structure of post-Gupta India?", "en_opts": ["Formation of a central bureaucracy under one emperor", "Introduction of democratic village assemblies across India", "Rise of smaller kingdoms under hereditary rulers", "Replacement of kingship with religious councils"], "bn_q": "গুপ্ত-পরবর্তী ভারতে রাজনৈতিক কাঠামোর প্রধান প্রশাসনিক পরিবর্তন কী ছিল?", "bn_opts": ["এক সম্রাটের অধীনে কেন্দ্রীয় আমলাতন্ত্র গঠন", "সমগ্র ভারতে গণতান্ত্রিক গ্রাম সভার প্রবর্তন", "বংশানুক্রমিক শাসকদের অধীনে ছোট রাজ্যের উত্থান", "রাজতন্ত্রের পরিবর্তে ধর্মীয় পরিষদের প্রতিষ্ঠা"], "ans": 2, "exp": "গুপ্ত সাম্রাজ্যের পতনের পর উত্তর ভারতে কেন্দ্রীয় শক্তির অবসান ঘটে এবং বংশানুক্রমিক শাসক ও সামন্তদের অধীনে অসংখ্য ছোট ছোট আঞ্চলিক রাজ্যের (যেমন মৌখরি, পুষ্যভূতি, মৈত্রক) উত্থান ঘটে।", "fact": "এই যুগে ভূমিদান প্রথা (সামন্ততন্ত্র) ব্যাপকভাবে বৃদ্ধি পেয়েছিল।"}, {"id": 64, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "24/03/2026 (Shift-02)", "en_q": "Which leader was a close associate of Mahatma Gandhi and carried out a salt protest in the Madras Presidency during the Civil Disobedience Movement?", "en_opts": ["Sarojini Naidu", "Sardar Vallabhbhai Patel", "C. Rajagopalachari", "K. Kamaraj"], "bn_q": "মহাত্মা গান্ধীর ঘনিষ্ঠ সহযোগী হয়ে মাদ্রাজ প্রেসিডেন্সিতে লবণ সত্যাগ্রহ কে পরিচালনা করেছিলেন?", "bn_opts": ["সরোজিনী নাইডু", "সর্দার বল্লভভাই প্যাটেল", "সি. রাজাগোপালাচারী", "কে. কামারাজ"], "ans": 2, "exp": "১৯৩০ সালে আইন অমান্য আন্দোলনের সময় চক্রবর্তী রাজাগোপালাচারী (C. Rajagopalachari) তামিলনাড়ুর ত্রিচিনোপলি থেকে বেদারণ্যম পর্যন্ত পদযাত্রা করে লবণ আইন ভঙ্গ করেন।", "fact": "সরোজিনী নাইডু গুজরাটের ধারাসানা লবণ সত্যাগ্রহের নেতৃত্ব দিয়েছিলেন।"}, {"id": 65, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "16/03/2026 (Shift-01)", "en_q": "Which European power was the last to arrive in India and the last to leave during the pre-independence period?", "en_opts": ["Portuguese", "Americans", "French", "Dutch"], "bn_q": "ভারতে আগমন এবং প্রস্থান উভয় ক্ষেত্রেই কোন ইউরোপীয় শক্তি সর্বশেষ ছিল?", "bn_opts": ["পর্তুগিজ", "আমেরিকান", "ফরাসি", "ডাচ"], "ans": 0, "exp": "ইউরোপীয় শক্তিগুলির মধ্যে পর্তুগিজরাই সর্বপ্রথম ১৪৯৮ সালে ভারতে আসে এবং ১৯৬১ সালের ডিসেম্বরে 'অপারেশন বিজয়'-এর মাধ্যমে গোয়া, দমন ও দিউ মুক্ত হওয়ার পর সর্বশেষে ভারত ত্যাগ করে।", "fact": "পর্তুগিজরা ভারতে প্রায় ৪৬৩ বছর ধরে উপনিবেশ বজায় রেখেছিল।"}, {"id": 66, "chapter": "৮. ইউরোপীয়দের আগমন ও প্রারম্ভিক বিদ্রোহ (Europeans & Early Uprisings)", "shift": "17/03/2026 (Shift-02)", "en_q": "Majnu Shah is associated with which of the following rebellions?", "en_opts": ["Santhal Rebellion", "Indigo Revolt", "Fakir–Sannyasi Rebellion", "Kol Rebellion"], "bn_q": "মজনু শাহ কোন বিদ্রোহের সাথে যুক্ত?", "bn_opts": ["সাঁওতাল বিদ্রোহ", "নীল বিদ্রোহ", "ফকির–সন্ন্যাসী বিদ্রোহ", "কোল বিদ্রোহ"], "ans": 2, "exp": "মজনু শাহ ছিলেন অষ্টাদশ শতাব্দীর শেষভাগে বাংলা ও বিহারে ব্রিটিশ ইস্ট ইন্ডিয়া কোম্পানি এবং জমিদারদের শোষণের বিরুদ্ধে সংঘটিত 'ফকির-সন্ন্যাসী বিদ্রোহ'-এর অন্যতম প্রধান নেতা।", "fact": "ভবানী পাঠক ও দেবী চৌধুরাণীও সন্ন্যাসী বিদ্রোহের সাথে যুক্ত ছিলেন; বঙ্কিমচন্দ্র চট্টোপাধ্যায়ের 'আনন্দমঠ' উপন্যাসে এই বিদ্রোহের প্রেক্ষাপট রয়েছে।"}, {"id": 67, "chapter": "৪. গুপ্ত, বর্ধন ও আদি-মধ্যযুগীয় ভারত (Gupta, Vardhana & Early Medieval)", "shift": "19/03/2026 (Shift-01)", "en_q": "What was the role of guilds (shrenis) in post-Gupta India?", "en_opts": ["Administration", "Military service", "Religious reforms", "Regulated trade and crafts"], "bn_q": "গুপ্ত-পরবর্তী ভারতে গিল্ড (শ্রেণী)-এর ভূমিকা কী ছিল?", "bn_opts": ["প্রশাসন", "সামরিক সেবা", "ধর্মীয় সংস্কার", "বাণিজ্য ও কারুশিল্প নিয়ন্ত্রণ"], "ans": 3, "exp": "গুপ্ত ও গুপ্ত-পরবর্তী যুগে 'শ্রেণী' (Shrenis) বা গিল্ডগুলি কারিগর ও বণিকদের সংগঠন ছিল, যারা পণ্যের গুণমান, মূল্য, মজুরি ও বাণিজ্যিক নিয়মকানুন নিয়ন্ত্রণ করত এবং ব্যাংক হিসেবেও কাজ করত।", "fact": "মন্দসোর শিলালিপি থেকে রেশম বয়নকারীদের শ্রেণীর মন্দির নির্মাণের কথা জানা যায়।"}, {"id": 68, "chapter": "৫. দক্ষিণ ভারতের রাজবংশ ও সংগম যুগ (South Indian Dynasties & Sangam)", "shift": "16/03/2026 (Shift-02)", "en_q": "In the Chola empire, the tax-free lands donated to Brahmins where they settled were known as ________.", "en_opts": ["Mahasabha", "Garbhagriha", "Valanadu", "Agraharam"], "bn_q": "চোল সাম্রাজ্যে ব্রাহ্মণদের বসবাসের জন্য প্রদত্ত করমুক্ত ভূমিকে কী বলা হত?", "bn_opts": ["মহাসভা", "গর্ভগৃহ", "ভালানাডু", "আগ্রহারম"], "ans": 3, "exp": "চোল সাম্রাজ্যে ব্রাহ্মণদের দান করা করমুক্ত গ্রাম বা বসতিকে 'অগ্রহারম' (Agraharam) বা ব্রহ্মদেয় বলা হতো, যার প্রশাসন 'মহাসভা' নামক ব্রাহ্মণ পরিষদের মাধ্যমে পরিচালিত হতো।", "fact": "উত্তরমেরুর শিলালিপি থেকে চোল যুগের স্থানীয় গ্রাম প্রশাসনের বিস্তারিত তথ্য জানা যায়।"}, {"id": 69, "chapter": "৭. শিল্প, স্থাপত্য, সাহিত্য ও সংস্কৃতি (Art, Architecture & Culture)", "shift": "22/03/2026 (Shift-03)", "en_q": "Kalamkari painting involves the use of which instrument for drawing outlines?", "en_opts": ["Stylus", "Bamboo pen", "Needle", "Paintbrush"], "bn_q": "কালমকারি চিত্রকলায় আউটলাইন আঁকার জন্য কোন যন্ত্র ব্যবহার করা হয়?", "bn_opts": ["স্টাইলাস", "বাঁশের কলম", "সূঁচ", "তুলি"], "ans": 1, "exp": "অন্ধ্রপ্রদেশের ঐতিহ্যবাহী 'কালমকারি' (Kalamkari) বস্ত্রচিত্রকলায় প্রাকৃতিক রঙ দিয়ে কাপড়ের ওপর সূক্ষ্ম আউটলাইন আঁকার জন্য বিশেষভাবে তৈরি বাঁশের কলম (Bamboo pen বা 'কলম') ব্যবহার করা হয়।", "fact": "শ্রীকালহস্তী এবং মছলিপত্তনম কালমকারি চিত্রকলার দুটি প্রধান কেন্দ্র।"}, {"id": 70, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "22/03/2026 (Shift-03)", "en_q": "Which of the following pairs of leaders were closely associated with the signing of the Lucknow Pact of 1916?", "en_opts": ["Dadabhai Naoroji and Surendranath Banerjee", "Lala Lajpat Rai and Bipin Chandra Pal", "Gopal Krishna Gokhale and Annie Besant", "Bal Gangadhar Tilak and Muhammad Ali Jinnah"], "bn_q": "১৯১৬ সালের লখনউ চুক্তির সাথে কোন নেতা-জুটি ঘনিষ্ঠভাবে যুক্ত ছিলেন?", "bn_opts": ["দাদাভাই নওরোজি এবং সুরেন্দ্রনাথ বন্দ্যোপাধ্যায়", "লালা লাজপত রায় এবং বিপিন চন্দ্র পাল", "গোপাল কৃষ্ণ গোখলে এবং অ্যানি বেসান্ত", "বাল গঙ্গাধর তিলক এবং মুহাম্মদ আলি জিন্নাহ"], "ans": 3, "exp": "১৯১৬ সালের ডিসেম্বরে লখনউ অধিবেশনে বাল গঙ্গাধর তিলক এবং মুহাম্মদ আলি জিন্নাহর প্রধান উদ্যোগে ভারতীয় জাতীয় কংগ্রেস ও নিখিল ভারত মুসলিম লীগের মধ্যে ঐতিহাসিক 'লখনউ চুক্তি' স্বাক্ষরিত হয়।", "fact": "এই অধিবেশনেই ১৯০৭ সালের সুরাট বিচ্ছেদের পর নরমপন্থী ও চরমপন্থীরা পুনরায় একত্রিত হয় (সভাপতি: অম্বিকাচরণ মজুমদার)।"}, {"id": 71, "chapter": "৬. দিল্লি সুলতানাত ও মুঘল সাম্রাজ্য (Delhi Sultanate & Mughal Empire)", "shift": "27/03/2026 (Shift-03)", "en_q": "Which of the following ministers was the Commander of the entire military under the king during the Mughal rule?", "en_opts": ["Mir Saman", "Mir Bakshi", "Diwan-i-Insha", "Sadr-us-Sudur"], "bn_q": "মুঘল শাসনামলে সমগ্র সামরিক বাহিনীর প্রধান কোন মন্ত্রী ছিলেন?", "bn_opts": ["মীর সামান", "মীর বখ্শী", "দিওয়ান-ই-ইনশা", "সদর-উস-সুদুর"], "ans": 1, "exp": "মুঘল সাম্রাজ্যে 'মীর বখ্শী' (Mir Bakshi) ছিলেন সামরিক বিভাগের প্রধান, যিনি সৈন্য নিয়োগ, বেতন প্রদান, ঘোড়ার দাগ ও হুলিয়া প্রথা এবং গোয়েন্দা তথ্য তদারকি করতেন।", "fact": "মীর সামান রাজকীয় কারখানা, দিওয়ান-ই-ইনশা রাজকীয় চিঠিপত্র এবং সদর-উস-সুদুর ধর্মীয় ও দাতব্য বিষয় দেখভাল করতেন।"}, {"id": 72, "chapter": "৯. সামাজিক ও ধর্মীয় সংস্কার আন্দোলন (Socio-Religious Reforms)", "shift": "25/03/2026 (Shift-03)", "en_q": "Which of the following best describes the Mahar Movement in Maharashtra?", "en_opts": ["A tribal uprising against British forest laws", "A peasant movement against zamindari exploitation", "A religious reform movement aimed at purifying Hindu rituals", "A socio-political movement for Dalit rights and social equality"], "bn_q": "মহারাষ্ট্রের মহার আন্দোলনকে কোনটি সবচেয়ে ভালোভাবে বর্ণনা করে?", "bn_opts": ["ব্রিটিশ বন আইনের বিরুদ্ধে একটি উপজাতীয় বিদ্রোহ", "জমিদারি শোষণের বিরুদ্ধে কৃষক আন্দোলন", "হিন্দু আচার শুদ্ধিকরণের জন্য ধর্মীয় সংস্কার আন্দোলন", "দলিত অধিকার ও সামাজিক সমতার জন্য একটি সমাজ-রাজনৈতিক আন্দোলন"], "ans": 3, "exp": "মহার আন্দোলন (Mahar Movement) ছিল বিংশ শতাব্দীতে মহারাষ্ট্রে ডঃ বি.আর. আম্বেদকরের নেতৃত্বে দলিত মহার সম্প্রদায়ের সামাজিক মর্যাদা, মন্দির প্রবেশ ও সমানাধিকার প্রতিষ্ঠার একটি শক্তিশালী সমাজ-রাজনৈতিক আন্দোলন।", "fact": "১৯৩০ সালে আম্বেদকর নাসিকের কালারাম মন্দির প্রবেশ সত্যাগ্রহ পরিচালনা করেন।"}, {"id": 73, "chapter": "৮. ইউরোপীয়দের আগমন ও প্রারম্ভিক বিদ্রোহ (Europeans & Early Uprisings)", "shift": "19/03/2026 (Shift-02)", "en_q": "Which port did the Portuguese capture in 1510, making it their colony’s capital in India?", "en_opts": ["Calicut", "Goa", "Surat", "Bombay"], "bn_q": "১৫১০ সালে পর্তুগিজরা কোন বন্দর দখল করে যা তাদের ভারতের উপনিবেশের রাজধানী হয়?", "bn_opts": ["ক্যালিকট", "গোয়া", "সুরাট", "বোম্বাই"], "ans": 1, "exp": "১৫১০ সালে পর্তুগিজ গভর্নর আফন্সো দে আলবুকার্ক বিজাপুরের সুলতান ইউসুফ আদিল শাহের কাছ থেকে গোয়া দখল করেন এবং পরবর্তীতে নুনো দা কুনহা কোচিন থেকে গোয়ায় রাজধানী স্থানান্তর করেন।", "fact": "আফন্সো দে আলবুকার্ককে ভারতে পর্তুগিজ শক্তির প্রকৃত প্রতিষ্ঠাতা বলা হয়।"}, {"id": 74, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "18/03/2026 (Shift-01)", "en_q": "Which battle is regarded as the turning point that led to British political control in Bengal and opened the path for British expansion in India?", "en_opts": ["Battle of Plassey", "Third Carnatic War", "Battle of Wandiwash", "Battle of Buxar"], "bn_q": "কোন যুদ্ধটি ব্রিটিশদের বঙ্গের উপর রাজনৈতিক নিয়ন্ত্রণ প্রতিষ্ঠার মোড় পরিবর্তনের ঘটনা হিসেবে বিবেচিত হয়?", "bn_opts": ["প্লাসির যুদ্ধ", "তৃতীয় কর্নাটিক যুদ্ধ", "ওয়ান্ডিওয়াশের যুদ্ধ", "বক্সারের যুদ্ধ"], "ans": 0, "exp": "১৭৫৭ সালের ২৩শে জুন সংঘটিত পলাশীর যুদ্ধ (Battle of Plassey) বাংলায় ব্রিটিশ ইস্ট ইন্ডিয়া কোম্পানির রাজনৈতিক আধিপত্য প্রতিষ্ঠা করে এবং সমগ্র ভারতে ব্রিটিশ সাম্রাজ্য বিস্তারের পথ প্রশস্ত করে।", "fact": "পলাশীর যুদ্ধে রবার্ট ক্লাইভ বাংলার নবাব সিরাজউদ্দৌলাকে পরাজিত করেন।"}, {"id": 75, "chapter": "৬. দিল্লি সুলতানাত ও মুঘল সাম্রাজ্য (Delhi Sultanate & Mughal Empire)", "shift": "16/03/2026 (Shift-01)", "en_q": "Which of the following administrative innovations is attributed to Alauddin Khilji’s reign?", "en_opts": ["Regulation of market prices and rationing", "Foundation of Diwan-i-Arz for military reforms", "Establishment of iqta system", "Creation of mansabdari system"], "bn_q": "আলাউদ্দিন খিলজির শাসনামলে কোন প্রশাসনিক উদ্ভাবন দেখা যায়?", "bn_opts": ["বাজার মূল্য নিয়ন্ত্রণ ও রেশনিং", "দিওয়ান-ই-আর্জ প্রতিষ্ঠা", "ইকতা ব্যবস্থা প্রতিষ্ঠা", "মনসবদারি ব্যবস্থা সৃষ্টি"], "ans": 0, "exp": "দিল্লির সুলতান আলাউদ্দিন খিলজি তাঁর বিশাল স্থায়ী সেনাবাহিনীর ব্যয় নির্বাহের জন্য নিত্যপ্রয়োজনীয় দ্রব্যের মূল্য নিয়ন্ত্রণ, রেশনিং ব্যবস্থা এবং আলাদা বাজার ('শাহনা-ই-মণ্ডি') প্রবর্তন করেন।", "fact": "গিয়াসউদ্দিন বলবন সামরিক বিভাগ 'দিওয়ান-ই-আর্জ' এবং ইলতুৎমিশ ইকতা ব্যবস্থা প্রবর্তন করেন।"}, {"id": 76, "chapter": "৫. দক্ষিণ ভারতের রাজবংশ ও সংগম যুগ (South Indian Dynasties & Sangam)", "shift": "16/03/2026 (Shift-01)", "en_q": "In which language was the Sangam literature of South India, composed between 300 BCE and 300 CE, primarily written?", "en_opts": ["Sanskrit", "Pali", "Tamil", "Prakrit"], "bn_q": "৩০০ খ্রিস্টপূর্ব থেকে ৩০০ খ্রিস্টাব্দের মধ্যে রচিত সংগম সাহিত্য প্রধানত কোন ভাষায় লেখা হয়েছিল?", "bn_opts": ["সংস্কৃত", "পালি", "তামিল", "প্রাকৃত"], "ans": 2, "exp": "খ্রিস্টপূর্ব ৩০০ থেকে ৩০০ খ্রিস্টাব্দের মধ্যে দক্ষিণ ভারতে পাণ্ড্য রাজাদের পৃষ্ঠপোষকতায় মাদুরাইয়ে অনুষ্ঠিত কবি সম্মেলনগুলিতে প্রাচীন তামিল (Tamil) ভাষায় সংগম সাহিত্য রচিত হয়েছিল।", "fact": "তোলকাপ্পিয়ম হলো সংগম যুগের প্রাচীনতম তামিল ব্যাকরণ গ্রন্থ।"}, {"id": 77, "chapter": "৫. দক্ষিণ ভারতের রাজবংশ ও সংগম যুগ (South Indian Dynasties & Sangam)", "shift": "17/03/2026 (Shift-03)", "en_q": "The Rashtrakutas were primarily known for which architectural marvel?", "en_opts": ["Kailasa Temple at Ellora", "Sanchi Stupa", "Brihadeeswara Temple", "Konark Sun Temple at Konark"], "bn_q": "রাষ্ট্রকূটরা প্রধানত কোন স্থাপত্য কীর্তির জন্য পরিচিত?", "bn_opts": ["এলোরার কৈলাস মন্দির", "সাঁচী স্তূপ", "বৃহদেশ্বর মন্দির", "কোনার্ক সূর্য মন্দির"], "ans": 0, "exp": "রাষ্ট্রকূট রাজা প্রথম কৃষ্ণ অষ্টম শতাব্দীতে মহারাষ্ট্রের এলোরাতে একটি মাত্র বিশাল পাহাড় কেটে একশিলা স্থাপত্যের বিস্ময় 'কৈলাস মন্দির' (Kailasa Temple) নির্মাণ করেন।", "fact": "এলোরা গুহায় হিন্দু, বৌদ্ধ ও জৈন—এই তিনটি ধর্মের মোট ৩৪টি গুহা রয়েছে।"}, {"id": 78, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "16/03/2026 (Shift-01)", "en_q": "The weekly journal Young India was associated with whom among the following?", "en_opts": ["Bal Gangadhar Tilak", "Mahatma Gandhi", "Jawaharlal Nehru", "Gopal Krishna Gokhale"], "bn_q": "‘ইয়ং ইন্ডিয়া’ সাপ্তাহিক পত্রিকাটি কার সাথে যুক্ত ছিল?", "bn_opts": ["বাল গঙ্গাধর তিলক", "মহাত্মা গান্ধী", "জওহরলাল নেহরু", "গোপাল কৃষ্ণ গোখলে"], "ans": 1, "exp": "মহাত্মা গান্ধী ১৯১৯ থেকে ১৯৩১ সাল পর্যন্ত ইংরেজি সাপ্তাহিক পত্রিকা 'ইয়ং ইন্ডিয়া' (Young India) সম্পাদনা ও প্রকাশ করেন, যার মাধ্যমে তিনি অহিংসা ও স্বরাজের আদর্শ প্রচার করতেন।", "fact": "গান্ধীজি গুজরাটি ভাষায় 'নবজীবন' এবং পরবর্তীতে 'হরিজন' পত্রিকাও প্রকাশ করেছিলেন।"}, {"id": 79, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "17/03/2026 (Shift-02)", "en_q": "Select the INCORRECT combination of the books and their respective authors.", "en_opts": ["Prithviraj Raso – Chand Bardai", "Tughlaq Nama – Abul Fazal", "Gita Govinda – Jayadeva Goswami", "Baburnama – Babur"], "bn_q": "বই এবং লেখকের ভুল সংমিশ্রণটি নির্বাচন করুন।", "bn_opts": ["পৃথ্বীরাজ রাসো – চাঁদ বরদাই", "তুঘলক নামা – আবুল ফজল", "গীতা গোবিন্দ – জয়দেব গোস্বামী", "বাবরনামা – বাবর"], "ans": 1, "exp": "বিবৃতি B ভুল: 'তুঘলক নামা' (Tughlaq Nama) আবুল ফজল রচনা করেননি; এটি দিল্লি সুলতানাতের বিখ্যাত কবি আমির খুসরো গিয়াসউদ্দিন তুঘলকের বিজয় নিয়ে ফারসি ভাষায় রচনা করেছিলেন।", "fact": "আবুল ফজল সম্রাট আকবরের জীবনী 'আকবরনামা' ও 'আইন-ই-আকবরি' রচনা করেন।"}, {"id": 80, "chapter": "৭. শিল্প, স্থাপত্য, সাহিত্য ও সংস্কৃতি (Art, Architecture & Culture)", "shift": "22/03/2026 (Shift-02)", "en_q": "The Bhabar and Terai regions of the Great Indian Plains differ primarily in:", "en_opts": ["Influenced by the Himalayan Rivers", "Rainfall and wind direction", "Permeability of soil and groundwater availability", "Human settlement patterns"], "bn_q": "ভূভার এবং তরাই অঞ্চল প্রধানত কোন বিষয়ে ভিন্ন?", "bn_opts": ["হিমালয় নদীর প্রভাব", "বৃষ্টিপাত ও বায়ুর দিক", "মাটির পারমিয়াবিলিটি ও ভূগর্ভস্থ জলের প্রাপ্যতা", "মানব বসতি বিন্যাস"], "ans": 2, "exp": "শিবালিক পর্বতের পাদদেশে নুড়ি-পাথর যুক্ত 'ভাবর' (Bhabar) অঞ্চলের মাটির ভেদ্যতা (permeability) অত্যন্ত বেশি হওয়ায় নদীগুলি ভূগর্ভে অদৃশ্য হয়ে যায়, কিন্তু দক্ষিণে 'তরাই' (Terai) অঞ্চলে জল পুনরায় ভূপৃষ্ঠে উঠে এসে জলাভূমি সৃষ্টি করে।", "fact": "তরাই অঞ্চল ঘন অরণ্য ও বন্যপ্রাণীর জন্য পরিচিত এবং বর্তমানে এটি উর্বর কৃষিভূমিতে পরিণত হয়েছে।"}, {"id": 81, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "24/03/2026 (Shift-01)", "en_q": "Which of the following leaders did the soldiers choose to lead them after rebelling against the British in 1857?", "en_opts": ["Bahadur Shah Zafar", "Mangal Pandey", "Nana Sahib", "Rani Lakshmibai"], "bn_q": "১৮৫৭ সালের বিদ্রোহের সময় সৈন্যরা কাকে তাদের নেতা হিসেবে নির্বাচন করেছিল?", "bn_opts": ["বাহাদুর শাহ জাফর", "মঙ্গল পাণ্ডে", "নানা সাহেব", "রানি লক্ষ্মীবাই"], "ans": 0, "exp": "১৮৫৭ সালের ১১ই মে মিরাট থেকে বিদ্রোহী সিপাহীরা দিল্লিতে পৌঁছে বৃদ্ধ মুঘল সম্রাট দ্বিতীয় বাহাদুর শাহ বা বাহাদুর শাহ জাফরকে (Bahadur Shah Zafar) 'শাহেনশাহ-ই-হিন্দুস্তান' ঘোষণা করে বিদ্রোহের নেতা নির্বাচন করেন।", "fact": "দিল্লিতে বিদ্রোহীদের প্রকৃত সামরিক নেতৃত্ব দিয়েছিলেন জেনারেল বখত খান।"}, {"id": 82, "chapter": "৮. ইউরোপীয়দের আগমন ও প্রারম্ভিক বিদ্রোহ (Europeans & Early Uprisings)", "shift": "19/03/2026 (Shift-01)", "en_q": "Who among the following introduced the Blue Water Policy to strengthen Portuguese naval power in the Indian Ocean?", "en_opts": ["Nuno da Cunha", "Afonso de Albuquerque", "Bartholomew Diaz", "Francisco De Almeida"], "bn_q": "ভারত মহাসাগরে পর্তুগিজ নৌশক্তি শক্তিশালী করার জন্য ‘ব্লু ওয়াটার পলিসি’ কে প্রবর্তন করেন?", "bn_opts": ["নুনো দা কুনহা", "আফন্সো দে আলবুকার্ক", "বার্থোলোমিউ ডিয়াজ", "ফ্রান্সিসকো দে আলমেইদা"], "ans": 3, "exp": "ভারতে প্রথম পর্তুগিজ গভর্নর ফ্রান্সিসকো দে আলমেইদা (Francisco de Almeida, ১৫০৫-১৫০৯) স্থলভাগে দুর্গ নির্মাণের পরিবর্তে ভারত মহাসাগরে নৌ-আধিপত্য বিস্তারের জন্য 'ব্লু ওয়াটার পলিসি' (Blue Water Policy) প্রবর্তন করেন।", "fact": "পর্তুগিজদের নৌ-লাইসেন্স ব্যবস্থাকে 'কার্তাজ ব্যবস্থা' (Cartaze System) বলা হতো।"}, {"id": 83, "chapter": "৬. দিল্লি সুলতানাত ও মুঘল সাম্রাজ্য (Delhi Sultanate & Mughal Empire)", "shift": "16/03/2026 (Shift-01)", "en_q": "The Group of Forty who advised and assisted the Sultan in administering the Delhi Sultanate was established by which of the following rulers?", "en_opts": ["Balban", "Qutbuddin Aibak", "Iltutmish", "Alauddin Khalji"], "bn_q": "দিল্লি সুলতানাত পরিচালনায় সহায়তার জন্য ‘চল্লিশের দল’ কে প্রতিষ্ঠা করেছিলেন?", "bn_opts": ["বালবান", "কুতুবউদ্দিন আইবক", "ইলতুৎমিশ", "আলাউদ্দিন খিলজি"], "ans": 2, "exp": "দিল্লি সুলতানাতের প্রকৃত প্রতিষ্ঠাতা ইলতুৎমিশ (Iltutmish) প্রশাসন পরিচালনায় সহায়তার জন্য ৪০ জন বিশ্বস্ত তুর্কি অভিজাত ক্রীতদাসকে নিয়ে 'তুর্কান-ই-চিহেলগানি' বা 'চল্লিশের দল' গঠন করেন।", "fact": "পরবর্তীকালে গিয়াসউদ্দিন বলবন এই 'চল্লিশের দল'-এর ক্ষমতা সম্পূর্ণরূপে ধ্বংস করেন।"}, {"id": 84, "chapter": "৪. গুপ্ত, বর্ধন ও আদি-মধ্যযুগীয় ভারত (Gupta, Vardhana & Early Medieval)", "shift": "19/03/2026 (Shift-01)", "en_q": "The ‘Prayaga prashasti’ also known as the ‘Allahabad pillar’ is composed in praise of which of the following rulers?", "en_opts": ["Asoka", "Rudradaman", "Samudragupta", "Chandragupta II"], "bn_q": "‘প্রয়াগ প্রাশস্তি’ বা ‘আল্লাহাবাদ স্তম্ভলিপি’ কোন শাসকের প্রশংসায় রচিত?", "bn_opts": ["অশোক", "রুদ্রদামন", "সমুদ্রগুপ্ত", "চন্দ্রগুপ্ত দ্বিতীয়"], "ans": 2, "exp": "গুপ্ত সম্রাট সমুদ্রগুপ্তের সভাকবি হরিষেণ সংস্কৃত ভাষায় অশোকের এলাহাবাদ স্তম্ভের গায়ে 'প্রয়াগ প্রশস্তি' খোদাই করেন, যাতে সমুদ্রগুপ্তের দিগ্বিজয় ও গুণাবলির বর্ণনা রয়েছে।", "fact": "ঐতিহাসিক ভিনসেন্ট স্মিথ সমুদ্রগুপ্তকে 'ভারতের নেপোলিয়ন' বলে অভিহিত করেছেন।"}, {"id": 85, "chapter": "১. প্রাগৈতিহাসিক যুগ ও সিন্ধু সভ্যতা (Prehistoric & IVC)", "shift": "17/03/2026 (Shift-02)", "en_q": "Which of the following technological advances enabled the cultivation of heavier, wetter soils in the early Iron Age?", "en_opts": ["Stone microliths and scrapers", "Copper sickles and knives", "Bronze chisels and spades", "Iron ploughshares and axes"], "bn_q": "প্রারম্ভিক লৌহযুগে ভারী ও ভেজা মাটিতে চাষের জন্য কোন প্রযুক্তিগত অগ্রগতি সাহায্য করেছিল?", "bn_opts": ["পাথরের ক্ষুদ্র সরঞ্জাম", "তামার কাস্তে ও ছুরি", "ব্রোঞ্জের ছেনি ও কোদাল", "লোহার লাঙল ও কুড়াল"], "ans": 3, "exp": "প্রারম্ভিক লৌহযুগে (আনুমানিক ১০০০ খ্রিস্টপূর্বাব্দ) লোহার লাঙলের ফলা ও কুড়াল (Iron ploughshares and axes) আবিষ্কারের ফলে গাঙ্গেয় উপত্যকার ঘন জঙ্গল পরিষ্কার করা এবং ভারী ও আর্দ্র এঁটেল মাটিতে চাষাবাদ করা সম্ভব হয়।", "fact": "লোহার ব্যবহার উত্তর ভারতে দ্বিতীয় নগরায়ন ও মহাজনপদগুলির উত্থানে প্রধান ভূমিকা রেখেছিল।"}, {"id": 86, "chapter": "৯. সামাজিক ও ধর্মীয় সংস্কার আন্দোলন (Socio-Religious Reforms)", "shift": "18/03/2026 (Shift-03)", "en_q": "Which of the following social reformers founded the Arya Mahila Samaj to serve the cause of women?", "en_opts": ["Mehribai Tata", "Sarla Devi Chaudhurani", "Pandita Ramabai", "Tarabai Premchand"], "bn_q": "নারীদের উন্নতির জন্য ‘আর্য মহিলা সমাজ’ কে প্রতিষ্ঠা করেছিলেন?", "bn_opts": ["মেহরিবাই টাটা", "সরলা দেবী চৌধুরাণী", "পণ্ডিতা রামাবাই", "তারাবাই প্রেমচাঁদ"], "ans": 2, "exp": "পণ্ডিতা রামাবাই (Pandita Ramabai) ১৮৮২ সালে পুনেতে নারীশিক্ষার প্রসার এবং বাল্যবিবাহ রোধের উদ্দেশ্যে 'আর্য মহিলা সমাজ' প্রতিষ্ঠা করেন।", "fact": "১৮৮৯ সালে তিনি বিধবা নারীদের আশ্রয় ও শিক্ষার জন্য 'শারদা সদন' প্রতিষ্ঠা করেছিলেন।"}, {"id": 87, "chapter": "৩. মৌর্য ও মৌর্যোত্তর যুগ (Mauryan & Post-Mauryan)", "shift": "19/03/2026 (Shift-03)", "en_q": "Which of the following administrative features was a key characteristic of the Mauryan Empire under Chandragupta Maurya?", "en_opts": ["Feudal land grant system", "Hereditary provincial governors", "Centralised bureaucracy guided by Arthashastra", "Revenue collection by religious institutions"], "bn_q": "চন্দ্রগুপ্ত মৌর্যের অধীনে মৌর্য সাম্রাজ্যের প্রধান প্রশাসনিক বৈশিষ্ট্য কী ছিল?", "bn_opts": ["সামন্ততান্ত্রিক ভূমি দান ব্যবস্থা", "বংশানুক্রমিক প্রাদেশিক শাসক", "অর্থশাস্ত্র দ্বারা পরিচালিত কেন্দ্রীভূত আমলাতন্ত্র", "ধর্মীয় প্রতিষ্ঠানের মাধ্যমে রাজস্ব সংগ্রহ"], "ans": 2, "exp": "চন্দ্রগুপ্ত মৌর্যের অধীনে মৌর্য সাম্রাজ্যে কৌটিল্যের 'অর্থশাস্ত্র' দ্বারা পরিচালিত একটি অত্যন্ত সুসংগঠিত ও কেন্দ্রীভূত আমলাতন্ত্র (Centralised bureaucracy) গড়ে উঠেছিল।", "fact": "মেগাস্থিনিসের 'ইন্ডিকা' গ্রন্থে মৌর্য রাজধানী পাটলিপুত্রের পৌর ও সামরিক প্রশাসনের বিবরণ পাওয়া যায়।"}, {"id": 88, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "16/03/2026 (Shift-02)", "en_q": "Which provision of the Indian Council Act of 1909 was most criticised for weakening the unity of the Indian nationalist movement?", "en_opts": ["Creation of separate electorates", "Introduction of executive councils in presidencies", "Expansion of legislative councils", "Inclusion of Indians in the Governor-General’s Council"], "bn_q": "১৯০৯ সালের ভারতীয় কাউন্সিল আইনের কোন বিধানটি জাতীয় আন্দোলনের ঐক্য দুর্বল করার জন্য সবচেয়ে বেশি সমালোচিত হয়েছিল?", "bn_opts": ["পৃথক নির্বাচকমণ্ডলী সৃষ্টি", "প্রেসিডেন্সিতে নির্বাহী পরিষদ গঠন", "আইন পরিষদের সম্প্রসারণ", "গভর্নর-জেনারেলের পরিষদে ভারতীয়দের অন্তর্ভুক্তি"], "ans": 0, "exp": "১৯০৯ সালের মর্লে-মিন্টো সংস্কার আইনে (Indian Councils Act, 1909) প্রথমবারের মতো মুসলিমদের জন্য 'পৃথক নির্বাচকমণ্ডলী' (Separate Electorates) প্রবর্তন করা হয়, যা জাতীয়তাবাদী ঐক্যকে দুর্বল করেছিল।", "fact": "এই কারণে ভাইসরয় লর্ড মিন্টোকে 'সাম্প্রদায়িক নির্বাচকমণ্ডলীর জনক' বলা হয়।"}, {"id": 89, "chapter": "১. প্রাগৈতিহাসিক যুগ ও সিন্ধু সভ্যতা (Prehistoric & IVC)", "shift": "24/03/2026 (Shift-02)", "en_q": "What contributed to the height of the Citadel in the Harappan civilisation?", "en_opts": ["Mud brick platforms", "Stone construction", "Adobe walls", "Wooden pillars"], "bn_q": "হরপ্পা সভ্যতায় সিটাডেলের উচ্চতা বৃদ্ধিতে কী ভূমিকা রেখেছিল?", "bn_opts": ["কাঁদামাটির ইটের প্ল্যাটফর্ম", "পাথরের নির্মাণ", "অ্যাডোব দেয়াল", "কাঠের স্তম্ভ"], "ans": 0, "exp": "হরপ্পা সভ্যতার নগরগুলির পশ্চিম দিকের উঁচু অংশ বা 'সিটাডেল' (Citadel) বন্যার জল থেকে রক্ষা পাওয়ার জন্য এবং মর্যাদার প্রতীক হিসেবে কাঁদামাটির ইটের উঁচু প্ল্যাটফর্মের (Mud brick platforms) ওপর নির্মিত হতো।", "fact": "সিটাডেলে শাসক শ্রেণি বসবাস করত এবং গ্রেট বাথ ও শস্যাগারের মতো গুরুত্বপূর্ণ সরকারি ভবন অবস্থিত ছিল।"}, {"id": 90, "chapter": "৮. ইউরোপীয়দের আগমন ও প্রারম্ভিক বিদ্রোহ (Europeans & Early Uprisings)", "shift": "25/03/2026 (Shift-01)", "en_q": "Who was the first Portuguese Governor to implement the \"Blue Water Policy\" in India?", "en_opts": ["Alfonso de Albuquerque", "Vasco da Gama", "Francisco de Almeida", "Pedro Álvares Cabral"], "bn_q": "ভারতে ‘ব্লু ওয়াটার পলিসি’ প্রথম কে প্রয়োগ করেছিলেন?", "bn_opts": ["আলফোনসো দে আলবুকার্ক", "ভাস্কো দা গামা", "ফ্রান্সিসকো দে আলমেইদা", "পেদ্রো আলভারেস কাবরাল"], "ans": 2, "exp": "১৫০৫ সালে ভারতে নিযুক্ত প্রথম পর্তুগিজ ভাইসরয় ফ্রান্সিসকো দে আলমেইদা সমুদ্রপথে একচেটিয়া বাণিজ্য নিয়ন্ত্রণের লক্ষ্যে 'ব্লু ওয়াটার পলিসি' প্রয়োগ করেন।", "fact": "১৫০৯ সালে দিউ-এর যুদ্ধে (Battle of Diu) আলমেইদা গুজরাট, মিশর ও কালিকটের যৌথ নৌবাহিনীকে পরাজিত করেন।"}, {"id": 91, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "25/03/2026 (Shift-01)", "en_q": "In which year did Mahatma Gandhi break the Salt Act at Dandi?", "en_opts": ["1928", "1931", "1930", "1929"], "bn_q": "মহাত্মা গান্ধী কোন বছরে ডান্ডিতে লবণ আইন ভঙ্গ করেন?", "bn_opts": ["1928", "1931", "1930", "1929"], "ans": 2, "exp": "মহাত্মা গান্ধী ১৯৩০ সালের ১২ই মার্চ সবরমতী আশ্রম থেকে ৭৮ জন অনুগামীসহ ডান্ডি অভিযান শুরু করেন এবং ৬ই এপ্রিল গুজরাটের ডান্ডি সমুদ্রতীরে লবণ তৈরি করে লবণ আইন ভঙ্গ করেন।", "fact": "ডান্ডি অভিযানের মাধ্যমেই সারা দেশে আইন অমান্য আন্দোলনের (Civil Disobedience Movement) সূচনা হয়।"}, {"id": 92, "chapter": "৬. দিল্লি সুলতানাত ও মুঘল সাম্রাজ্য (Delhi Sultanate & Mughal Empire)", "shift": "22/03/2026 (Shift-01)", "en_q": "What was the Diwan-i-Riyasat under Alauddin Khilji?", "en_opts": ["Department of religious endowments", "Department of agriculture", "Department controlling markets and prices", "Department of royal correspondence"], "bn_q": "আলাউদ্দিন খিলজির আমলে ‘দিওয়ান-ই-রিয়াসত’ কী ছিল?", "bn_opts": ["ধর্মীয় অনুদান দপ্তর", "কৃষি দপ্তর", "বাজার ও মূল্য নিয়ন্ত্রণ দপ্তর", "রাজকীয় চিঠিপত্র দপ্তর"], "ans": 2, "exp": "আলাউদ্দিন খিলজির শাসনকালে 'দিওয়ান-ই-রিয়াসত' (Diwan-i-Riyasat) ছিল বাজার নিয়ন্ত্রণ, ব্যবসায়ীদের নিবন্ধন এবং দ্রব্যমূল্য তদারকির সর্বোচ্চ দপ্তর, যার প্রধান ছিলেন মালিক ইয়াকুব।", "fact": "আলাউদ্দিন খিলজি দিল্লিতে খাদ্যশস্য, বস্ত্র এবং ক্রীতদাস ও গবাদিপশুর জন্য তিনটি পৃথক বাজার স্থাপন করেছিলেন।"}, {"id": 93, "chapter": "২. বৈদিক যুগ, বৌদ্ধধর্ম ও মহাজনপদ (Vedic, Buddhism & Magadha)", "shift": "25/03/2026 (Shift-01)", "en_q": "Which Buddhist text, compiled around the 1st century CE, narrates stories of the Buddha’s past lives?", "en_opts": ["Vinaya Pitaka", "Sutta Pitaka", "Jataka Tales", "Dhammapada"], "bn_q": "১ম শতাব্দীর কাছাকাছি সংকলিত কোন বৌদ্ধ গ্রন্থে বুদ্ধের পূর্বজন্মের কাহিনি বর্ণিত হয়েছে?", "bn_opts": ["বিনয় পিটক", "সূত্র পিটক", "জাতক কাহিনি", "ধম্মপদ"], "ans": 2, "exp": "খুদ্দক নিকায়ের অন্তর্গত 'জাতক কাহিনি' (Jataka Tales)-তে গৌতম বুদ্ধের পূর্বজন্মের ৫০০টিরও বেশি নীতিমূলক গল্প ও মানব এবং পশুরূপে তাঁর বোধিসত্ত্ব জীবনের বিবরণ রয়েছে।", "fact": "সাঁচী ও ভারহুত স্তূপের ভাস্কর্যে জাতকের বহু কাহিনি খোদাই করা আছে।"}, {"id": 94, "chapter": "৯. সামাজিক ও ধর্মীয় সংস্কার আন্দোলন (Socio-Religious Reforms)", "shift": "25/03/2026 (Shift-03)", "en_q": "In which of the following present-day places did Jyotiba Phule founded the Satyashodhak Samaj in 1873?", "en_opts": ["Pune", "Nashik", "Satara", "Nagpur"], "bn_q": "জ্যোতিবা ফুলে ১৮৭৩ সালে সত্যশোধক সমাজ কোন স্থানে প্রতিষ্ঠা করেন?", "bn_opts": ["পুনে", "নাসিক", "সাতারা", "নাগপুর"], "ans": 0, "exp": "১৮৭৩ সালের ২৪শে সেপ্টেম্বর জ্যোতিরাও ফুলে মহারাষ্ট্রের পুনেতে (Pune) ব্রাহ্মণ্যবাদী শোষণের বিরুদ্ধে এবং নিম্নবর্ণের মানুষের শিক্ষা ও সামাজিক অধিকারের দাবিতে 'সত্যশোধক সমাজ' প্রতিষ্ঠা করেন।", "fact": "জ্যোতিবা ফুলে ১৮৭৩ সালে তাঁর বিখ্যাত গ্রন্থ 'গুলামগিরি' (Gulamgiri) প্রকাশ করেন।"}, {"id": 95, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "25/03/2026 (Shift-02)", "en_q": "Which of the following best explains the Indian National Congress’s stance on communal politics during the Moderate phase?", "en_opts": ["Accepted political demands based on religious identities", "Maintained a secular approach in its programmes and demands", "Aligned itself with leaders of specific religious communities", "Limited organisational participation to a single religious group"], "bn_q": "মডারেট পর্যায়ে কংগ্রেসের সাম্প্রদায়িক রাজনীতির প্রতি অবস্থান কী ছিল?", "bn_opts": ["ধর্মীয় পরিচয়ের ভিত্তিতে দাবি মেনে নেওয়া", "কর্মসূচি ও দাবিতে ধর্মনিরপেক্ষ অবস্থান বজায় রাখা", "নির্দিষ্ট ধর্মীয় নেতাদের সাথে সংযুক্ত হওয়া", "এক ধর্মের মধ্যে সংগঠন সীমাবদ্ধ রাখা"], "ans": 1, "exp": "ভারতীয় জাতীয় কংগ্রেস তার নরমপন্থী (Moderate) পর্যায়ে জাতি-ধর্ম নির্বিশেষে সকল ভারতীয়কে ঐক্যবদ্ধ করতে কর্মসূচি ও দাবিতে সম্পূর্ণ ধর্মনিরপেক্ষ (Secular) দৃষ্টিভঙ্গি বজায় রেখেছিল।", "fact": "কংগ্রেসের প্রথম চারজন সভাপতি ছিলেন যথাক্রমে হিন্দু (উমেশচন্দ্র), পারসি (দাদাভাই), মুসলিম (বদরুদ্দিন) ও খ্রিস্টান (জর্জ ইউল)।"}, {"id": 96, "chapter": "৬. দিল্লি সুলতানাত ও মুঘল সাম্রাজ্য (Delhi Sultanate & Mughal Empire)", "shift": "18/03/2026 (Shift-02)", "en_q": "Which 13th-century 1193 CE monument was built by Qutb-ud-din Aibak?", "en_opts": ["Red Fort", "Jama Masjid", "Qutub Minar", "Quwwatul Islam Masjid"], "bn_q": "১১৯৩ খ্রিস্টাব্দে কুতুবউদ্দিন আইবক কোন স্মৃতিস্তম্ভ নির্মাণ করেন?", "bn_opts": ["লাল কেল্লা", "জামে মসজিদ", "কুতুব মিনার", "কুওয়াত-উল-ইসলাম মসজিদ"], "ans": 2, "exp": "কুতুবউদ্দিন আইবক সুফি সাধক খাজা কুতুবউদ্দিন বখতিয়ার কাকির স্মৃতিতে ১১৯৩ (মতান্তরে ১১৯৯) খ্রিস্টাব্দে দিল্লিতে 'কুতুব মিনার' (Qutub Minar) নির্মাণের কাজ শুরু করেন, যা ইলতুৎমিশ সম্পন্ন করেন।", "fact": "কুতুবউদ্দিন আইবক দিল্লিতে কুওয়াত-উল-ইসলাম মসজিদ এবং আজমিরে আড়াই দিন কা ঝোপড়াও নির্মাণ করেন।"}, {"id": 97, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "24/03/2026 (Shift-01)", "en_q": "Which battle in 1741 marked the defeat of the Dutch by an Indian ruler?", "en_opts": ["Carnatic Wars", "Battle of Colachel", "Battle of Plassey", "Battle of Buxar"], "bn_q": "১৭৪১ সালে কোন যুদ্ধে একজন ভারতীয় শাসক ডাচদের পরাজিত করেন?", "bn_opts": ["কর্নাটিক যুদ্ধ", "কোলাচেলের যুদ্ধ", "প্লাসির যুদ্ধ", "বক্সারের যুদ্ধ"], "ans": 1, "exp": "১৭৪১ সালের আগস্ট মাসে কোলাচেলের যুদ্ধে (Battle of Colachel) ত্রিবাঙ্কুরের (Travancore) রাজা মার্তণ্ড বর্মা ডাচ ইস্ট ইন্ডিয়া কোম্পানির বাহিনীকে শোচনীয়ভাবে পরাজিত করেন।", "fact": "এটি ছিল কোনো এশীয় শক্তির দ্বারা ইউরোপীয় নৌ-সামরিক শক্তির বিরুদ্ধে প্রথম বড় বিজয়, যা ভারতে ডাচ আধিপত্যের অবসান ঘটায়।"}, {"id": 98, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "27/03/2026 (Shift-03)", "en_q": "Which administrative change was directly implemented by the British in response to the mutiny of 1857, signifying a shift in governance structure?", "en_opts": ["Enactment of the Indian Councils Act, 1861", "Issue of Queen Victoria’s Proclamation", "Introduction of the Permanent Settlement in Bengal", "Transfer of authority from Company to Crown"], "bn_q": "১৮৫৭ সালের বিদ্রোহের পর ব্রিটিশরা কোন প্রশাসনিক পরিবর্তন করে?", "bn_opts": ["১৮৬১ সালের ভারতীয় কাউন্সিল আইন প্রণয়ন", "রানি ভিক্টোরিয়ার ঘোষণাপত্র জারি", "স্থায়ী বন্দোবস্ত প্রবর্তন", "কোম্পানি থেকে ক্রাউনের কাছে ক্ষমতা হস্তান্তর"], "ans": 3, "exp": "১৮৫৭ সালের মহাবিদ্রোহের পর ব্রিটিশ পার্লামেন্ট 'ভারত শাসন আইন, ১৮৫৮' (Government of India Act, 1858) পাস করে ইস্ট ইন্ডিয়া কোম্পানির শাসনের অবসান ঘটায় এবং ভারতের শাসনভার সরাসরি ব্রিটিশ ক্রাউনের (Crown) হাতে হস্তান্তর করে।", "fact": "এই আইনের মাধ্যমে গভর্নর-জেনারেল পদটির নাম পরিবর্তন করে 'ভাইসরয়' রাখা হয় এবং লর্ড ক্যানিং প্রথম ভাইসরয় হন।"}, {"id": 99, "chapter": "৬. দিল্লি সুলতানাত ও মুঘল সাম্রাজ্য (Delhi Sultanate & Mughal Empire)", "shift": "19/03/2026 (Shift-01)", "en_q": "The widespread use of which architectural features distinguishes Mughal architecture from earlier trabeate temple construction?", "en_opts": ["Circular stupas and railings", "Arches and domes", "Wooden beams and flat ceilings", "Corbelled roofs and stepped pyramids"], "bn_q": "মুঘল স্থাপত্যকে পূর্ববর্তী ত্রাবিয়েট স্থাপত্য থেকে কোন বৈশিষ্ট্য পৃথক করে?", "bn_opts": ["বৃত্তাকার স্তূপ ও রেলিং", "খিলান ও গম্বুজ", "কাঠের বিম ও সমতল ছাদ", "কর্বেলড ছাদ ও ধাপযুক্ত পিরামিড"], "ans": 1, "exp": "প্রাচীন ভারতীয় মন্দিরগুলি অনুভূমিক বিম ও স্তম্ভের ওপর নির্মিত 'ত্রাবিয়েট' (Trabeate) শৈলীতে তৈরি হতো, কিন্তু মুঘল স্থাপত্যে প্রকৃত খিলান (True Arches) ও বিশাল গম্বুজের (Domes) ব্যাপক ব্যবহার দেখা যায়।", "fact": "মুঘল স্থাপত্যে চারবাগ উদ্যান এবং মার্বেল পাথরে মূল্যবান পাথর বসানোর 'পিয়েত্রা দুরা' (Pietra Dura) শৈলীও বিশেষ উল্লেখযোগ্য।"}, {"id": 100, "chapter": "৩. মৌর্য ও মৌর্যোত্তর যুগ (Mauryan & Post-Mauryan)", "shift": "27/03/2026 (Shift-02)", "en_q": "Which Shaka ruler is credited with repairing the Sudarshana Lake without imposing any tax?", "en_opts": ["Rudradaman", "Kanishka", "Nahapana", "Harsha"], "bn_q": "কোন শক শাসক কর ছাড়াই সুদর্শন হ্রদ মেরামতের জন্য পরিচিত?", "bn_opts": ["রুদ্রদামন", "কানিষ্ক", "নাহাপান", "হর্ষ"], "ans": 0, "exp": "জুনাগড় শিলালিপি অনুসারে, শক ক্ষত্রপ শাসক প্রথম রুদ্রদামন (Rudradaman I) প্রজাদের ওপর কোনো অতিরিক্ত কর আরোপ না করেই নিজের রাজকোষ থেকে অর্থ ব্যয় করে গুজরাটের সুদর্শন হ্রদ সংস্কার করেছিলেন।", "fact": "সুদর্শন হ্রদটি চন্দ্রগুপ্ত মৌর্যের শাসনকালে তাঁর প্রাদেশিক শাসক পুষ্যগুপ্ত নির্মাণ করেছিলেন।"}, {"id": 101, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "22/03/2026 (Shift-01)", "en_q": "Who among the following is credited with establishing the 'Servants of India Society' to promote education and social reforms during the Indian National Movement?", "en_opts": ["Bipin Chandra Pal", "Dadabhai Naoroji", "Lala Lajpat Rai", "Gopal Krishna Gokhale"], "bn_q": "‘সার্ভেন্টস অফ ইন্ডিয়া সোসাইটি’ কে প্রতিষ্ঠা করেছিলেন?", "bn_opts": ["বিপিন চন্দ্র পাল", "দাদাভাই নওরোজি", "লালা লাজপত রায়", "গোপাল কৃষ্ণ গোখলে"], "ans": 3, "exp": "১৯০৫ সালের ১২ই জুন মহারাষ্ট্রের পুনেতে গোপাল কৃষ্ণ গোখলে দেশের সেবায় নিবেদিতপ্রাণ কর্মী তৈরির উদ্দেশ্যে 'সার্ভেন্টস অফ ইন্ডিয়া সোসাইটি' (Servants of India Society) প্রতিষ্ঠা করেন।", "fact": "গোপাল কৃষ্ণ গোখলে মহাত্মা গান্ধীর রাজনৈতিক গুরু ছিলেন।"}, {"id": 102, "chapter": "১. প্রাগৈতিহাসিক যুগ ও সিন্ধু সভ্যতা (Prehistoric & IVC)", "shift": "17/03/2026 (Shift-01)", "en_q": "Which of the following regions was one of the major sources for copper for the Harappan civilisation?", "en_opts": ["Afghanistan", "Maharashtra", "Rajasthan", "Bihar"], "bn_q": "হরপ্পা সভ্যতার জন্য তামার একটি প্রধান উৎস ছিল কোন অঞ্চল?", "bn_opts": ["আফগানিস্তান", "মহারাষ্ট্র", "রাজস্থান", "বিহার"], "ans": 2, "exp": "হরপ্পা সভ্যতার অধিবাসীরা প্রধানত বর্তমান রাজস্থানের (Rajasthan) ঝুনঝুনু জেলার খেতরি (Khetri) খনি এবং ওমান থেকে তামা আমদানি করত।", "fact": "হরপ্পাবাসীরা তামার সাথে টিন মিশিয়ে ব্রোঞ্জ তৈরি করত।"}, {"id": 103, "chapter": "৩. মৌর্য ও মৌর্যোত্তর যুগ (Mauryan & Post-Mauryan)", "shift": "25/03/2026 (Shift-02)", "en_q": "What was the name given to the special officials appointed by Ashoka to spread his policy of Dhamma?", "en_opts": ["Dhamma Mahamatta", "Dhamma Janapada", "Dhamma Mukhyas", "Dhamma Lekhakas"], "bn_q": "অশোক তার ধর্মনীতি প্রচারের জন্য যে বিশেষ কর্মকর্তাদের নিয়োগ করেছিলেন তাদের কী বলা হত?", "bn_opts": ["ধম্ম মহামাত্র", "ধম্ম জনপদ", "ধম্ম মুখ্য", "ধম্ম লেখক"], "ans": 0, "exp": "সম্রাট অশোক তাঁর রাজত্বের ত্রয়োদশ বর্ষে সাম্রাজ্যের সর্বত্র 'ধম্ম' (Dhamma) নীতি প্রচার ও জনকল্যাণ তদারকির জন্য 'ধম্ম মহামাত্র' (Dhamma Mahamatta) নামক বিশেষ রাজকর্মচারী নিয়োগ করেন।", "fact": "অশোকের পঞ্চম মুখ্য শিলালিপিতে (Major Rock Edict V) ধম্ম মহামাত্র নিয়োগের উল্লেখ রয়েছে।"}, {"id": 104, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "17/03/2026 (Shift-03)", "en_q": "Which of the following statements is INCORRECT with respect to Indian socio-political movements and their leaders?", "en_opts": ["The Home Rule League was founded by Aurobindo Ghosh.", "The Poona Sarvajanik Sabha was associated with Mahadev Govind Ranade.", "The Self-Respect Movement was launched by E. V. Ramasamy.", "The Abhinav Bharat Society was founded by Vinayak Damodar Savarkar."], "bn_q": "ভারতের সামাজিক-রাজনৈতিক আন্দোলন ও নেতাদের সম্পর্কে কোন বক্তব্যটি ভুল?", "bn_opts": ["হোম রুল লীগ অরবিন্দ ঘোষ প্রতিষ্ঠা করেন", "পুনা সর্বজনিক সভা মহাদেব গোবিন্দ রানাডের সাথে যুক্ত", "সেলফ-রেসপেক্ট আন্দোলন ই. ভি. রামাসামি শুরু করেন", "অভিনব ভারত সোসাইটি বিনায়ক দামোদর সাভারকর প্রতিষ্ঠা করেন"], "ans": 0, "exp": "বিবৃতি A ভুল: ১৯১৬ সালে হোম রুল লীগ (Home Rule League) অরবিন্দ ঘোষ প্রতিষ্ঠা করেননি; এটি বাল গঙ্গাধর তিলক (এপ্রিল ১৯১৬) এবং অ্যানি বেসান্ত (সেপ্টেম্বর ১৯১৬) পৃথকভাবে প্রতিষ্ঠা করেছিলেন।", "fact": "তিলকের হোম রুল লীগের সদর দপ্তর ছিল পুনেতে এবং অ্যানি বেসান্তের লীগের সদর দপ্তর ছিল মাদ্রাজের আদিয়ারে।"}, {"id": 105, "chapter": "৭. শিল্প, স্থাপত্য, সাহিত্য ও সংস্কৃতি (Art, Architecture & Culture)", "shift": "27/03/2026 (Shift-02)", "en_q": "Which of the following temples is an example of Dravidian architecture?", "en_opts": ["Meenakshi Temple, Madurai", "Kandariya Mahadeva Temple, Madhya Pradesh", "Lingaraja Temple, Bhubaneswar", "Sun Temple, Konark"], "bn_q": "নিম্নলিখিত কোন মন্দির দ্রাবিড় স্থাপত্যের উদাহরণ?", "bn_opts": ["মীনাক্ষী মন্দির, মাদুরাই", "কন্দরিয়া মহাদেব মন্দির", "লিঙ্গরাজ মন্দির", "কোনার্ক সূর্য মন্দির"], "ans": 0, "exp": "তামিলনাড়ুর মাদুরাইয়ে অবস্থিত মীনাক্ষী সুন্দরেশ্বর মন্দির (Meenakshi Temple) দক্ষিণ ভারতের দ্রাবিড় স্থাপত্য শৈলীর (Dravidian architecture) এক অনন্য নিদর্শন, যা তার সুউচ্চ ও কারুকার্যময় 'গোপুরম'-এর জন্য বিখ্যাত।", "fact": "কন্দরিয়া মহাদেব, লিঙ্গরাজ ও কোনার্ক মন্দির নাগর/কলিঙ্গ স্থাপত্য শৈলীর উদাহরণ।"}, {"id": 106, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "24/03/2026 (Shift-02)", "en_q": "Who was popularly known as the ‘Lion of Punjab’ during the Extremist phase?", "en_opts": ["Rajguru", "Bhagat Singh", "Lala Lajpat Rai", "Bal Gangadhar Tilak"], "bn_q": "চরমপন্থী পর্যায়ে ‘পাঞ্জাবের সিংহ’ নামে কে পরিচিত ছিলেন?", "bn_opts": ["রাজগুরু", "ভগৎ সিং", "লালা লাজপত রায়", "বাল গঙ্গাধর তিলক"], "ans": 2, "exp": "চরমপন্থী যুগের অন্যতম প্রধান নেতা লালা লাজপত রায় (Lala Lajpat Rai) তাঁর নির্ভীক নেতৃত্ব ও দেশপ্রেমের জন্য 'পাঞ্জাব কেশরী' বা 'পাঞ্জাবের সিংহ' (Lion of Punjab) নামে পরিচিত ছিলেন।", "fact": "১৯২৮ সালে সাইমন কমিশন বিরোধী বিক্ষোভে লাঠির আঘাতে আহত হয়ে তিনি শহিদ হন।"}, {"id": 107, "chapter": "৮. ইউরোপীয়দের আগমন ও প্রারম্ভিক বিদ্রোহ (Europeans & Early Uprisings)", "shift": "19/03/2026 (Shift-03)", "en_q": "Who implemented the \"Blue Water Policy\" in India?", "en_opts": ["Henry the Navigator", "Joao de Castro", "Albuquerque", "Francisco de Almeida"], "bn_q": "ভারতে ‘ব্লু ওয়াটার পলিসি’ কে কার্যকর করেছিলেন?", "bn_opts": ["হেনরি দ্য নেভিগেটর", "জোয়াও দে কাস্ত্রো", "আলবুকার্ক", "ফ্রান্সিসকো দে আলমেইদা"], "ans": 3, "exp": "ফ্রান্সিসকো দে আলমেইদা (Francisco de Almeida) ভারতে পর্তুগিজ নৌ-শ্রেষ্ঠত্ব বজায় রাখার জন্য 'ব্লু ওয়াটার পলিসি' কার্যকর করেছিলেন।", "fact": "তাঁর উত্তরসূরি আলবুকার্ক ব্লু ওয়াটার পলিসি বাতিল করে স্থলভাগে দুর্গ ও উপনিবেশ স্থাপনের নীতি গ্রহণ করেন।"}, {"id": 108, "chapter": "৪. গুপ্ত, বর্ধন ও আদি-মধ্যযুগীয় ভারত (Gupta, Vardhana & Early Medieval)", "shift": "16/03/2026 (Shift-03)", "en_q": "Who composed the ‘Prayag Prashasti’ (Allahabad Pillar Inscription), detailing the conquests of Samudragupta?", "en_opts": ["Vishakhadatta", "Banabhatta", "Harisena", "Kalidasa"], "bn_q": "সমুদ্রগুপ্তের বিজয়ের বিবরণসহ ‘প্রয়াগ প্রাশস্তি’ কে রচনা করেন?", "bn_opts": ["বিষাখদত্ত", "বানভট্ট", "হরিষেণ", "কালিদাস"], "ans": 2, "exp": "গুপ্ত সম্রাট সমুদ্রগুপ্তের সন্ধিবিগ্রহিক (মন্ত্রী) ও সভাকবি হরিষেণ (Harisena) চম্পূ কাব্যশৈলীতে সংস্কৃত ভাষায় 'প্রয়াগ প্রশস্তি' রচনা করেন।", "fact": "এই শিলালিপিতে সমুদ্রগুপ্তের আর্যাবর্তের ৯ জন এবং দক্ষিণাপথের ১২ জন রাজাকে পরাজিত করার বিবরণ আছে।"}, {"id": 109, "chapter": "৪. গুপ্ত, বর্ধন ও আদি-মধ্যযুগীয় ভারত (Gupta, Vardhana & Early Medieval)", "shift": "16/03/2026 (Shift-03)", "en_q": "According to the Prayaga Prashasti, Samudragupta is compared to which god associated with wealth?", "en_opts": ["Indra", "Varuna", "Yama", "Kubera"], "bn_q": "প্রয়াগ প্রাশস্তি অনুযায়ী সমুদ্রগুপ্তকে কোন সম্পদের দেবতার সাথে তুলনা করা হয়েছে?", "bn_opts": ["ইন্দ্র", "বরুণ", "যম", "কুবের"], "ans": 3, "exp": "প্রয়াগ প্রশস্তিতে সমুদ্রগুপ্তকে সম্পদের দেবতা কুবের (Kubera), জলদেবতা বরুণ, দেবরাজ ইন্দ্র এবং মৃত্যুর দেবতা যমের সমতুল্য বলে প্রশংসা করা হয়েছে।", "fact": "সমুদ্রগুপ্ত 'কবিরাজ' উপাধি ধারণ করেছিলেন এবং তাঁর মুদ্রায় তাঁকে বীণা বাজাতে দেখা যায়।"}, {"id": 110, "chapter": "১. প্রাগৈতিহাসিক যুগ ও সিন্ধু সভ্যতা (Prehistoric & IVC)", "shift": "25/03/2026 (Shift-02)", "en_q": "With reference to Harappan architecture, which of the following statements is/are correct? . Streets and roads were straight and cutting each other at right angles. . Street drains were covered by stone slabs.", "en_opts": ["Neither I nor II", "Only I", "Both I and II", "Only II"], "bn_q": "হরপ্পা স্থাপত্য সম্পর্কে নিচের কোন বক্তব্যগুলি সঠিক? ১. রাস্তা ও সড়ক সোজা ছিল এবং একে অপরকে সমকোণে ছেদ করত। ২. নিকাশী নালা পাথরের স্ল্যাব দিয়ে ঢাকা ছিল।", "bn_opts": ["কোনোটিই নয়", "শুধুমাত্র ১", "১ এবং ২ উভয়ই", "শুধুমাত্র ২"], "ans": 2, "exp": "বিবৃতি I ও II উভয়ই সঠিক: হরপ্পার শহরগুলিতে রাস্তাগুলি সোজা ছিল এবং পরস্পরকে সমকোণে (৯০ ডিগ্রি) ছেদ করে গ্রিড প্যাটার্ন তৈরি করত; এছাড়া রাস্তার পাশের নিকাশী নালাগুলি পাথরের স্ল্যাব বা ইট দিয়ে ঢাকা থাকত।", "fact": "নিকাশী নালা পরিষ্কার করার জন্য নির্দিষ্ট দূরত্বে ম্যানহোল বা পরিদর্শন গর্তও ছিল।"}, {"id": 111, "chapter": "১. প্রাগৈতিহাসিক যুগ ও সিন্ধু সভ্যতা (Prehistoric & IVC)", "shift": "17/03/2026 (Shift-01)", "en_q": "Which of the following is a significant component of the Harappan citadel?", "en_opts": ["Grand palaces", "The Great Bath", "Dwelling houses", "Huge temples"], "bn_q": "হরপ্পা দুর্গের একটি গুরুত্বপূর্ণ অংশ কোনটি?", "bn_opts": ["বিশাল প্রাসাদ", "গ্রেট বাথ", "আবাসিক ঘর", "বৃহৎ মন্দির"], "ans": 1, "exp": "মহেঞ্জোদাড়োর উঁচু দুর্গ অঞ্চল বা সিটাডেলের (Citadel) সবচেয়ে গুরুত্বপূর্ণ স্থাপত্য হলো 'গ্রেট বাথ' বা বৃহৎ স্নানাগার (The Great Bath), যা সম্ভবত ধর্মীয় বা আচারগত স্নানের জন্য ব্যবহৃত হতো।", "fact": "গ্রেট বাথের মেঝে জলরোধী করার জন্য প্রাকৃতিক আলকাতরা বা বিটুমেন (Bitumen) ব্যবহার করা হয়েছিল।"}, {"id": 112, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "19/03/2026 (Shift-03)", "en_q": "Which of the following statements is INCORRECT in the context of the Indian National Congress (INC)?", "en_opts": ["Womesh Chandra Bonnerjee was the first Hindu President of the INC", "Badruddin Tyabji was the first Jainist President of the INC", "George Yule was the first non-Indian President of the INC", "Dadabhai Naoroji was the first Parsi President of the INC"], "bn_q": "ভারতীয় জাতীয় কংগ্রেস সম্পর্কে কোন বক্তব্যটি ভুল?", "bn_opts": ["উমেশচন্দ্র বন্দ্যোপাধ্যায় প্রথম হিন্দু সভাপতি ছিলেন", "বদরুদ্দিন ত্যাবজি প্রথম জৈন সভাপতি ছিলেন", "জর্জ ইউল প্রথম অ-ভারতীয় সভাপতি ছিলেন", "দাদাভাই নওরোজি প্রথম পারসি সভাপতি ছিলেন"], "ans": 1, "exp": "বিবৃতি B ভুল: ১৮৮৭ সালের মাদ্রাজ অধিবেশনে সভাপতিত্বকারী বদরুদ্দিন ত্যাবজি ভারতীয় জাতীয় কংগ্রেসের প্রথম 'মুসলিম' সভাপতি ছিলেন, জৈন নন।", "fact": "উমেশচন্দ্র বন্দ্যোপাধ্যায় (১৮৮৫), দাদাভাই নওরোজি (১৮৮৬), বদরুদ্দিন ত্যাবজি (১৮৮৭) এবং জর্জ ইউল (১৮৮৮) ছিলেন কংগ্রেসের প্রথম চারজন সভাপতি।"}, {"id": 113, "chapter": "৪. গুপ্ত, বর্ধন ও আদি-মধ্যযুগীয় ভারত (Gupta, Vardhana & Early Medieval)", "shift": "27/03/2026 (Shift-03)", "en_q": "Vikramshila University located in the Bhagalpur district of Bihar was founded by which of the following rulers?", "en_opts": ["King Devapala", "King Mahipala", "King Dharampala", "King Gopala"], "bn_q": "বিহারের ভাগলপুর জেলায় অবস্থিত বিক্রমশীলা বিশ্ববিদ্যালয় কে প্রতিষ্ঠা করেছিলেন?", "bn_opts": ["রাজা দেবপাল", "রাজা মহীপাল", "রাজা ধর্মপাল", "রাজা গোপাল"], "ans": 2, "exp": "পাল বংশের শ্রেষ্ঠ শাসক রাজা ধর্মপাল (King Dharampala) অষ্টম শতাব্দীর শেষভাগে বিহারের ভাগলপুর জেলায় বজ্রযান বৌদ্ধধর্ম চর্চার অন্যতম কেন্দ্র 'বিক্রমশীলা বিশ্ববিদ্যালয়' প্রতিষ্ঠা করেন।", "fact": "বিখ্যাত বাঙালি পণ্ডিত অতীশ দীপঙ্কর শ্রীজ্ঞান বিক্রমশীলা বিশ্ববিদ্যালয়ের অধ্যক্ষ ছিলেন।"}, {"id": 114, "chapter": "২. বৈদিক যুগ, বৌদ্ধধর্ম ও মহাজনপদ (Vedic, Buddhism & Magadha)", "shift": "25/03/2026 (Shift-01)", "en_q": "What did the term 'gopati' refer to in Early Vedic society?", "en_opts": ["Priest who conducts rituals", "Head of the family", "Warrior who leads battles", "Chief who protects cows"], "bn_q": "প্রারম্ভিক বৈদিক সমাজে ‘গোপতি’ শব্দটির অর্থ কী ছিল?", "bn_opts": ["যজ্ঞ পরিচালনাকারী পুরোহিত", "পরিবারের প্রধান", "যুদ্ধের নেতা", "গরু রক্ষাকারী প্রধান"], "ans": 3, "exp": "প্রারম্ভিক বৈদিক (ঋগ্বৈদিক) যুগে গবাদিপশুই ছিল প্রধান সম্পদ; তাই গোষ্ঠীর প্রধান বা রাজাকে গরু রক্ষাকারী অর্থে 'গোপতি' (Gopati) বলা হতো।", "fact": "ঋগ্বেদে যুদ্ধের প্রতিশব্দ হিসেবে 'গবিষ্টি' (Gavishti - গরুর অনুসন্ধান) শব্দটি ব্যবহৃত হয়েছে।"}, {"id": 115, "chapter": "৪. গুপ্ত, বর্ধন ও আদি-মধ্যযুগীয় ভারত (Gupta, Vardhana & Early Medieval)", "shift": "18/03/2026 (Shift-03)", "en_q": "Who among the following was the court poet of the Vardhana ruler, Harsha?", "en_opts": ["Banabhatta", "Kalashoka", "Vasumitra", "Harishena"], "bn_q": "বর্ধন শাসক হর্ষের সভাকবি কে ছিলেন?", "bn_opts": ["বানভট্ট", "কালাশোক", "বাসুমিত্র", "হরিষেণ"], "ans": 0, "exp": "বর্ধন বা পুষ্যভূতি রাজবংশের শ্রেষ্ঠ সম্রাট হর্ষবর্ধনের সভাকবি ছিলেন মহাকবি বানভট্ট (Banabhatta), যিনি 'হর্ষচরিত' ও 'কাদম্বরী' রচনা করেন।", "fact": "হর্ষবর্ধন নিজেও সংস্কৃতে 'নাগানন্দ', 'রত্নাবলী' ও 'প্রিয়দর্শিকা' নামক তিনটি নাটক রচনা করেছিলেন।"}, {"id": 116, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "25/03/2026 (Shift-02)", "en_q": "Who was known as the \"Mother of Indian Feminism\" for her pioneering work in women’s education and rights?", "en_opts": ["Rukhmabai", "Pandita Ramabai", "Annie Besant", "Savitribai Phule"], "bn_q": "নারীশিক্ষা ও অধিকার ক্ষেত্রে অগ্রণী ভূমিকার জন্য কাকে ‘ভারতীয় নারীবাদের জননী’ বলা হয়?", "bn_opts": ["রুখ্মাবাই", "পণ্ডিতা রামাবাই", "অ্যানি বেসান্ত", "সাবিত্রীবাই ফুলে"], "ans": 3, "exp": "মহারাষ্ট্রের সমাজসংস্কারক ও শিক্ষাবিদ সাবিত্রীবাই ফুলে (Savitribai Phule)-কে 'ভারতীয় নারীবাদের জননী' (Mother of Indian Feminism) বলা হয়। ১৮৪৮ সালে তিনি পুনেতে ভারতের প্রথম বালিকা বিদ্যালয় স্থাপন করেন।", "fact": "তিনি ভারতের প্রথম মহিলা শিক্ষিকা হিসেবেও সমাদৃত।"}, {"id": 117, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "27/03/2026 (Shift-01)", "en_q": "Sidhu and Kanhu are historically remembered for their leadership in which uprising?", "en_opts": ["Bastar Rebellion", "Santhal Revolt", "Koi Revolt", "Paralkot Rebellion"], "bn_q": "সিধু ও কানহু কোন বিদ্রোহের নেতৃত্বের জন্য পরিচিত?", "bn_opts": ["বাস্তার বিদ্রোহ", "সাঁওতাল বিদ্রোহ", "কোই বিদ্রোহ", "পারালকোট বিদ্রোহ"], "ans": 1, "exp": "১৮৫৫-৫৬ সালে সিধু ও কানহু মুর্মুর নেতৃত্বে সাঁওতাল উপজাতিরা ব্রিটিশ শাসন, জমিদার ও মহাজনদের অত্যাচারের বিরুদ্ধে রাজমহল পাহাড় অঞ্চলে ঐতিহাসিক 'সাঁওতাল বিদ্রোহ' বা 'হুল' সংঘটিত করে।", "fact": "সাঁওতাল বিদ্রোহের পর ব্রিটিশ সরকার পৃথক 'সাঁওতাল পরগনা' জেলা গঠন করে।"}, {"id": 118, "chapter": "১. প্রাগৈতিহাসিক যুগ ও সিন্ধু সভ্যতা (Prehistoric & IVC)", "shift": "24/03/2026 (Shift-01)", "en_q": "Which of the following is a distinctive feature found in Harappan cities?", "en_opts": ["Efficient transportation", "Religious processions", "Trade routes", "Drainage system"], "bn_q": "হরপ্পা শহরের একটি বিশেষ বৈশিষ্ট্য কোনটি?", "bn_opts": ["দক্ষ পরিবহন ব্যবস্থা", "ধর্মীয় শোভাযাত্রা", "বাণিজ্য পথ", "নিকাশী ব্যবস্থা"], "ans": 3, "exp": "হরপ্পা নগর পরিকল্পনার সবচেয়ে উল্লেখযোগ্য ও অনন্য বৈশিষ্ট্য ছিল এর উন্নত ভূগর্ভস্থ নিকাশী ব্যবস্থা (Drainage system), যা সমসাময়িক অন্য কোনো সভ্যতায় দেখা যায়নি।", "fact": "প্রতিটি বাড়ির নিকাশী নালা রাস্তার প্রধান নালার সাথে যুক্ত থাকত।"}, {"id": 119, "chapter": "৪. গুপ্ত, বর্ধন ও আদি-মধ্যযুগীয় ভারত (Gupta, Vardhana & Early Medieval)", "shift": "24/03/2026 (Shift-01)", "en_q": "The first residential university of the world, Nalanda, was established under the patronage of which of the following rulers?", "en_opts": ["Chandragupta I", "Samudragupta", "Kumaragupta I", "Skandagupta"], "bn_q": "বিশ্বের প্রথম আবাসিক বিশ্ববিদ্যালয় নালন্দা কার পৃষ্ঠপোষকতায় প্রতিষ্ঠিত হয়?", "bn_opts": ["চন্দ্রগুপ্ত I", "সমুদ্রগুপ্ত", "কুমারগুপ্ত I", "স্কন্দগুপ্ত"], "ans": 2, "exp": "গুপ্ত সম্রাট প্রথম কুমারগুপ্ত (Kumaragupta I) পঞ্চম শতাব্দীতে বিহারে বিশ্বের প্রথম আন্তর্জাতিক আবাসিক বিশ্ববিদ্যালয় 'নালন্দা মহাবিহার' প্রতিষ্ঠা করেন।", "fact": "চীনা পর্যটক হিউয়েন সাং হর্ষবর্ধনের রাজত্বকালে নালন্দা বিশ্ববিদ্যালয়ে অধ্যয়ন করেছিলেন।"}, {"id": 120, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "16/03/2026 (Shift-03)", "en_q": "Who played the most significant military role in leading Nana Sahib's forces during the Revolt of 1857 at Kanpur?", "en_opts": ["Azimullah, who was an expert in political propaganda", "Bahadur Shah, who appointed Nana Sahib as his Governor", "Baji Rao II, the last Peshwa and father of Nana Sahib", "Tantia Tope, known for his guerrilla warfare and patriotic resistance"], "bn_q": "১৮৫৭ সালের কানপুর বিদ্রোহে নানাসাহেবের বাহিনীকে নেতৃত্ব দিতে কে প্রধান সামরিক ভূমিকা পালন করেছিলেন?", "bn_opts": ["আজিমুল্লাহ", "বাহাদুর শাহ", "বাজি রাও II", "তাতিয়া টোপে"], "ans": 3, "exp": "১৮৫৭ সালের মহাবিদ্রোহে কানপুরে নানাসাহেবের বাহিনীর প্রধান সেনাপতি হিসেবে তাতিয়া টোপে (Tantia Tope - প্রকৃত নাম রামচন্দ্র পাণ্ডুরঙ্গ) অসাধারণ রণকৌশল ও গেরিলা যুদ্ধের পরিচয় দেন।", "fact": "তাতিয়া টোপে ঝাঁসির রানি লক্ষ্মীবাইকেও গোয়ালিয়র দখলে সহায়তা করেছিলেন।"}, {"id": 121, "chapter": "৩. মৌর্য ও মৌর্যোত্তর যুগ (Mauryan & Post-Mauryan)", "shift": "19/03/2026 (Shift-03)", "en_q": "Who deciphered a Brahmi inscription referring king Ashoka as Devanampiya Piyadasi?", "en_opts": ["R C Majumdar", "Romila Thapar", "Susan Bayly", "James Princep"], "bn_q": "ব্রাহ্মী লিপিতে অশোককে ‘দেবানাম্পিয় পিয়দাসি’ হিসেবে উল্লেখ করা শিলালিপি কে পাঠোদ্ধার করেন?", "bn_opts": ["আর সি মজুমদার", "রোমিলা থাপার", "সুসান বেইলি", "জেমস প্রিন্সেপ"], "ans": 3, "exp": "১৮৩৭ সালে ইস্ট ইন্ডিয়া কোম্পানির টাঁকশালের কর্মকর্তা ও প্রত্নতত্ত্ববিদ জেমস প্রিন্সেপ (James Prinsep) সর্বপ্রথম অশোকের ব্রাহ্মী লিপির পাঠোদ্ধার করেন এবং 'দেবানাম্পিয় পিয়দাসি' উপাধিটি শনাক্ত করেন।", "fact": "মাস্কি ও গুজ্জরা শিলালিপিতে সরাসরি সম্রাট 'অশোক'-এর নাম পাওয়া যায়।"}, {"id": 122, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "19/03/2026 (Shift-01)", "en_q": "Which Indian nationalist leader emerged as a prominent figure of the extremist phase of the freedom movement, emphasizing direct action and mass mobilisation?", "en_opts": ["Surendranath Banerjee", "Dadabhai Naoroji", "Gopal Krishna Gokhale", "Bal Gangadhar Tilak"], "bn_q": "স্বাধীনতা আন্দোলনের চরমপন্থী পর্যায়ে কে প্রধান নেতা হিসেবে উঠে আসেন?", "bn_opts": ["সুরেন্দ্রনাথ বন্দ্যোপাধ্যায়", "দাদাভাই নওরোজি", "গোপাল কৃষ্ণ গোখলে", "বাল গঙ্গাধর তিলক"], "ans": 3, "exp": "বাল গঙ্গাধর তিলক ('লোকমান্য') ভারতীয় স্বাধীনতা আন্দোলনের চরমপন্থী ধারার প্রধান স্থপতি ছিলেন, যিনি গণেশ উৎসব ও শিবাজী উৎসবের মাধ্যমে গণজাগরণ ও প্রত্যক্ষ সংগ্রামের সূচনা করেন।", "fact": "ভ্যালেন্টাইন চিরোল তিলককে 'ভারতীয় অশান্তির জনক' (Father of Indian Unrest) বলে অভিহিত করেছিলেন।"}, {"id": 123, "chapter": "৩. মৌর্য ও মৌর্যোত্তর যুগ (Mauryan & Post-Mauryan)", "shift": "22/03/2026 (Shift-03)", "en_q": "The administration of the Mauryan Empire is described in which ancient text?", "en_opts": ["Arthashastra", "Rigveda", "Manusmriti", "Mahabharata"], "bn_q": "মৌর্য সাম্রাজ্যের প্রশাসন কোন প্রাচীন গ্রন্থে বর্ণিত হয়েছে?", "bn_opts": ["অর্থশাস্ত্র", "ঋগ্বেদ", "মনুস্মৃতি", "মহাভারত"], "ans": 0, "exp": "চন্দ্রগুপ্ত মৌর্যের প্রধানমন্ত্রী কৌটিল্য (চাণক্য) রচিত সংস্কৃত গ্রন্থ 'অর্থশাস্ত্র' (Arthashastra)-এ মৌর্য সাম্রাজ্যের রাষ্ট্রনীতি, প্রশাসন, অর্থনীতি ও গুপ্তচর ব্যবস্থার বিস্তারিত বিবরণ রয়েছে।", "fact": "অর্থশাস্ত্র ১৫টি অধিকরণে (খণ্ডে) বিভক্ত এবং রাষ্ট্রের ৭টি অঙ্গের ('সপ্তাঙ্গ তত্ত্ব') কথা উল্লেখ করে।"}, {"id": 124, "chapter": "৬. দিল্লি সুলতানাত ও মুঘল সাম্রাজ্য (Delhi Sultanate & Mughal Empire)", "shift": "18/03/2026 (Shift-01)", "en_q": "Amir Khusrau, the famous historian, said about a particular language that 'common people do not know it, only the Brahmanas do'. Which of the following languages did the historian talk about?", "en_opts": ["Palli", "Sanskrit", "Urdu", "Hindu"], "bn_q": "আমির খুসরো কোন ভাষা সম্পর্কে বলেছিলেন যে সাধারণ মানুষ তা জানে না, কেবল ব্রাহ্মণরা জানে?", "bn_opts": ["পালি", "সংস্কৃত", "উর্দু", "হিন্দু"], "ans": 1, "exp": "দিল্লি সুলতানাতের বিখ্যাত কবি ও ঐতিহাসিক আমির খুসরো (Amir Khusrau) 'নুহ সিপিহর' গ্রন্থে সংস্কৃত (Sanskrit) ভাষা সম্পর্কে লিখেছিলেন যে সাধারণ মানুষ এটি জানে না, কেবল ব্রাহ্মণরাই জানেন।", "fact": "আমির খুসরোকে 'তোতা-ই-হিন্দ' (ভারতের তোতাপাখি) বলা হয়।"}, {"id": 125, "chapter": "১. প্রাগৈতিহাসিক যুগ ও সিন্ধু সভ্যতা (Prehistoric & IVC)", "shift": "17/03/2026 (Shift-02)", "en_q": "The Harappan civilisation primarily sourced its copper from which region?", "en_opts": ["Karnataka", "Rajasthan", "Tamil Nadu", "Madhya Pradesh"], "bn_q": "হরপ্পা সভ্যতা প্রধানত কোথা থেকে তামা সংগ্রহ করত?", "bn_opts": ["কর্ণাটক", "রাজস্থান", "তামিলনাড়ু", "মধ্যপ্রদেশ"], "ans": 1, "exp": "হরপ্পা সভ্যতা তার তামার চাহিদার প্রধান অংশ বর্তমান রাজস্থানের (Rajasthan) আরাভল্লী পর্বতমালা ও খেতরি অঞ্চল থেকে সংগ্রহ করত।", "fact": "কর্ণাটকের কোলার থেকে সোনা এবং আফগানিস্তানের বাদাখশান থেকে লাপিস লাজুলি আমদানি করা হতো।"}, {"id": 126, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "22/03/2026 (Shift-01)", "en_q": "Which new weapon led to Mangal Pandey’s agitation as a sepoy of the 34th Bengal Native Infantry?", "en_opts": ["Brown Bess musket", "Matchlock gun", "Enfield rifle", "Snider rifle"], "bn_q": "৩৪তম বেঙ্গল নেটিভ ইনফ্যান্ট্রির সিপাহী মঙ্গল পাণ্ডের বিদ্রোহের কারণ কোন নতুন অস্ত্র ছিল?", "bn_opts": ["ব্রাউন বেস মস্কেট", "ম্যাচলক বন্দুক", "এনফিল্ড রাইফেল", "স্নাইডার রাইফেল"], "ans": 2, "exp": "ব্রিটিশ সেনাবাহিনীতে পুরনো ব্রাউন বেস মস্কেটের পরিবর্তে নতুন প্যাটার্ন ১৮৫৩ এনফিল্ড রাইফেল (Enfield rifle) চালু হলে তার টোটায় গরু ও শূকরের চর্বি থাকার গুজবে ব্যারাকপুরে ৩৪তম বেঙ্গল নেটিভ ইনফ্যান্ট্রির সিপাহী মঙ্গল পাণ্ডে বিদ্রোহ করেন।", "fact": "১৮৫৭ সালের ২৯শে মার্চ মঙ্গল পাণ্ডে ব্রিটিশ অফিসারদের ওপর আক্রমণ চালান এবং ৮ই এপ্রিল তাঁর ফাঁসি হয়।"}, {"id": 127, "chapter": "১. প্রাগৈতিহাসিক যুগ ও সিন্ধু সভ্যতা (Prehistoric & IVC)", "shift": "25/03/2026 (Shift-01)", "en_q": "Bhimbetka Paleolithic site is located near which river valley of India?", "en_opts": ["Yamuna", "Narmada", "Ganga", "Satluj"], "bn_q": "ভীমবেটকা প্রাগৈতিহাসিক স্থানটি ভারতের কোন নদী উপত্যকার কাছে অবস্থিত?", "bn_opts": ["যমুনা", "নর্মদা", "গঙ্গা", "শতদ্রু"], "ans": 1, "exp": "মধ্যপ্রদেশের রাইসেন জেলায় বিন্ধ্য পর্বতের পাদদেশে ও নর্মদা (Narmada) নদী উপত্যকার নিকটে ভীমবেটকা প্রাগৈতিহাসিক গুহাচিত্র অবস্থিত, যা ২০০৩ সালে ইউনেস্কো বিশ্ব ঐতিহ্যবাহী স্থান হিসেবে স্বীকৃত হয়।", "fact": "ভি.এস. ওয়াকানকার ১৯৫৭-৫৮ সালে ভীমবেটকা গুহাগুলি আবিষ্কার করেন।"}, {"id": 128, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "17/03/2026 (Shift-01)", "en_q": "Who was exiled to Rangoon after the First War of Independence in India?", "en_opts": ["Ahmadullah Shah", "Nana Sahib", "Bahadur Shah Zafar", "Rani Lakshmibai"], "bn_q": "ভারতের প্রথম স্বাধীনতা যুদ্ধের পর কাকে রেঙ্গুনে নির্বাসিত করা হয়?", "bn_opts": ["আহমদুল্লাহ শাহ", "নানাসাহেব", "বাহাদুর শাহ জাফর", "রানি লক্ষ্মীবাই"], "ans": 2, "exp": "১৮৫৭ সালের মহাবিদ্রোহ দমনের পর ব্রিটিশ সরকার শেষ মুঘল সম্রাট দ্বিতীয় বাহাদুর শাহ বা বাহাদুর শাহ জাফরকে (Bahadur Shah Zafar) গ্রেপ্তার করে বার্মার রেঙ্গুনে (বর্তমান ইয়াঙ্গুন) নির্বাসিত করে, যেখানে ১৮৬২ সালে তাঁর মৃত্যু হয়।", "fact": "দিল্লির হুমায়ুনের সমাধিসৌধ থেকে মেজর হডসন বাহাদুর শাহ জাফরকে বন্দি করেছিলেন।"}, {"id": 129, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "16/03/2026 (Shift-01)", "en_q": "Which of the following prominent leaders led the Bardoli Satyagraha (1928)?", "en_opts": ["Gopalakrishna Gokhale", "C. Rajagopalachari", "Bal Gangadhar Tilak", "Sardar Vallabhbhai Patel"], "bn_q": "১৯২৮ সালের বারদোলি সত্যাগ্রহের নেতৃত্ব কে দেন?", "bn_opts": ["গোপালকৃষ্ণ গোখলে", "সি. রাজাগোপালাচারী", "বাল গঙ্গাধর তিলক", "সর্দার বল্লভভাই প্যাটেল"], "ans": 3, "exp": "১৯২৮ সালে গুজরাটের বারদোলিতে ব্রিটিশ সরকারের অন্যায়ভাবে ২২% খাজনা বৃদ্ধির প্রতিবাদে কৃষক সত্যাগ্রহের সফল নেতৃত্ব দেন বল্লভভাই প্যাটেল, যার পর বারদোলির মহিলারা তাঁকে 'সর্দার' উপাধিতে ভূষিত করেন।", "fact": "বারদোলি সত্যাগ্রহের সাফল্যের ফলে ব্রিটিশ সরকার খাজনা বৃদ্ধির হার কমিয়ে ৬.০৩% করতে বাধ্য হয়।"}, {"id": 130, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "27/03/2026 (Shift-02)", "en_q": "Which of the following pairs is INCORRECTLY matched?", "en_opts": ["1928 – Bardoli Satyagraha", "1929 – Gandhi–Irwin Pact", "1918 – Kheda Satyagraha", "1917 – Champaran Satyagraha"], "bn_q": "নিম্নলিখিত কোন জোড়াটি ভুলভাবে মিলানো হয়েছে?", "bn_opts": ["1928 – বারদোলি সত্যাগ্রহ", "1929 – গান্ধী-ইরউইন চুক্তি", "1918 – খেদা সত্যাগ্রহ", "1917 – চম্পারণ সত্যাগ্রহ"], "ans": 1, "exp": "বিবৃতি B ভুল: গান্ধী-ইরউইন চুক্তি (Gandhi-Irwin Pact) ১৯২৯ সালে নয়, বরং ১৯৩১ সালের ৫ই মার্চ মহাত্মা গান্ধী এবং ভাইসরয় লর্ড ইরউইনের মধ্যে স্বাক্ষরিত হয়েছিল।", "fact": "১৯২৯ সালে লাহোর কংগ্রেস অধিবেশনে 'পূর্ণ স্বরাজ'-এর প্রস্তাব গৃহীত হয়েছিল।"}, {"id": 131, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "18/03/2026 (Shift-02)", "en_q": "Which major mass movement did the Indian National Congress agree to withdraw, under the Gandhi–Irwin Pact of March 1931?", "en_opts": ["Swadeshi Movement", "Civil Disobedience Movement", "Non Cooperation Movement", "Quit India Movement"], "bn_q": "১৯৩১ সালের গান্ধী-ইরউইন চুক্তির অধীনে কংগ্রেস কোন আন্দোলন প্রত্যাহার করতে সম্মত হয়?", "bn_opts": ["স্বদেশী আন্দোলন", "সিভিল অবিডিয়েন্স আন্দোলন", "অসহযোগ আন্দোলন", "ভারত ছাড়ো আন্দোলন"], "ans": 1, "exp": "১৯৩১ সালের মার্চ মাসে স্বাক্ষরিত গান্ধী-ইরউইন চুক্তির (দিল্লি চুক্তি) শর্তানুসারে ভারতীয় জাতীয় কংগ্রেস আইন অমান্য আন্দোলন (Civil Disobedience Movement) সাময়িকভাবে প্রত্যাহার করে এবং লন্ডনে দ্বিতীয় গোলটেবিল বৈঠকে যোগ দিতে সম্মত হয়।", "fact": "সরোজিনী নাইডু গান্ধী ও ইরউইনকে 'দুই মহাত্মা' বলে অভিহিত করেছিলেন।"}, {"id": 132, "chapter": "৪. গুপ্ত, বর্ধন ও আদি-মধ্যযুগীয় ভারত (Gupta, Vardhana & Early Medieval)", "shift": "18/03/2026 (Shift-01)", "en_q": "Which Chalukya ruler defeated Harshavardhana on the banks of the Narmada?", "en_opts": ["Vikramaditya I", "Mangalasha", "Kirttivarman I", "Pulakesin II"], "bn_q": "নর্মদা নদীর তীরে কোন চালুক্য শাসক হর্ষবর্ধনকে পরাজিত করেন?", "bn_opts": ["বিক্রমাদিত্য I", "মঙ্গলেশ", "কীর্তিবর্মন I", "পুলকেশিন II"], "ans": 3, "exp": "বাদামির চালুক্য বংশের শ্রেষ্ঠ শাসক দ্বিতীয় পুলকেশিন (Pulakesin II) আনুমানিক ৬১৮ খ্রিস্টাব্দে নর্মদা নদীর তীরে উত্তর ভারতের সম্রাট হর্ষবর্ধনকে পরাজিত করে তাঁর দক্ষিণ ভারত অভিযানের পথ রুদ্ধ করেন।", "fact": "দ্বিতীয় পুলকেশিনের সভাকবি রবিকীর্তি রচিত 'আইহোল প্রশস্তি' থেকে এই যুদ্ধের বিবরণ পাওয়া যায়।"}, {"id": 133, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "25/03/2026 (Shift-03)", "en_q": "Who authored 'The Indian War of Independence 1857'?", "en_opts": ["Mahatma Gandhi", "Vinayak Damodar Savarkar", "Bal Gangadhar Tilak", "Jawaharlal Nehru"], "bn_q": "‘দ্য ইন্ডিয়ান ওয়ার অফ ইন্ডিপেনডেন্স ১৮৫৭’ গ্রন্থটি কে রচনা করেন?", "bn_opts": ["মহাত্মা গান্ধী", "বিনায়ক দামোদর সাভারকর", "বাল গঙ্গাধর তিলক", "জওহরলাল নেহরু"], "ans": 1, "exp": "বিপ্লবী বিনায়ক দামোদর সাভারকর (V.D. Savarkar) ১৯০৯ সালে 'The Indian War of Independence 1857' গ্রন্থটি রচনা করেন, যাতে তিনি ১৮৫৭ সালের বিদ্রোহকে নিছক সিপাহী বিদ্রোহ না বলে ভারতের প্রথম স্বাধীনতা যুদ্ধ বলে অভিহিত করেন।", "fact": "প্রকাশের পূর্বেই ব্রিটিশ সরকার এই বইটি নিষিদ্ধ ঘোষণা করেছিল।"}, {"id": 134, "chapter": "১. প্রাগৈতিহাসিক যুগ ও সিন্ধু সভ্যতা (Prehistoric & IVC)", "shift": "16/03/2026 (Shift-01)", "en_q": "Which Harappan city, around 2500 BCE, is noted for its dockyard, indicating advanced architectural planning for trade?", "en_opts": ["Mohenjodaro", "Kalibangan", "Lothal", "Dholavira"], "bn_q": "২৫০০ খ্রিস্টপূর্বাব্দের কোন হরপ্পা শহর তার ডকইয়ার্ডের জন্য বিখ্যাত?", "bn_opts": ["মহেঞ্জোদাড়ো", "কালিবঙ্গান", "লোথাল", "ধোলাভিরা"], "ans": 2, "exp": "গুজরাটের ভোগাবো নদীর তীরে অবস্থিত হরপ্পা বন্দর নগরী 'লোথাল' (Lothal) তার বিশ্বের প্রাচীনতম কৃত্রিম পোতাশ্রয় বা ডকইয়ার্ডের (Dockyard) জন্য বিখ্যাত।", "fact": "এস.আর. রাও ১৯৫৪ সালে লোথাল আবিষ্কার করেন; এখানে অগ্নিকুণ্ড ও ধানের তুষের নিদর্শনও পাওয়া গেছে।"}, {"id": 135, "chapter": "৬. দিল্লি সুলতানাত ও মুঘল সাম্রাজ্য (Delhi Sultanate & Mughal Empire)", "shift": "25/03/2026 (Shift-02)", "en_q": "Which 16th-century CE heritage site near Agra was commissioned by Emperor Akbar as a planned capital city?", "en_opts": ["Akbar’s Tomb", "Fatehpur Sikri", "Agra Fort", "Taj Mahal"], "bn_q": "আগ্রার নিকটে কোন ১৬শ শতকের ঐতিহ্যবাহী স্থান আকবর পরিকল্পিত রাজধানী হিসেবে নির্মাণ করেছিলেন?", "bn_opts": ["আকবরের সমাধি", "ফতেহপুর সিক্রি", "আগ্রা দুর্গ", "তাজমহল"], "ans": 1, "exp": "সম্রাট আকবর গুজরাট বিজয়ের স্মৃতিতে ১৫৭১ সালে আগ্রার নিকটে লাল বেলেপাথর দিয়ে পরিকল্পিত রাজধানী শহর 'ফতেহপুর সিক্রি' (Fatehpur Sikri) নির্মাণ করেন।", "fact": "ফতেহপুর সিক্রিতে বুলন্দ দরওয়াজা, পঞ্চমহল, দেওয়ান-ই-খাস এবং সেলিম চিশতির সমাধি অবস্থিত।"}, {"id": 136, "chapter": "৬. দিল্লি সুলতানাত ও মুঘল সাম্রাজ্য (Delhi Sultanate & Mughal Empire)", "shift": "22/03/2026 (Shift-01)", "en_q": "Which language was predominantly used by Amir Khusrau in his literary compositions during the Delhi Sultanate period?", "en_opts": ["Apabhramsha", "Prakrit", "Sanskrit", "Persian"], "bn_q": "দিল্লি সুলতানাত যুগে আমির খুসরো প্রধানত কোন ভাষায় সাহিত্য রচনা করেন?", "bn_opts": ["অপভ্রংশ", "প্রাকৃত", "সংস্কৃত", "ফারসি"], "ans": 3, "exp": "দিল্লি সুলতানাত যুগে আমির খুসরো প্রধানত দরবারি ভাষা ফারসিতে (Persian) তাঁর সাহিত্য ও ঐতিহাসিক মসনবিগুলি রচনা করেন, পাশাপাশি তিনি হিন্দভি বা খাড়িবোলি ভাষারও বিকাশ ঘটান।", "fact": "আমির খুসরো সেতার ও তবলা বাদ্যযন্ত্র এবং কাওয়ালি গানের উদ্ভাবক হিসেবে পরিচিত।"}, {"id": 137, "chapter": "৪. গুপ্ত, বর্ধন ও আদি-মধ্যযুগীয় ভারত (Gupta, Vardhana & Early Medieval)", "shift": "22/03/2026 (Shift-01)", "en_q": "Which term is used to describe the conflict between the Gurjara-Pratiharas, Palas, and Rashtrakutas over the control of northern India?", "en_opts": ["Tripartite", "Chakravartin", "Dharmayuddha", "Mahasangram"], "bn_q": "উত্তর ভারতের নিয়ন্ত্রণ নিয়ে গুর্জর-প্রতিহার, পাল ও রাষ্ট্রকূটদের মধ্যে সংঘর্ষকে কী বলা হয়?", "bn_opts": ["ত্রিপক্ষীয় সংগ্রাম", "চক্রবর্তিন", "ধর্মযুদ্ধ", "মহাসংগ্রাম"], "ans": 0, "exp": "অষ্টম থেকে দশম শতাব্দী পর্যন্ত গাঙ্গেয় উপত্যকার প্রাণকেন্দ্র কনৌজ দখলের জন্য বাংলার পাল, পশ্চিম ভারতের গুর্জর-প্রতিহার এবং দাক্ষিণাত্যের রাষ্ট্রকূটদের মধ্যে দীর্ঘস্থায়ী সংঘর্ষ ইতিহাসে 'ত্রিপক্ষীয় সংগ্রাম' (Tripartite Struggle) নামে পরিচিত।", "fact": "হর্ষবর্ধনের পর কনৌজ উত্তর ভারতের রাজনৈতিক সার্বভৌমত্বের প্রতীকে পরিণত হয়েছিল।"}, {"id": 138, "chapter": "৪. গুপ্ত, বর্ধন ও আদি-মধ্যযুগীয় ভারত (Gupta, Vardhana & Early Medieval)", "shift": "17/03/2026 (Shift-01)", "en_q": "Who is the author of the historical work 'Rajatarangini', which records the history of Kashmir?", "en_opts": ["Bana", "Bilhana", "Kalhana", "Kalidasa"], "bn_q": "কাশ্মীরের ইতিহাস বর্ণনাকারী ‘রাজতারঙ্গিণী’ গ্রন্থের রচয়িতা কে?", "bn_opts": ["বাণ", "বিলহন", "কলহন", "কালিদাস"], "ans": 2, "exp": "দ্বাদশ শতাব্দীতে কাশ্মীরের ঐতিহাসিক কলহন (Kalhana) সংস্কৃত ভাষায় 'রাজতারঙ্গিণী' (Rajatarangini - রাজাদের নদী) রচনা করেন, যাকে ভারতের প্রথম প্রকৃত ঐতিহাসিক গ্রন্থ হিসেবে গণ্য করা হয়।", "fact": "রাজা জয়সিংহের রাজত্বকালে (১১৪৮-১১৪৯ খ্রিস্টাব্দে) কলহন এই গ্রন্থটি সম্পন্ন করেন।"}, {"id": 139, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "19/03/2026 (Shift-02)", "en_q": "Which European power was the first to establish trading settlements in India during the early modern period?", "en_opts": ["Dutch", "English", "Portuguese", "French"], "bn_q": "আধুনিক যুগের শুরুতে ভারতে প্রথম বাণিজ্যিক বসতি স্থাপন করে কোন ইউরোপীয় শক্তি?", "bn_opts": ["ডাচ", "ইংরেজ", "পর্তুগিজ", "ফরাসি"], "ans": 2, "exp": "আধুনিক যুগের সূচনায় ১৪৯৮ সালে ভাস্কো দা গামার মাধ্যমে পর্তুগিজরাই (Portuguese) সর্বপ্রথম ভারতে আসে এবং ১৫০০ সালে কালিকটে ও ১৫০৩ সালে কোচিনে তাদের প্রথম বাণিজ্যকুঠি স্থাপন করে।", "fact": "ভারতে ইউরোপীয়দের আগমনের ক্রম: পর্তুগিজ (১৪৯৮) → ডাচ (১৬০২) → ইংরেজ (১৬০০/১৬০৮) → ড্যানিশ (১৬১৬) → ফরাসি (১৬৬৪)।"}, {"id": 140, "chapter": "৯. সামাজিক ও ধর্মীয় সংস্কার আন্দোলন (Socio-Religious Reforms)", "shift": "19/03/2026 (Shift-02)", "en_q": "Which of the following leader is associated with the founding of the Brahmo Samaj and its emphasis on monotheism and social reform?", "en_opts": ["Swami Dayananda Saraswati", "Debendranath Tagore", "Raja Ram Mohan Roy", "Ishwar Chandra Vidyasagar"], "bn_q": "ব্রাহ্ম সমাজ প্রতিষ্ঠার সাথে কোন নেতা যুক্ত ছিলেন?", "bn_opts": ["স্বামী দয়ানন্দ সরস্বতী", "দেবেন্দ্রনাথ ঠাকুর", "রাজা রামমোহন রায়", "ঈশ্বরচন্দ্র বিদ্যাসাগর"], "ans": 2, "exp": "রাজা রামমোহন রায় ১৮২৮ সালের ২০শে আগস্ট কলকাতায় একেশ্বরবাদ প্রচার এবং মূর্তিপূজা ও কুসংস্কার দূর করার লক্ষ্যে 'ব্রাহ্ম সভা' প্রতিষ্ঠা করেন, যা পরে 'ব্রাহ্ম সমাজ' নামে পরিচিত হয়।", "fact": "১৮২৯ সালে লর্ড উইলিয়াম বেন্টিঙ্কের সাথে মিলে রাজা রামমোহন রায় সতীদাহ প্রথা রদ করেন।"}, {"id": 141, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "18/03/2026 (Shift-01)", "en_q": "The book “Poverty and Un-British Rule in India”, which compiled evidence from British official sources to explain India’s economic drain, was authored by whom?", "en_opts": ["Gopal Krishna Gokhale", "R. C. Dutt", "Dadabhai Naoroji", "M. G. Ranade"], "bn_q": "‘Poverty and Un-British Rule in India’ গ্রন্থটি কে রচনা করেন?", "bn_opts": ["গোপাল কৃষ্ণ গোখলে", "আর. সি. দত্ত", "দাদাভাই নওরোজি", "এম. জি. রানাডে"], "ans": 2, "exp": "'গ্র্যান্ড ওল্ড ম্যান অফ ইন্ডিয়া' দাদাভাই নওরোজি (Dadabhai Naoroji) ১৯০১ সালে প্রকাশিত তাঁর বিখ্যাত গ্রন্থ 'Poverty and Un-British Rule in India'-তে ব্রিটিশ শাসনে ভারতের সম্পদ নির্গমন তত্ত্ব (Drain of Wealth Theory) প্রমাণসহ তুলে ধরেন।", "fact": "দাদাভাই নওরোজি ১৮৯২ সালে ব্রিটিশ পার্লামেন্টের হাউস অফ কমন্সে নির্বাচিত প্রথম ভারতীয় ছিলেন।"}, {"id": 142, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "18/03/2026 (Shift-02)", "en_q": "Which of the following incidents prompted Mahatma Gandhi to withdraw the Non-Cooperation Movement?", "en_opts": ["Withdrawal of the Khilafat Movement", "Suspension of the Rowlatt Act", "Chauri-Chaura incident", "Alipore bomb case"], "bn_q": "মহাত্মা গান্ধী কোন ঘটনার কারণে অসহযোগ আন্দোলন প্রত্যাহার করেন?", "bn_opts": ["খেলাফত আন্দোলন প্রত্যাহার", "রাওলাট আইন স্থগিত", "চৌরি-চৌরা ঘটনা", "আলিপুর বোমা মামলা"], "ans": 2, "exp": "১৯২২ সালের ৪ঠা/৫ই ফেব্রুয়ারি উত্তরপ্রদেশের গোরখপুর জেলার চৌরি-চৌরায় (Chauri-Chaura) উত্তেজিত জনতা একটি থানায় আগুন ধরিয়ে দিলে ২২ জন পুলিশকর্মী নিহত হন; এই হিংসাত্মক ঘটনার পর মহাত্মা গান্ধী ১২ই ফেব্রুয়ারি অসহযোগ আন্দোলন প্রত্যাহার করে নেন।", "fact": "আন্দোলন প্রত্যাহারের পর ১৯২২ সালের মার্চ মাসে গান্ধীজিকে গ্রেপ্তার করে ৬ বছরের কারাদণ্ড দেওয়া হয়।"}, {"id": 143, "chapter": "৬. দিল্লি সুলতানাত ও মুঘল সাম্রাজ্য (Delhi Sultanate & Mughal Empire)", "shift": "18/03/2026 (Shift-02)", "en_q": "After visiting India and learning about Indian culture, Al-Biruni wrote which book?", "en_opts": ["Chahar Maqala", "Babarnama", "Qiran us Sadain", "Kitab-ul-Hind"], "bn_q": "ভারত ভ্রমণের পর আল-বিরুনি কোন গ্রন্থটি রচনা করেন?", "bn_opts": ["চাহার মাকালা", "বাবরনামা", "কিরান উস সাদাইন", "কিতাব-উল-হিন্দ"], "ans": 3, "exp": "মাহমুদ গজনভির সাথে ভারতে আগত মধ্য এশিয়ার বিখ্যাত পণ্ডিত আল-বিরুনি ভারতীয় দর্শন, বিজ্ঞান ও সংস্কৃতি অধ্যয়ন করে আরবি ভাষায় 'কিতাব-উল-হিন্দ' বা 'তহকিক-ই-হিন্দ' রচনা করেন।", "fact": "আল-বিরুনি সংস্কৃত ভাষা শিখেছিলেন এবং পতঞ্জলির যোগসূত্র আরবিতে অনুবাদ করেছিলেন।"}, {"id": 144, "chapter": "১. প্রাগৈতিহাসিক যুগ ও সিন্ধু সভ্যতা (Prehistoric & IVC)", "shift": "25/03/2026 (Shift-03)", "en_q": "Which Harappan city, flourishing around 2500 BCE, is especially known for its Great Bath and advanced grid-pattern streets?", "en_opts": ["Dholavira", "Lothal", "Mohenjodaro", "Kalibangan"], "bn_q": "২৫০০ খ্রিস্টপূর্বাব্দের কোন হরপ্পা শহর গ্রেট বাথ ও গ্রিড পরিকল্পনার জন্য বিখ্যাত?", "bn_opts": ["ধোলাভিরা", "লোথাল", "মহেঞ্জোদাড়ো", "কালিবঙ্গান"], "ans": 2, "exp": "সিন্ধু প্রদেশের লারকানা জেলায় সিন্ধু নদের তীরে অবস্থিত 'মহেঞ্জোদাড়ো' (Mohenjodaro - মৃতের স্তূপ) তার বৃহৎ স্নানাগার (Great Bath), বিশাল শস্যাগার ও গ্রিড পরিকল্পনার রাস্তার জন্য বিখ্যাত।", "fact": "১৯২২ সালে রাখালদাস বন্দ্যোপাধ্যায় মহেঞ্জোদাড়ো আবিষ্কার করেন।"}, {"id": 145, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "17/03/2026 (Shift-01)", "en_q": "Which of the following principle was most emphasized by Bal Gangadhar Tilak during the Extremist Phase?", "en_opts": ["Support for communal representation", "Swaraj as the birthright of every Indian", "Exclusive focus on economic reforms", "Complete armed revolution against the British"], "bn_q": "চরমপন্থী পর্যায়ে বাল গঙ্গাধর তিলক কোন নীতিকে বেশি গুরুত্ব দেন?", "bn_opts": ["সাম্প্রদায়িক প্রতিনিধিত্বের সমর্থন", "স্বরাজ প্রত্যেক ভারতীয়ের জন্মগত অধিকার", "কেবল অর্থনৈতিক সংস্কার", "সম্পূর্ণ সশস্ত্র বিপ্লব"], "ans": 1, "exp": "চরমপন্থী যুগে বাল গঙ্গাধর তিলক স্বরাজকে (Swaraj) বিদেশি শাসকদের দয়া হিসেবে নয়, বরং প্রতিটি ভারতীয়ের জন্মগত অধিকার হিসেবে প্রতিষ্ঠা করার ওপর সবচেয়ে বেশি জোর দিয়েছিলেন।", "fact": "তিনি 'মারাঠা' (ইংরেজি) ও 'কেশরী' (মারাঠি) নামক দুটি সংবাদপত্র প্রকাশ করতেন।"}, {"id": 146, "chapter": "৬. দিল্লি সুলতানাত ও মুঘল সাম্রাজ্য (Delhi Sultanate & Mughal Empire)", "shift": "25/03/2026 (Shift-01)", "en_q": "Which Mughal court historian authored the Akbarnama, the official chronicle of Emperor Akbar’s reign?", "en_opts": ["Ferishta", "Ziauddin Barani", "Abul Fazl", "Minhaj-i-Siraj"], "bn_q": "আকবরনামা, সম্রাট আকবরের শাসনকালের সরকারি ইতিহাস, কে রচনা করেন?", "bn_opts": ["ফেরিশ্তা", "জিয়াউদ্দিন বারানি", "আবুল ফজল", "মিনহাজ-ই-সিরাজ"], "ans": 2, "exp": "সম্রাট আকবরের নবরত্ন সভার অন্যতম পণ্ডিত ও ঐতিহাসিক আবুল ফজল (Abul Fazl) ফারসি ভাষায় তিন খণ্ডে আকবরের রাজত্বকালের সরকারি ইতিহাস 'আকবরনামা' রচনা করেন, যার তৃতীয় খণ্ড হলো 'আইন-ই-আকবরি'।", "fact": "১৬০২ সালে যুবরাজ সেলিমের (জাহাঙ্গীর) নির্দেশে বীর সিং বুন্দেলা আবুল ফজলকে হত্যা করেন।"}, {"id": 147, "chapter": "৪. গুপ্ত, বর্ধন ও আদি-মধ্যযুগীয় ভারত (Gupta, Vardhana & Early Medieval)", "shift": "22/03/2026 (Shift-01)", "en_q": "Harshavardhana’s biography Harshacharita was composed in Sanskrit by which of the following court poets?", "en_opts": ["Ravikirti", "Surasena", "Vishnu Sharma", "Banabhatta"], "bn_q": "হর্ষবর্ধনের জীবনী ‘হর্ষচরিত’ কোন সভাকবি সংস্কৃতে রচনা করেন?", "bn_opts": ["রবিশীর্তি", "সুরসেন", "বিষ্ণু শর্মা", "বানভট্ট"], "ans": 3, "exp": "কনৌজের সম্রাট হর্ষবর্ধনের সভাকবি বানভট্ট (Banabhatta) সংস্কৃত ভাষায় হর্ষবর্ধনের জীবনীমূলক গ্রন্থ 'হর্ষচরিত' (Harshacharita) রচনা করেন, যা তৎকালীন ভারতের সামাজিক ও রাজনৈতিক ইতিহাসের গুরুত্বপূর্ণ উৎস।", "fact": "হর্ষচরিত ৮টি উচ্ছ্বাসে (অধ্যায়ে) বিভক্ত।"}, {"id": 148, "chapter": "৮. ইউরোপীয়দের আগমন ও প্রারম্ভিক বিদ্রোহ (Europeans & Early Uprisings)", "shift": "25/03/2026 (Shift-01)", "en_q": "Which of the following cities did Vasco da Gama first reach in India after discovering the all-sea route from Europe?", "en_opts": ["Calicut", "Goa", "Diu", "Surat"], "bn_q": "ইউরোপ থেকে সমুদ্রপথ আবিষ্কারের পর ভাস্কো দা গামা ভারতে প্রথম কোন শহরে পৌঁছান?", "bn_opts": ["কালিকট", "গোয়া", "দিউ", "সুরাট"], "ans": 0, "exp": "পর্তুগিজ নাবিক ভাস্কো দা গামা আফ্রিকার উত্তমাশা অন্তরীপ ঘুরে ইউরোপ থেকে ভারতে আসার সরাসরি সমুদ্রপথ আবিষ্কার করে ১৪৯৮ সালের মে মাসে কেরালার কালিকট (Calicut) বন্দরে পৌঁছান।", "fact": "কালিকটের তৎকালীন হিন্দু শাসক জামোরিন ভাস্কো দা গামাকে স্বাগত জানিয়েছিলেন।"}, {"id": 149, "chapter": "২. বৈদিক যুগ, বৌদ্ধধর্ম ও মহাজনপদ (Vedic, Buddhism & Magadha)", "shift": "17/03/2026 (Shift-03)", "en_q": "Which Vedic text, composed around 1000 BCE, contains 1028 hymns dedicated to various deities?", "en_opts": ["Sama Veda", "Yajur Veda", "Rig Veda", "Atharva Veda"], "bn_q": "প্রায় ১০০০ খ্রিস্টপূর্বাব্দে রচিত কোন বেদে ১০২৮টি স্তোত্র রয়েছে?", "bn_opts": ["সাম বেদ", "যজুর বেদ", "ঋগ্বেদ", "অথর্ব বেদ"], "ans": 2, "exp": "বিশ্বের প্রাচীনতম ধর্মগ্রন্থ 'ঋগ্বেদ' (Rig Veda)-এ ১০টি মণ্ডল এবং ১০২৮টি স্তোত্র (সুক্ত) রয়েছে, যা অগ্নি, ইন্দ্র, বরুণ, সোম প্রমুখ বৈদিক দেবতাদের উদ্দেশ্যে রচিত।", "fact": "ঋগ্বেদের তৃতীয় মণ্ডলে বিশ্বামিত্র রচিত বিখ্যাত 'গায়ত্রী মন্ত্র' রয়েছে।"}, {"id": 150, "chapter": "৬. দিল্লি সুলতানাত ও মুঘল সাম্রাজ্য (Delhi Sultanate & Mughal Empire)", "shift": "24/03/2026 (Shift-03)", "en_q": "Match the Administrative Terms with Their Descriptions Terms /Rulers Descriptions A. Circle of Justice 1. Concept explaining the interdependence of rulers, soldiers, and peasants B. Iqta 2. Land granted to governors for revenue collection and military maintenance C. Razia Sultan 3. Daughter of Iltutmish, faced opposition due to gender D. Minhaj-us-Siraj 4. Chronicler critical of female rulers", "en_opts": ["A-4, B-2, C-1, D-3", "A-3, B-4, C-1, D-2", "A-2, B-1, C-4, D-3", "A-1, B-2, C-3, D-4"], "bn_q": "প্রশাসনিক শব্দগুলিকে তাদের বর্ণনার সাথে মিল করো A. সার্কেল অফ জাস্টিস 1. শাসক, সৈন্য ও কৃষকের পারস্পরিক নির্ভরতা B. ইকতা 2. রাজস্ব সংগ্রহ ও সামরিক রক্ষণাবেক্ষণের জন্য জমি প্রদান C. রজিয়া সুলতানা 3. ইলতুৎমিশের কন্যা, লিঙ্গের কারণে বিরোধিতা D. মিনহাজ-উস-সিরাজ 4. নারী শাসকদের সমালোচক ইতিহাসবিদ", "bn_opts": ["A-4, B-2, C-1, D-3", "A-3, B-4, C-1, D-2", "A-2, B-1, C-4, D-3", "A-1, B-2, C-3, D-4"], "ans": 3, "exp": "সঠিক মিল: A-1 (সার্কেল অফ জাস্টিস: রাজা, সৈন্য ও কৃষকের পারস্পরিক নির্ভরতা), B-2 (ইকতা: সামরিক ও প্রশাসনিক ব্যয়ের জন্য প্রদত্ত ভূমি), C-3 (রজিয়া সুলতানা: ইলতুৎমিশের কন্যা ও দিল্লির একমাত্র মহিলা সুলতান), D-4 (মিনহাজ-উস-সিরাজ: তবকাত-ই-নাসিরির লেখক যিনি নারী শাসনের সমালোচনা করেছিলেন)।", "fact": "রজিয়া সুলতানা ১২৩৬ থেকে ১২৪০ খ্রিস্টাব্দ পর্যন্ত দিল্লির সিংহাসনে অধিষ্ঠিত ছিলেন।"}, {"id": 151, "chapter": "১. প্রাগৈতিহাসিক যুগ ও সিন্ধু সভ্যতা (Prehistoric & IVC)", "shift": "24/03/2026 (Shift-02)", "en_q": "The Harappan cities were famous for their ______.", "en_opts": ["Irregular street patterns", "Stone palaces", "Grid system of town planning", "Wooden houses"], "bn_q": "হরপ্পা শহরগুলি কোন বৈশিষ্ট্যের জন্য বিখ্যাত ছিল?", "bn_opts": ["অনিয়মিত রাস্তার বিন্যাস", "পাথরের প্রাসাদ", "গ্রিড পদ্ধতির নগর পরিকল্পনা", "কাঠের ঘর"], "ans": 2, "exp": "হরপ্পা সভ্যতার শহরগুলি সমকোণে ছেদ করা রাস্তা দ্বারা গঠিত সুপরিকল্পিত 'গ্রিড সিস্টেম' (Grid system of town planning) নগর পরিকল্পনার জন্য বিশ্ববিখ্যাত।", "fact": "হরপ্পা সভ্যতায় নির্মাণকাজে পোড়া ইটের (Burnt bricks) মানসম্মত অনুপাত ছিল ৪:২:১।"}, {"id": 152, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "24/03/2026 (Shift-03)", "en_q": "Which leader famously declared 'Swaraj is my birth right and I shall have it' during the Extremist Phase of the Indian National Movement?", "en_opts": ["Lala Lajpat Rai", "Bipin Chandra Pal", "Aurobindo Ghose", "Bal Gangadhar Tilak"], "bn_q": "‘স্বরাজ আমার জন্মগত অধিকার’ এই উক্তিটি কে করেছিলেন?", "bn_opts": ["লালা লাজপত রায়", "বিপিন চন্দ্র পাল", "অরবিন্দ ঘোষ", "বাল গঙ্গাধর তিলক"], "ans": 3, "exp": "লোকমান্য বাল গঙ্গাধর তিলক (Bal Gangadhar Tilak) চরমপন্থী আন্দোলনের সময় ঘোষণা করেছিলেন—'স্বরাজ আমার জন্মগত অধিকার এবং আমি তা অর্জন করবই' (Swaraj is my birthright and I shall have it)।", "fact": "১৯১৬ সালে হোম রুল আন্দোলনের সময় এই স্লোগানটি দেশজুড়ে ব্যাপক জনপ্রিয়তা লাভ করে।"}, {"id": 153, "chapter": "১. প্রাগৈতিহাসিক যুগ ও সিন্ধু সভ্যতা (Prehistoric & IVC)", "shift": "19/03/2026 (Shift-02)", "en_q": "What material was commonly used for Harappan sculptures, such as the Dancing Girl, around 2500 BCE?", "en_opts": ["Silver", "Granite", "Bronze", "Marble"], "bn_q": "২৫০০ খ্রিস্টপূর্বাব্দে হরপ্পা ভাস্কর্যে কোন উপাদান ব্যবহৃত হত?", "bn_opts": ["রূপা", "গ্রানাইট", "ব্রোঞ্জ", "মার্বেল"], "ans": 2, "exp": "মহেঞ্জোদাড়ো থেকে প্রাপ্ত বিখ্যাত 'নৃত্যরতা বালিকা' (Dancing Girl) মূর্তিটি 'লস্ট-ওয়াক্স' (Lost-wax) ঢালাই পদ্ধতিতে তৈরি ব্রোঞ্জ (Bronze) ধাতুর ভাস্কর্য।", "fact": "হরপ্পা সভ্যতা মূলত একটি তাম্র-ব্রোঞ্জ যুগীয় (Chalcolithic / Bronze Age) সভ্যতা ছিল।"}, {"id": 154, "chapter": "৬. দিল্লি সুলতানাত ও মুঘল সাম্রাজ্য (Delhi Sultanate & Mughal Empire)", "shift": "25/03/2026 (Shift-03)", "en_q": "Which 17th-century CE monument in Agra, built by Shah Jahan, is a UNESCO World Heritage Site?", "en_opts": ["Safdarjung Tomb", "Jama Masjid", "Sikandra Tomb", "Taj Mahal"], "bn_q": "শাহজাহান নির্মিত আগ্রার কোন ১৭শ শতকের স্মৃতিস্তম্ভ UNESCO World Heritage Site?", "bn_opts": ["সাফদারজং সমাধি", "জামা মসজিদ", "সিকন্দ্রা সমাধি", "তাজমহল"], "ans": 3, "exp": "মুঘল সম্রাট শাহজাহান তাঁর প্রিয়তমা স্ত্রী মমতাজ মহলের স্মৃতিতে ১৬৩২ থেকে ১৬৫৩ খ্রিস্টাব্দের মধ্যে আগ্রায় যমুনা নদীর তীরে শ্বেতপাথরের 'তাজমহল' (Taj Mahal) নির্মাণ করেন, যা ১৯৮৩ সালে ইউনেস্কো বিশ্ব ঐতিহ্যবাহী স্থান হিসেবে স্বীকৃত হয়।", "fact": "তাজমহলের প্রধান স্থপতি ছিলেন ওস্তাদ আহমেদ লাহোরি।"}, {"id": 155, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "24/03/2026 (Shift-03)", "en_q": "Which action connected with the new rifle system offended the religious beliefs of Indian sepoys and became a major cause of discontent in 1857?", "en_opts": ["Forcing sepoys to bite cartridges greased with animal fat", "Imposing a ban on temple entry", "Prohibiting religious processions in army cantonments", "Mandating Sunday church attendance for all soldiers"], "bn_q": "১৮৫৭ সালের বিদ্রোহের প্রধান কারণ কোনটি ছিল?", "bn_opts": ["পশুর চর্বি লাগানো কার্তুজ কামড়াতে বাধ্য করা", "মন্দিরে প্রবেশ নিষিদ্ধ করা", "ধর্মীয় শোভাযাত্রা নিষিদ্ধ করা", "রবিবার গির্জায় উপস্থিতি বাধ্যতামূলক করা"], "ans": 0, "exp": "১৮৫৭ সালের মহাবিদ্রোহের তাৎক্ষণিক কারণ ছিল এনফিল্ড রাইফেলের নতুন কার্তুজ, যা দাঁত দিয়ে কেটে বন্দুকে ভরতে হতো এবং গুজব ছড়িয়েছিল যে এতে গরু ও শূকরের চর্বি মেশানো আছে—যা হিন্দু ও মুসলিম উভয় সিপাহীর ধর্মীয় বিশ্বাসে আঘাত হানে।", "fact": "১৮৫৭ সালের ১০ই মে মিরাটে সিপাহী বিদ্রোহের আনুষ্ঠানিক সূচনা ঘটে।"}, {"id": 156, "chapter": "১০. ১৮৫৭-র মহাবিদ্রোহ ও ভারতের স্বাধীনতা সংগ্রাম (1857 Revolt & Freedom Struggle)", "shift": "17/03/2026 (Shift-01)", "en_q": "Which North Indian fair, held every 12 years, is a major Hindu pilgrimage event at Prayagraj?", "en_opts": ["Hemis Festival", "Kumbh Mela", "Surajkund Mela", "Pushkar Mela"], "bn_q": "প্রয়াগরাজে প্রতি ১২ বছরে অনুষ্ঠিত কোন মেলা একটি প্রধান হিন্দু তীর্থযাত্রা?", "bn_opts": ["হেমিস উৎসব", "কুম্ভ মেলা", "সুরজকুন্ড মেলা", "পুষ্কর মেলা"], "ans": 1, "exp": "উত্তরপ্রদেশের প্রয়াগরাজে গঙ্গা, যমুনা ও অন্তঃসলিলা সরস্বতী নদীর ত্রিবেণী সঙ্গমে প্রতি ১২ বছর অন্তর বিশ্বের বৃহত্তম ধর্মীয় সমাবেশ 'পূর্ণ কুম্ভ মেলা' (Kumbh Mela) অনুষ্ঠিত হয়।", "fact": "প্রয়াগরাজ ছাড়াও হরিদ্বার, উজ্জয়িনী এবং নাসিকে কুম্ভ মেলা অনুষ্ঠিত হয়; ২০১৭ সালে ইউনেস্কো একে 'Intangible Cultural Heritage' হিসেবে স্বীকৃতি দেয়।"}];
+
+    // Helper: Chapter Number Extractor
+    function getChapterNum(ch) {
+      return parseInt(ch.replace(/[^\d]/g, '')) || 99;
+    }
+
+    // Chapter-wise sorted list (preserving original question order within each chapter)
+    const CHAPTER_SORTED_QUESTIONS = [...RAW_QUESTIONS].sort((a, b) => {
+      const diff = getChapterNum(a.chapter) - getChapterNum(b.chapter);
+      return diff !== 0 ? diff : a.id - b.id;
+    });
+
+    // State Management
+    let filteredQuestions = [...CHAPTER_SORTED_QUESTIONS];
+    let currentIndex = 0;
+    let subMode = 'practice'; // 'practice' | 'exam'
+    let currentMainTab = 'mock'; // 'mock' | 'print'
+    let printLayout = '2col_study'; // '2col_study' | '2col_practice' | '2col_detail' | '1col_detail'
+
+    // Per-question user state keyed by question id
+    let userResponses = {}; // { qId: optionIndex (0..3) }
+    let visitedSet = new Set();
+    let reviewSet = new Set();
+    let examSubmitted = false;
+
+    // Timer state
+    let timerInterval = null;
+    let elapsedSeconds = 0;
+    let examRemainingSeconds = 0;
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    // Initialize Dropdowns & App
+    function initApp() {
+      const chapSelect = document.getElementById('chapterSelect');
+      const shiftSelect = document.getElementById('shiftSelect');
+
+      // Populate Chapters
+      const chapCounts = {};
+      RAW_QUESTIONS.forEach(q => {
+        chapCounts[q.chapter] = (chapCounts[q.chapter] || 0) + 1;
+      });
+      Object.keys(chapCounts).sort((a, b) => {
+        const na = parseInt(a.replace(/[^\d]/g, '')) || 99;
+        const nb = parseInt(b.replace(/[^\d]/g, '')) || 99;
+        return na - nb;
+      }).forEach(ch => {
+        const opt = document.createElement('option');
+        opt.value = ch;
+        opt.textContent = `${ch} (${chapCounts[ch]})`;
+        chapSelect.appendChild(opt);
+      });
+
+      // Populate Shifts
+      const shiftCounts = {};
+      RAW_QUESTIONS.forEach(q => {
+        shiftCounts[q.shift] = (shiftCounts[q.shift] || 0) + 1;
+      });
+      Object.keys(shiftCounts).sort().forEach(sh => {
+        const opt = document.createElement('option');
+        opt.value = sh;
+        opt.textContent = `${sh} (${shiftCounts[sh]} Qs)`;
+        shiftSelect.appendChild(opt);
+      });
+
+      startTimer();
+      renderCurrentQuestion();
+      renderPalette();
+      renderPrintSheet();
+    }
+
+    // Tab Switching
+    function switchMainTab(tab) {
+      currentMainTab = tab;
+      document.getElementById('tabMockBtn').classList.toggle('active', tab === 'mock');
+      document.getElementById('tabPrintBtn').classList.toggle('active', tab === 'print');
+      document.getElementById('mockView').classList.toggle('hidden', tab !== 'mock');
+      document.getElementById('printView').classList.toggle('hidden', tab !== 'print');
+      document.getElementById('modeSwitchGroup').classList.toggle('hidden', tab !== 'mock');
+
+      if (tab === 'print') {
+        renderPrintSheet();
+      }
+    }
+
+    // Full Screen Toggle
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+        document.getElementById('fsBtn').textContent = '🗗 Exit Full Screen';
+      } else {
+        document.exitFullscreen().catch(() => {});
+        document.getElementById('fsBtn').textContent = '⛶ Full Screen';
+      }
+    }
+
+    // Filter by Chapter & Shift
+    function applyFilters() {
+      const ch = document.getElementById('chapterSelect').value;
+      const sh = document.getElementById('shiftSelect').value;
+
+      filteredQuestions = CHAPTER_SORTED_QUESTIONS.filter(q => {
+        const matchCh = (ch === 'ALL' || q.chapter === ch);
+        const matchSh = (sh === 'ALL' || q.shift === sh);
+        return matchCh && matchSh;
+      });
+
+      document.getElementById('filteredCountBadge').textContent = `মোট প্রশ্ন: ${filteredQuestions.length}`;
+      currentIndex = 0;
+      examSubmitted = false;
+      userResponses = {};
+      visitedSet.clear();
+      reviewSet.clear();
+
+      document.getElementById('activeQuizArea').classList.remove('hidden');
+      document.getElementById('scorecardArea').classList.add('hidden');
+
+      resetTimer();
+      renderCurrentQuestion();
+      renderPalette();
+      renderPrintSheet();
+    }
+
+    // Shuffle Questions
+    function shuffleQuestions() {
+      for (let i = filteredQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredQuestions[i], filteredQuestions[j]] = [filteredQuestions[j], filteredQuestions[i]];
+      }
+      currentIndex = 0;
+      renderCurrentQuestion();
+      renderPalette();
+      renderPrintSheet();
+    }
+
+    // Reset Order
+    function resetOrder() {
+      filteredQuestions.sort((a, b) => {
+        const diff = getChapterNum(a.chapter) - getChapterNum(b.chapter);
+        return diff !== 0 ? diff : a.id - b.id;
+      });
+      currentIndex = 0;
+      renderCurrentQuestion();
+      renderPalette();
+      renderPrintSheet();
+    }
+
+    // Switch Practice vs Exam Mode
+    function setSubMode(mode) {
+      subMode = mode;
+      examSubmitted = false;
+      userResponses = {};
+      visitedSet.clear();
+      reviewSet.clear();
+      currentIndex = 0;
+
+      document.getElementById('btnPracticeMode').className = mode === 'practice' ? 'ctrl-btn active-mode' : 'ctrl-btn';
+      document.getElementById('btnExamMode').className = mode === 'exam' ? 'ctrl-btn exam-active' : 'ctrl-btn';
+
+      document.getElementById('activeQuizArea').classList.remove('hidden');
+      document.getElementById('scorecardArea').classList.add('hidden');
+
+      if (mode === 'practice') {
+        document.getElementById('modeBadgeInfo').textContent = 'Practice Mode (Instant Analysis)';
+        document.getElementById('modeBadgeInfo').style.background = '#dbeafe';
+        document.getElementById('modeBadgeInfo').style.color = '#1e40af';
+        document.getElementById('timerModeLabel').textContent = 'Practice Stopwatch';
+        document.getElementById('markingSchemeLabel').textContent = 'Instant Answer & PYQ Fact';
+        document.getElementById('submitExamBtn').classList.add('hidden');
+        document.getElementById('sidebarSubmitBtn').textContent = '📊 বর্তমান স্কোরকার্ড দেখুন';
+      } else {
+        document.getElementById('modeBadgeInfo').textContent = 'Exam Mode (+2 / -0.25)';
+        document.getElementById('modeBadgeInfo').style.background = '#fee2e2';
+        document.getElementById('modeBadgeInfo').style.color = '#991b1b';
+        document.getElementById('timerModeLabel').textContent = 'Exam Countdown';
+        document.getElementById('markingSchemeLabel').textContent = '+2 Correct | -0.25 Wrong';
+        document.getElementById('submitExamBtn').classList.remove('hidden');
+        document.getElementById('sidebarSubmitBtn').textContent = '🏁 Submit Exam & Scorecard';
+      }
+
+      resetTimer();
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    // Timer Logic
+    function resetTimer() {
+      elapsedSeconds = 0;
+      // 45 seconds per question in Exam Mode
+      examRemainingSeconds = Math.max(60, filteredQuestions.length * 45);
+      updateTimerDisplay();
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      resetTimer();
+      timerInterval = setInterval(() => {
+        if (examSubmitted) return;
+        if (subMode === 'practice') {
+          elapsedSeconds++;
+        } else {
+          if (examRemainingSeconds > 0) {
+            examRemainingSeconds--;
+          } else {
+            submitExam();
+          }
+        }
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const sec = subMode === 'practice' ? elapsedSeconds : examRemainingSeconds;
+      const mins = Math.floor(sec / 60);
+      const remSec = sec % 60;
+      const el = document.getElementById('liveTimer');
+      el.textContent = `${String(mins).padStart(2, '0')}:${String(remSec).padStart(2, '0')}`;
+      if (subMode === 'exam' && sec <= 60) {
+        el.style.color = '#f87171';
+      } else {
+        el.style.color = '#38bdf8';
+      }
+    }
+
+    // Render Current Question
+    function renderCurrentQuestion() {
+      if (filteredQuestions.length === 0) {
+        document.getElementById('qEnText').textContent = 'No questions found for this filter.';
+        document.getElementById('qBnText').textContent = 'এই ফিল্টারে কোনো প্রশ্ন পাওয়া যায়নি।';
+        document.getElementById('optionsContainer').innerHTML = '';
+        return;
+      }
+
+      const q = filteredQuestions[currentIndex];
+      visitedSet.add(q.id);
+
+      const chapQuestions = filteredQuestions.filter(item => item.chapter === q.chapter);
+      const posInChap = chapQuestions.findIndex(item => item.id === q.id) + 1;
+      const isChapStart = (currentIndex === 0 || filteredQuestions[currentIndex - 1].chapter !== q.chapter);
+      document.getElementById('mockChapterBannerTitle').textContent =
+        `${isChapStart ? '📖 নতুন অধ্যায় শুরু: ' : '📚 অধ্যায়: '}${q.chapter}`;
+      document.getElementById('mockChapterBannerCount').textContent =
+        `এই অধ্যায়ে মোট প্রশ্ন: ${chapQuestions.length}টি (প্রশ্ন ${posInChap}/${chapQuestions.length})`;
+
+      document.getElementById('qNumberDisplay').textContent = `Q ${currentIndex + 1} / ${filteredQuestions.length} (Orig #${q.id})`;
+      document.getElementById('qChapterTag').textContent = q.chapter;
+      document.getElementById('qShiftTag').textContent = `RRB NTPC ${q.shift}`;
+      document.getElementById('qEnText').textContent = q.en_q;
+      document.getElementById('qBnText').textContent = q.bn_q;
+
+      const userChoice = userResponses[q.id];
+      const isAnswered = userChoice !== undefined;
+
+      // Mark for review button state
+      const revBtn = document.getElementById('markReviewBtn');
+      if (reviewSet.has(q.id)) {
+        revBtn.classList.add('marked');
+        revBtn.textContent = '🚩 Marked for Review';
+      } else {
+        revBtn.classList.remove('marked');
+        revBtn.textContent = '🏳️ Mark for Review';
+      }
+
+      // Render Options
+      const optsContainer = document.getElementById('optionsContainer');
+      optsContainer.innerHTML = '';
+
+      q.en_opts.forEach((enOpt, idx) => {
+        const div = document.createElement('div');
+        div.className = 'option-item';
+
+        let badgeHtml = '';
+        if (subMode === 'practice' && isAnswered) {
+          div.classList.add('locked');
+          if (idx === q.ans) {
+            div.classList.add('correct-opt');
+            badgeHtml = `<span class="opt-status-badge" style="background:#10b981; color:#fff;">✓ সঠিক উত্তর</span>`;
+          } else if (idx === userChoice && userChoice !== q.ans) {
+            div.classList.add('wrong-opt');
+            badgeHtml = `<span class="opt-status-badge" style="background:#ef4444; color:#fff;">✗ আপনার উত্তর</span>`;
+          }
+        } else if (subMode === 'exam' && userChoice === idx) {
+          div.classList.add('selected-exam');
+          badgeHtml = `<span class="opt-status-badge" style="background:#1e40af; color:#fff;">Selected</span>`;
+        }
+
+        div.innerHTML = `
+          <div class="opt-letter">${LETTERS[idx]}</div>
+          <div class="opt-content">
+            <div class="opt-en">${enOpt}</div>
+            <div class="opt-bn">${q.bn_opts[idx] || ''}</div>
+          </div>
+          ${badgeHtml}
+        `;
+
+        div.onclick = () => selectOption(idx);
+        optsContainer.appendChild(div);
+      });
+
+      // Practice Mode Analysis Panel
+      const analysisBox = document.getElementById('practiceAnalysisBox');
+      if (subMode === 'practice' && isAnswered) {
+        analysisBox.classList.remove('hidden');
+        const isRight = userChoice === q.ans;
+        document.getElementById('analysisVerdict').textContent = isRight
+          ? '🎉 চমৎকার! আপনার উত্তর সঠিক হয়েছে।'
+          : `❌ ভুল উত্তর! আপনি [${LETTERS[userChoice]}] বেছে নিয়েছেন।`;
+        document.getElementById('correctOptionBadge').textContent = `সঠিক উত্তর: [${LETTERS[q.ans]}]`;
+
+        // 4 Options Breakdown
+        const breakdownEl = document.getElementById('fourOptionsBreakdown');
+        breakdownEl.innerHTML = q.en_opts.map((optText, i) => {
+          const isAns = i === q.ans;
+          return `
+            <div class="opt-mini-card ${isAns ? 'is-right' : 'is-wrong'}">
+              <strong>[${LETTERS[i]}] ${optText} (${q.bn_opts[i]}):</strong>
+              ${isAns ? '✅ সঠিক বিকল্প (Correct Answer)' : '❌ ভুল বিকল্প (Incorrect Option)'}
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('explanationText').innerHTML = `<strong>📖 বিস্তারিত বিশ্লেষণ:</strong> ${q.exp}`;
+        document.getElementById('pyqFactText').innerHTML = `<strong>💡 Exam Point (PYQ Fact):</strong> ${q.fact}`;
+      } else {
+        analysisBox.classList.add('hidden');
+      }
+
+      document.getElementById('prevBtn').disabled = (currentIndex === 0);
+      document.getElementById('nextBtn').disabled = (currentIndex === filteredQuestions.length - 1);
+
+      renderPalette();
+    }
+
+    function selectOption(optIdx) {
+      const q = filteredQuestions[currentIndex];
+      if (subMode === 'practice' && userResponses[q.id] !== undefined) {
+        return; // Already answered in practice mode
+      }
+      userResponses[q.id] = optIdx;
+      renderCurrentQuestion();
+    }
+
+    function clearResponse() {
+      const q = filteredQuestions[currentIndex];
+      delete userResponses[q.id];
+      renderCurrentQuestion();
+    }
+
+    function toggleMarkReview() {
+      const q = filteredQuestions[currentIndex];
+      if (reviewSet.has(q.id)) {
+        reviewSet.delete(q.id);
+      } else {
+        reviewSet.add(q.id);
+      }
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderCurrentQuestion();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      currentIndex = idx;
+      renderCurrentQuestion();
+    }
+
+    // Render Color-Coded Question Palette
+    function renderPalette() {
+      const grid = document.getElementById('paletteGrid');
+      grid.innerHTML = '';
+
+      let ansCount = 0;
+      let notAnsCount = 0;
+      let revCount = 0;
+      let notVisCount = 0;
+
+      filteredQuestions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'pal-btn';
+        if (idx === currentIndex) btn.classList.add('current');
+
+        const isAns = userResponses[q.id] !== undefined;
+        const isRev = reviewSet.has(q.id);
+        const isVis = visitedSet.has(q.id);
+
+        if (isRev && isAns) {
+          btn.classList.add('status-review-ans');
+          revCount++;
+          ansCount++;
+        } else if (isRev) {
+          btn.classList.add('status-review');
+          revCount++;
+        } else if (isAns) {
+          if (subMode === 'practice' && userResponses[q.id] !== q.ans) {
+            btn.classList.add('status-wrong');
+          } else {
+            btn.classList.add('status-answered');
+          }
+          ansCount++;
+        } else if (isVis) {
+          btn.classList.add('status-visited');
+          notAnsCount++;
+        } else {
+          notVisCount++;
+        }
+
+        btn.textContent = idx + 1;
+        btn.onclick = () => jumpToQuestion(idx);
+        grid.appendChild(btn);
+      });
+
+      document.getElementById('cntAns').textContent = ansCount;
+      document.getElementById('cntNotAns').textContent = notAnsCount;
+      document.getElementById('cntRev').textContent = revCount;
+      document.getElementById('cntNotVis').textContent = notVisCount;
+    }
+
+    // Submit Exam & Generate Scorecard (+2 / -0.25)
+    function submitExam() {
+      examSubmitted = true;
+      document.getElementById('activeQuizArea').classList.add('hidden');
+      document.getElementById('scorecardArea').classList.remove('hidden');
+
+      let total = filteredQuestions.length;
+      let correct = 0;
+      let wrong = 0;
+      let unattempted = 0;
+
+      filteredQuestions.forEach(q => {
+        const resp = userResponses[q.id];
+        if (resp === undefined) {
+          unattempted++;
+        } else if (resp === q.ans) {
+          correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const positiveMarks = correct * 2;
+      const negativeMarks = wrong * 0.25;
+      const netScore = (positiveMarks - negativeMarks).toFixed(2);
+      const maxMarks = total * 2;
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('scoreSubtitle').textContent =
+        `মোট প্রশ্ন: ${total} | পূর্ণমান: ${maxMarks} | মার্কিং স্কিম: সঠিক +2, ভুল -0.25`;
+
+      document.getElementById('scoreStatsGrid').innerHTML = `
+        <div class="stat-box" style="border-color:#93c5fd; background:#eff6ff;">
+          <div class="stat-val" style="color:#1e40af;">${netScore} / ${maxMarks}</div>
+          <div class="stat-lbl">মোট প্রাপ্ত নম্বর (Net Score)</div>
+        </div>
+        <div class="stat-box" style="border-color:#6ee7b7; background:#ecfdf5;">
+          <div class="stat-val" style="color:#059669;">${correct} (+${positiveMarks})</div>
+          <div class="stat-lbl">সঠিক উত্তর (Correct)</div>
+        </div>
+        <div class="stat-box" style="border-color:#fca5a5; background:#fef2f2;">
+          <div class="stat-val" style="color:#dc2626;">${wrong} (-${negativeMarks.toFixed(2)})</div>
+          <div class="stat-lbl">ভুল উত্তর (Incorrect)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color:#475569;">${unattempted}</div>
+          <div class="stat-lbl">উত্তর দেননি (Skipped)</div>
+        </div>
+        <div class="stat-box" style="border-color:#fcd34d; background:#fffbeb;">
+          <div class="stat-val" style="color:#b45309;">${accuracy}%</div>
+          <div class="stat-lbl">সঠিকতা (Accuracy)</div>
+        </div>
+      `;
+
+      renderScorecardSolutions();
+    }
+
+    function renderScorecardSolutions() {
+      const filterVal = document.getElementById('reviewFilterSelect').value;
+      const listEl = document.getElementById('scoreSolutionsList');
+      listEl.innerHTML = '';
+
+      filteredQuestions.forEach((q, idx) => {
+        const resp = userResponses[q.id];
+        const status = resp === undefined ? 'UNATTEMPTED' : (resp === q.ans ? 'CORRECT' : 'WRONG');
+        if (filterVal !== 'ALL' && filterVal !== status) return;
+
+        let badge = '';
+        if (status === 'CORRECT') badge = `<span style="background:#10b981;color:#fff;padding:2px 8px;border-radius:5px;font-size:0.78rem;font-weight:700;">✅ সঠিক (+2)</span>`;
+        else if (status === 'WRONG') badge = `<span style="background:#ef4444;color:#fff;padding:2px 8px;border-radius:5px;font-size:0.78rem;font-weight:700;">❌ ভুল (-0.25) | আপনার উত্তর: [${LETTERS[resp]}]</span>`;
+        else badge = `<span style="background:#64748b;color:#fff;padding:2px 8px;border-radius:5px;font-size:0.78rem;font-weight:700;">⚪ উত্তর দেওয়া হয়নি (0)</span>`;
+
+        const item = document.createElement('div');
+        item.className = 'review-list-item';
+        item.innerHTML = `
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.5rem;">
+            <strong>Q${idx + 1}. (Orig #${q.id}) — ${q.shift}</strong>
+            ${badge}
+          </div>
+          <div style="font-weight:600; margin-bottom:4px;">${q.en_q}</div>
+          <div style="font-weight:600; color:#1e3a8a; margin-bottom:8px;">${q.bn_q}</div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:6px; margin-bottom:8px; font-size:0.88rem;">
+            ${q.en_opts.map((o, i) => `
+              <div style="padding:5px 8px; border-radius:6px; border:1px solid ${i === q.ans ? '#10b981' : (i === resp ? '#ef4444' : '#e2e8f0')}; background:${i === q.ans ? '#ecfdf5' : (i === resp ? '#fef2f2' : '#f8fafc')};">
+                <strong>[${LETTERS[i]}]</strong> ${o} / ${q.bn_opts[i]}
+              </div>
+            `).join('')}
+          </div>
+          <div style="font-size:0.88rem; background:#f8fafc; padding:8px 10px; border-radius:8px; border-left:3px solid #1e40af;">
+            <div><strong>📖 ব্যাখ্যা:</strong> ${q.exp}</div>
+            <div style="margin-top:4px; color:#92400e;"><strong>💡 PYQ Fact:</strong> ${q.fact}</div>
+          </div>
+        `;
+        listEl.appendChild(item);
+      });
+    }
+
+    function restartTest() {
+      examSubmitted = false;
+      userResponses = {};
+      visitedSet.clear();
+      reviewSet.clear();
+      currentIndex = 0;
+      document.getElementById('scorecardArea').classList.add('hidden');
+      document.getElementById('activeQuizArea').classList.remove('hidden');
+      resetTimer();
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    // =====================================================
+    // A4 PRINTABLE FORMAT MODE RENDERING
+    // =====================================================
+    function setPrintLayout(layout) {
+      printLayout = layout;
+      ['2col_study', '2col_practice', '2col_detail', '1col_detail'].forEach(id => {
+        document.getElementById('lay_' + id).classList.toggle('active', id === layout);
+      });
+      renderPrintSheet();
+    }
+
+    function renderPrintSheet() {
+      const container = document.getElementById('a4SheetContainer');
+      const ch = document.getElementById('chapterSelect').value;
+      const sh = document.getElementById('shiftSelect').value;
+
+      const layoutTitles = {
+        '2col_study': '2-Column A4 Study Sheet (বক্স করা উত্তরসহ)',
+        '2col_practice': '2-Column A4 Practice Paper (প্রশ্নপত্র ও শেষে উত্তরমালা)',
+        '2col_detail': '2-Column A4 Detailed Sheet (বিস্তারিত ব্যাখ্যা ও PYQ Fact)',
+        '1col_detail': '1-Column A4 Detailed Sheet (এক কলামের সম্পূর্ণ বিস্তারিত নোট)'
+      };
+
+      const colClass = (printLayout === '1col_detail') ? 'cols-1' : 'cols-2';
+
+      let html = `
+        <div class="sheet-doc-header">
+          <h2>RRB NTPC (Graduate Level) GA 2026 — History PYQ</h2>
+          <p>
+            <strong>ফরম্যাট:</strong> ${layoutTitles[printLayout]} |
+            <strong>ফিল্টার:</strong> ${ch === 'ALL' ? 'সব অধ্যায়' : ch} (${sh === 'ALL' ? 'সব শিফট' : sh}) |
+            <strong>মোট প্রশ্ন:</strong> ${filteredQuestions.length}
+          </p>
+        </div>
+        <div class="${colClass}">
+      `;
+
+      const visibleChapCounts = {};
+      filteredQuestions.forEach(item => {
+        visibleChapCounts[item.chapter] = (visibleChapCounts[item.chapter] || 0) + 1;
+      });
+      let lastRenderedChapter = null;
+
+      filteredQuestions.forEach((q, idx) => {
+        if (q.chapter !== lastRenderedChapter) {
+          lastRenderedChapter = q.chapter;
+          html += `
+            <div class="print-chapter-banner">
+              <span>📚 ${q.chapter}</span>
+              <span class="print-chapter-count">মোট প্রশ্ন: ${visibleChapCounts[q.chapter]}টি</span>
+            </div>
+          `;
+        }
+
+        const ansLetter = LETTERS[q.ans];
+        const ansTextEn = q.en_opts[q.ans];
+        const ansTextBn = q.bn_opts[q.ans];
+
+        html += `
+          <div class="print-q-block">
+            <div class="pq-title">
+              Q${idx + 1}. ${q.en_q}
+              <span class="pq-shift-tag">[${q.shift.replace(' (', ' ')}]</span>
+            </div>
+            <div class="pq-bn">${q.bn_q}</div>
+            <div class="pq-opts">
+              ${q.en_opts.map((opt, i) => `
+                <div class="pq-opt-cell">
+                  <strong>[${LETTERS[i]}]</strong> ${opt} (${q.bn_opts[i]})
+                </div>
+              `).join('')}
+            </div>
+        `;
+
+        if (printLayout === '2col_study') {
+          html += `
+            <div class="pq-ans-box">
+              ✓ উত্তর: [${ansLetter}] ${ansTextEn} (${ansTextBn})
+            </div>
+          `;
+        } else if (printLayout === '2col_detail' || printLayout === '1col_detail') {
+          html += `
+            <div class="pq-ans-box">
+              ✓ সঠিক উত্তর: [${ansLetter}] ${ansTextEn} (${ansTextBn})
+            </div>
+            <div class="pq-detail-box">
+              <div><strong>ব্যাখ্যা:</strong> ${q.exp}</div>
+              <div style="margin-top:2px;"><strong>💡 Exam Point:</strong> ${q.fact}</div>
+            </div>
+          `;
+        }
+
+        html += `</div>`;
+      });
+
+      html += `</div>`;
+
+      // For Practice Paper layout, append Answer Key table at the end
+      if (printLayout === '2col_practice') {
+        html += `
+          <div class="answer-key-section">
+            <h3 style="font-size:11pt; font-weight:800; text-align:center;">
+              📋 উত্তরমালা (Answer Key) — মোট ${filteredQuestions.length}টি প্রশ্ন
+            </h3>
+            <div class="answer-key-grid">
+              ${filteredQuestions.map((q, idx) => `
+                <div class="ak-cell">Q${idx + 1}: <strong>${LETTERS[q.ans]}</strong></div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
